@@ -847,17 +847,8 @@
         <button class="btn" id="btn-restart" type="button">↺ 重开本关</button>
       </div>
 
-      <details class="adtest-panel" id="adtest-panel">
-        <summary>📺 广告测试（模拟）· 已展示 <span id="ad-sum-count">0</span> 次</summary>
-        <div class="adtest-body">
-          <span>已展示 <b id="ad-shown">0</b></span>
-          <span>已看完 <b id="ad-completed">0</b></span>
-          <span>已领奖励 <b id="ad-rewarded">0</b></span>
-          <span>已复活 <b id="ad-revives">0</b></span>
-          <button type="button" class="ad-clear" id="ad-clear">清零计数</button>
-          <span class="adtest-note">全部是模拟广告：不联网、不跳转、不收集信息。看广告可得道具 +1、失败复活、过关补给；插屏只在章节结算时限频出现。</span>
-        </div>
-      </details>
+      <!-- 模拟广告统计面板已于 TG 送审版整体移除（2026-11-30）：任何环境都不渲染；
+           renderAdStats / disp / ad-clear 绑定均对缺失元素有空守卫，不会报错。 -->
     </div>
 
     <nav class="bottom-nav" id="bottom-nav" aria-label="主导航">
@@ -875,7 +866,7 @@
           <div class="rule-item"><span class="ri-ico">👆</span><span>点<b>没被压住</b>的牌，飞进收纳槽；<b>3 个同款</b>自动消除</span></div>
           <div class="rule-item"><span class="ri-ico">🧺</span><span>槽共 <b>7 格</b>，塞满还没凑齐就输了；剩 1 格时槽会红色脉冲预警</span></div>
           <div class="rule-item"><span class="ri-ico">🗺️</span><span><b>10 关一章</b>：教学 → 爽关 → 组合 → 奖励 → <b>HARD</b> → <b>👑 Boss</b>（集齐目标即过关）</span></div>
-          <div class="rule-item"><span class="ri-ico">🧰</span><span>道具<b>按关解锁</b>：洗牌 3 关 · 移出 5 关 · 撤回 8 关 · 凑齐 12 关 · 扩容 15 关；用完可看模拟广告 +1</span></div>
+          <div class="rule-item"><span class="ri-ico">🧰</span><span>道具<b>按关解锁</b>：洗牌 3 关 · 移出 5 关 · 撤回 8 关 · 凑齐 12 关 · 扩容 15 关</span></div>
           <div class="rule-item"><span class="ri-ico">🎁</span><span><b>盲盒</b>扣着放、<b>❄️ 冰冻</b> 2 次三消解冻、<b>⛓️ 锁链</b>钥匙三消断链、<b>🪟 玻璃</b>先敲碎再拿牌</span></div>
           <div class="rule-item"><span class="ri-ico">✅</span><span>每关按真实通关顺序逆向生成，<b>保证有解</b>，道具是救援不是必需品</span></div>
           <div class="rule-item"><span class="ri-ico">🔥</span><span><b>连锁加分</b>：<b>2.6 秒内连续三消</b>，连锁越高每消得分越高（100 → 120 → 140…），断了就从 100 重新算</span></div>
@@ -900,7 +891,7 @@
       <div class="card" id="card"><!-- filled by JS --></div>
     </div>
 
-    <div class="ad-overlay" id="ad-overlay" role="dialog" aria-modal="true" aria-label="模拟广告">
+    <div class="ad-overlay" id="ad-overlay" role="dialog" aria-modal="true" aria-label="广告">
       <div class="ad-card" id="ad-card"><!-- filled by JS --></div>
     </div>
 
@@ -920,11 +911,13 @@ if(IS_TG){
     if(TGWA.setHeaderColor) TGWA.setHeaderColor("#eaf5e3");
   }catch(e){ /* SDK 调用失败不拦游戏 */ }
 }
-/* 广告总开关：模拟广告入口只在普通浏览器显示（试验田）；TG 内不弹模拟广告。
-   激励型入口（复活/道具+1/补给）的可见性走 AD_REWARD：浏览器=模拟广告、
-   TG=Adsgram 真广告（见下方 showSimAd 分发）；插屏非激励，TG 内继续隐藏。
-   主页模拟广告统计行仍只跟 ADS_VISIBLE，TG 内不出。 */
-var ADS_VISIBLE = !IS_TG;
+/* 广告总开关（TG 版构建口径，2026-11-30 去模拟广告痕迹，为 Adsgram 送审）：
+   本构建模拟广告整体下线，ADS_VISIBLE 恒 false——任何环境都不渲染模拟广告
+   统计面板（面板标记已移除）、不弹模拟广告浮层、不显示模拟广告入口。
+   激励型入口（复活/道具+1/补给）的可见性走 AD_REWARD：仅 TG 内为真
+   （Adsgram 真广告，见下方 showSimAd 分发）；普通浏览器 = 无广告版，
+   激励入口直接不显示、插屏不触发，游戏本体完整可玩。 */
+var ADS_VISIBLE = false;
 var AD_REWARD = ADS_VISIBLE || IS_TG;
 /* ================= i18n 中英双语（TG 版新增） =================
    源语言 = 中文：I18N_EN 以中文原文为键，参数化文案走 I18N_PAT 正则替换。
@@ -2587,7 +2580,7 @@ function showView(v){
   function dispFlex(id, on){ var el = document.getElementById(id); if(el) el.style.display = on ? "flex" : "none"; }
   var home = v === "home", map = v === "map", game = v === "game";
   disp("view-home", home);
-  disp("adtest-panel", home && ADS_VISIBLE); /* TG 内隐藏主页广告统计行 */
+  disp("adtest-panel", home && ADS_VISIBLE); /* 统计面板已从本构建移除：disp 对缺失元素自动跳过，此行恒为无操作 */
   disp("map-topbar", map); disp("map-panel-x", map);
   var mp = document.querySelector(".map-panel"); if(mp) mp.style.display = map ? "" : "none";
   disp("game-topbar", game);
@@ -3115,11 +3108,11 @@ document.getElementById("btn-exit-endless").addEventListener("click", function()
 
 /* ================= 广告集中分发 =================
    【广告集中分发点】showSimAd 按环境分发：TG 内走 Adsgram 真广告
-   （showAdsgramAd，按 adKind 路由 blockId）；普通浏览器走模拟广告试验田。
-   统一入口 showSimAd：全部是测试假广告（明确标注、不联网、不跳转）。
-   激励广告 5 秒倒计时结束才能领奖，中途关闭不发放；插屏 3 秒后可跳过、无奖励。
+   （showAdsgramAd，按 adKind 路由 blockId）；普通浏览器为无广告版：
+   激励入口不渲染（AD_REWARD=false），万一有漏网调用由下方保险丝拦截
+   （插屏直接放行、其余静默返回），其后的模拟广告实现保留但不可达。
    统计存 localStorage stackgrab.adtest.v1（shown/completed/rewarded/revives），
-   不可用时退回会话内计数，绝不报错、不影响游玩。以后接真 SDK 只换这一层。 */
+   不可用时退回会话内计数，绝不报错、不影响游玩。 */
 var AD_KEY = "stackgrab.adtest.v1";
 var _adCache = null;
 function adStatsGet(){
