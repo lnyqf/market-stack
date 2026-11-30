@@ -3150,16 +3150,29 @@ function renderAdStats(){
 /* ================= Adsgram 真广告（TG 版，2026-11-30 接入） =================
    仅 TG 环境经 showSimAd 路由到这一层。Reward 广告块（partner.adsgram.ai 平台
    Market Stack，PlatformID 59061）：revive 复活 / props 道具+1 / supply 补给。
-   【转正开关】ADSGRAM_DEBUG=true 时 init 传 debug:true 出测试广告、不计统计；
-   送审通过后把这一处改为 false 即切正式投放，其余代码不用动。
+   【转正开关】ADSGRAM_DEBUG=false 为正式版（送审与上线均用此版）；改回 true
+   时 init 传 debug:true 出测试广告、不计统计，仅供自测，勿带 true 送审。
    守卫口径：SDK 缺失/init 抛错/show 同步抛错 → 只 toast「广告暂时加载失败」，
    不发奖、不抛未捕获异常；show() 看完才 resolve(done=true) 发奖，
    跳过/无填充/出错走 reject → 按模拟广告中途关闭同口径 toast、不发奖。
-   controller 按 kind 懒初始化（首次点击时）并缓存，不阻塞页面加载。 */
-var ADSGRAM_DEBUG = true;
+   controller 按 kind 懒初始化（首次点击时）并缓存，不阻塞页面加载。
+   默认弹窗抑制：init 后给 controller 挂 onBannerNotFound/onError/
+   onTooLongSession/onNonStopShow 监听（据官方文档，订阅后 SDK 不再弹默认
+   英文 alert）；错误类事件只记 console，并在有广告请求等待时经一次性守卫
+   按 reject 路径收尾，与 show() 的 Promise 结算互斥、只结算一次。 */
+var ADSGRAM_DEBUG = false;
 var ADSGRAM_BLOCKS = { revive: "62792", props: "62793", supply: "62794" };
 var _adsgramCtrls = {};
 var _adsgramBusy = false;
+var _adsgramPending = null; /* 当前等待结算的广告请求 {kind, settled, reward, fail}：事件与 Promise 共用一次性守卫 */
+function adsgramEvtHandler(kind, evName, settle){
+  return function(){
+    try{ console.log("[Adsgram] " + evName + " kind=" + kind); }catch(e){}
+    if(!settle) return; /* onNonStopShow 属播放状态通知（可连播多条），非失败：只记日志，结算仍以 show() 的 Promise 为准 */
+    var pd = _adsgramPending;
+    if(pd && !pd.settled && pd.kind === kind) pd.fail();
+  };
+}
 function adsgramCtrl(kind){
   if(_adsgramCtrls[kind]) return _adsgramCtrls[kind];
   var bid = ADSGRAM_BLOCKS[kind];
@@ -3167,7 +3180,15 @@ function adsgramCtrl(kind){
   if(typeof window === "undefined" || !window.Adsgram || typeof window.Adsgram.init !== "function") return null;
   var ctrl = null;
   try{ ctrl = window.Adsgram.init({ blockId: bid, debug: ADSGRAM_DEBUG }); }catch(e){ return null; }
-  if(ctrl) _adsgramCtrls[kind] = ctrl;
+  if(ctrl){
+    if(typeof ctrl.addEventListener === "function"){
+      var evs = [["onBannerNotFound", true], ["onError", true], ["onTooLongSession", true], ["onNonStopShow", false]];
+      for(var i = 0; i < evs.length; i++){
+        try{ ctrl.addEventListener(evs[i][0], adsgramEvtHandler(kind, evs[i][0], evs[i][1])); }catch(e){}
+      }
+    }
+    _adsgramCtrls[kind] = ctrl;
+  }
   return ctrl;
 }
 function showAdsgramAd(kind, opts){
@@ -3180,22 +3201,33 @@ function showAdsgramAd(kind, opts){
     return;
   }
   _adsgramBusy = true;
+  var pd = { kind: kind, settled: false,
+    reward: function(){
+      if(pd.settled) return; pd.settled = true;
+      if(_adsgramPending === pd) _adsgramPending = null;
+      _adsgramBusy = false;
+      if(opts.onReward) opts.onReward();
+    },
+    fail: function(){
+      if(pd.settled) return; pd.settled = true;
+      if(_adsgramPending === pd) _adsgramPending = null;
+      _adsgramBusy = false;
+      toast("广告未看完，奖励没有发放", 1800);
+      if(opts.onClose) opts.onClose();
+    }
+  };
+  _adsgramPending = pd;
   var p = null;
   try{ p = ctrl.show(); }catch(e){
+    if(_adsgramPending === pd) _adsgramPending = null;
     _adsgramBusy = false;
     toast("广告暂时加载失败，请稍后再试", 1800);
     if(opts.onClose) opts.onClose();
     return;
   }
   Promise.resolve(p).then(function(res){
-    _adsgramBusy = false;
-    if(res && res.done){ if(opts.onReward) opts.onReward(); }
-    else{ toast("广告未看完，奖励没有发放", 1800); if(opts.onClose) opts.onClose(); }
-  }, function(){
-    _adsgramBusy = false;
-    toast("广告未看完，奖励没有发放", 1800);
-    if(opts.onClose) opts.onClose();
-  });
+    if(res && res.done) pd.reward(); else pd.fail();
+  }, function(){ pd.fail(); });
 }
 var _adTimer = null, _adOpen = false;
 var _adEarlyClose = null; /* 当前打开中广告的「提前关闭」例程（遮罩点击逃生口用），cleanup 时清空 */
