@@ -7,6 +7,7 @@
     <link rel="icon" href="data:," />
     <!-- Telegram Mini App SDK：必须在主 script 之前加载；普通浏览器里它只会留一个 platform=unknown 的空壳，下方 init 有守卫、零影响 -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
     <title>市集叠叠消</title>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
@@ -919,10 +920,12 @@ if(IS_TG){
     if(TGWA.setHeaderColor) TGWA.setHeaderColor("#eaf5e3");
   }catch(e){ /* SDK 调用失败不拦游戏 */ }
 }
-/* 广告总开关：TG 内关掉全部模拟广告入口（口径对齐微信发布版 ADS_VISIBLE=false：
-   入口消失、玩法不受影响）；普通浏览器保留模拟广告作试验田。
-   真广告（Adsgram）接入点在下方 showSimAd 处，本阶段不接。 */
+/* 广告总开关：模拟广告入口只在普通浏览器显示（试验田）；TG 内不弹模拟广告。
+   激励型入口（复活/道具+1/补给）的可见性走 AD_REWARD：浏览器=模拟广告、
+   TG=Adsgram 真广告（见下方 showSimAd 分发）；插屏非激励，TG 内继续隐藏。
+   主页模拟广告统计行仍只跟 ADS_VISIBLE，TG 内不出。 */
 var ADS_VISIBLE = !IS_TG;
+var AD_REWARD = ADS_VISIBLE || IS_TG;
 /* ================= i18n 中英双语（TG 版新增） =================
    源语言 = 中文：I18N_EN 以中文原文为键，参数化文案走 I18N_PAT 正则替换。
    应用方式 = DOM 文本节点翻译层：静态 HTML 与 JS 渲染（innerHTML/textContent）
@@ -1163,6 +1166,8 @@ var I18N_EN = {
 "🎁 领取奖励":"🎁 Claim Reward",
 "跳过广告":"Skip ad",
 "广告未看完，奖励没有发放":"Ad not finished — no reward given",
+"广告暂时加载失败，请稍后再试":"Ad failed to load — please try again later",
+"📺 广告 +1":"📺 Ad +1",
 "广告测试计数已清零":"Ad test counters reset",
 "已展示":"Shown",
 "已看完":"Completed",
@@ -2389,20 +2394,20 @@ function renderStats(){
   var pct = cfg.goal ? goalProgress() : (total ? S.clearedCount/total : 0);
   document.getElementById("prog-bar").style.width = (pct*100) + "%";
   var shLock = !propUnlocked("shuffle"), rmLock = !propUnlocked("remove"), unLock = !propUnlocked("undo");
-  document.getElementById("shuffle-n").textContent = shLock ? "🔒 第 3 关解锁" : (S.shuffleLeft > 0 ? "× " + S.shuffleLeft : (ADS_VISIBLE ? "📺 广告 +1" : "已用完"));
-  document.getElementById("remove-n").textContent = rmLock ? "🔒 第 5 关解锁" : (S.removeLeft > 0 ? "× " + S.removeLeft : (ADS_VISIBLE ? "📺 广告 +1" : "已用完"));
-  document.getElementById("undo-n").textContent = unLock ? "🔒 第 8 关解锁" : (S.undoLeft > 0 ? "× " + S.undoLeft : (ADS_VISIBLE ? "📺 广告 +1" : "已用完"));
+  document.getElementById("shuffle-n").textContent = shLock ? "🔒 第 3 关解锁" : (S.shuffleLeft > 0 ? "× " + S.shuffleLeft : (AD_REWARD ? "📺 广告 +1" : "已用完"));
+  document.getElementById("remove-n").textContent = rmLock ? "🔒 第 5 关解锁" : (S.removeLeft > 0 ? "× " + S.removeLeft : (AD_REWARD ? "📺 广告 +1" : "已用完"));
+  document.getElementById("undo-n").textContent = unLock ? "🔒 第 8 关解锁" : (S.undoLeft > 0 ? "× " + S.undoLeft : (AD_REWARD ? "📺 广告 +1" : "已用完"));
   document.getElementById("btn-shuffle").disabled = shLock || S.busy || S.over;
-  document.getElementById("btn-shuffle").classList.toggle("ad-ready", !shLock && S.shuffleLeft <= 0 && ADS_VISIBLE);
+  document.getElementById("btn-shuffle").classList.toggle("ad-ready", !shLock && S.shuffleLeft <= 0 && AD_REWARD);
   document.getElementById("btn-remove").disabled = rmLock || S.busy || S.over || (S.removeLeft > 0 && S.slot.length === 0);
-  document.getElementById("btn-remove").classList.toggle("ad-ready", !rmLock && S.removeLeft <= 0 && ADS_VISIBLE);
+  document.getElementById("btn-remove").classList.toggle("ad-ready", !rmLock && S.removeLeft <= 0 && AD_REWARD);
   document.getElementById("btn-undo").disabled = unLock || S.busy || S.over || (S.undoLeft > 0 && S.history.length === 0);
-  document.getElementById("btn-undo").classList.toggle("ad-ready", !unLock && S.undoLeft <= 0 && ADS_VISIBLE);
+  document.getElementById("btn-undo").classList.toggle("ad-ready", !unLock && S.undoLeft <= 0 && AD_REWARD);
   var gaLock = !propUnlocked("gather"), exLock = !propUnlocked("expand");
-  document.getElementById("gather-n").textContent = gaLock ? (S.mode === "endless" ? "🔒 第 10 层起" : "🔒 第 12 关解锁") : (S.gatherLeft > 0 ? "× " + S.gatherLeft : (ADS_VISIBLE ? "📺 广告 +1" : "已用完"));
-  document.getElementById("expand-n").textContent = exLock ? (S.mode === "endless" ? "🔒 第 10 层起" : "🔒 第 15 关解锁") : (S.slotMax > SLOT_MAX ? "本关 8 格中" : (S.expandLeft > 0 ? "× " + S.expandLeft : (ADS_VISIBLE ? "📺 广告 +1" : "已用完")));
+  document.getElementById("gather-n").textContent = gaLock ? (S.mode === "endless" ? "🔒 第 10 层起" : "🔒 第 12 关解锁") : (S.gatherLeft > 0 ? "× " + S.gatherLeft : (AD_REWARD ? "📺 广告 +1" : "已用完"));
+  document.getElementById("expand-n").textContent = exLock ? (S.mode === "endless" ? "🔒 第 10 层起" : "🔒 第 15 关解锁") : (S.slotMax > SLOT_MAX ? "本关 8 格中" : (S.expandLeft > 0 ? "× " + S.expandLeft : (AD_REWARD ? "📺 广告 +1" : "已用完")));
   document.getElementById("btn-gather").disabled = gaLock || S.busy || S.over;
-  document.getElementById("btn-gather").classList.toggle("ad-ready", !gaLock && S.gatherLeft <= 0 && ADS_VISIBLE);
+  document.getElementById("btn-gather").classList.toggle("ad-ready", !gaLock && S.gatherLeft <= 0 && AD_REWARD);
   document.getElementById("btn-expand").disabled = exLock || S.slotMax > SLOT_MAX || S.busy || S.over;
   document.getElementById("btn-expand").classList.toggle("ad-ready", !exLock && S.expandLeft <= 0 && S.slotMax <= SLOT_MAX && ADS_VISIBLE);
 }
@@ -3108,9 +3113,9 @@ document.getElementById("btn-exit-endless").addEventListener("click", function()
   toast("已回到章节地图");
 });
 
-/* ================= 模拟广告 =================
-   【广告集中分发点】真广告（Adsgram）接入时只改这一层：ADS_VISIBLE 之外
-   另加 TG 真广告分发（blockId + SDK 回调），showSimAd 保留为浏览器试验田实现。
+/* ================= 广告集中分发 =================
+   【广告集中分发点】showSimAd 按环境分发：TG 内走 Adsgram 真广告
+   （showAdsgramAd，按 adKind 路由 blockId）；普通浏览器走模拟广告试验田。
    统一入口 showSimAd：全部是测试假广告（明确标注、不联网、不跳转）。
    激励广告 5 秒倒计时结束才能领奖，中途关闭不发放；插屏 3 秒后可跳过、无奖励。
    统计存 localStorage stackgrab.adtest.v1（shown/completed/rewarded/revives），
@@ -3142,11 +3147,66 @@ function renderAdStats(){
   set("ad-shown", st.shown); set("ad-completed", st.completed);
   set("ad-rewarded", st.rewarded); set("ad-revives", st.revives); set("ad-sum-count", st.shown);
 }
+/* ================= Adsgram 真广告（TG 版，2026-11-30 接入） =================
+   仅 TG 环境经 showSimAd 路由到这一层。Reward 广告块（partner.adsgram.ai 平台
+   Market Stack，PlatformID 59061）：revive 复活 / props 道具+1 / supply 补给。
+   【转正开关】ADSGRAM_DEBUG=true 时 init 传 debug:true 出测试广告、不计统计；
+   送审通过后把这一处改为 false 即切正式投放，其余代码不用动。
+   守卫口径：SDK 缺失/init 抛错/show 同步抛错 → 只 toast「广告暂时加载失败」，
+   不发奖、不抛未捕获异常；show() 看完才 resolve(done=true) 发奖，
+   跳过/无填充/出错走 reject → 按模拟广告中途关闭同口径 toast、不发奖。
+   controller 按 kind 懒初始化（首次点击时）并缓存，不阻塞页面加载。 */
+var ADSGRAM_DEBUG = true;
+var ADSGRAM_BLOCKS = { revive: "62792", props: "62793", supply: "62794" };
+var _adsgramCtrls = {};
+var _adsgramBusy = false;
+function adsgramCtrl(kind){
+  if(_adsgramCtrls[kind]) return _adsgramCtrls[kind];
+  var bid = ADSGRAM_BLOCKS[kind];
+  if(!bid) return null;
+  if(typeof window === "undefined" || !window.Adsgram || typeof window.Adsgram.init !== "function") return null;
+  var ctrl = null;
+  try{ ctrl = window.Adsgram.init({ blockId: bid, debug: ADSGRAM_DEBUG }); }catch(e){ return null; }
+  if(ctrl) _adsgramCtrls[kind] = ctrl;
+  return ctrl;
+}
+function showAdsgramAd(kind, opts){
+  opts = opts || {};
+  if(_adsgramBusy) return;
+  var ctrl = adsgramCtrl(kind);
+  if(!ctrl || typeof ctrl.show !== "function"){
+    toast("广告暂时加载失败，请稍后再试", 1800);
+    if(opts.onClose) opts.onClose();
+    return;
+  }
+  _adsgramBusy = true;
+  var p = null;
+  try{ p = ctrl.show(); }catch(e){
+    _adsgramBusy = false;
+    toast("广告暂时加载失败，请稍后再试", 1800);
+    if(opts.onClose) opts.onClose();
+    return;
+  }
+  Promise.resolve(p).then(function(res){
+    _adsgramBusy = false;
+    if(res && res.done){ if(opts.onReward) opts.onReward(); }
+    else{ toast("广告未看完，奖励没有发放", 1800); if(opts.onClose) opts.onClose(); }
+  }, function(){
+    _adsgramBusy = false;
+    toast("广告未看完，奖励没有发放", 1800);
+    if(opts.onClose) opts.onClose();
+  });
+}
 var _adTimer = null, _adOpen = false;
 var _adEarlyClose = null; /* 当前打开中广告的「提前关闭」例程（遮罩点击逃生口用），cleanup 时清空 */
 function showSimAd(opts){
   opts = opts || {};
-  if(!ADS_VISIBLE){ /* TG 内保险丝：任何漏网入口都不弹模拟广告，插屏直接放行 */
+  if(IS_TG){ /* TG 内走 Adsgram 真广告；插屏（非激励）本轮不接、直接放行 */
+    if(opts.interstitial){ if(opts.onClose) opts.onClose(); return; }
+    showAdsgramAd(opts.adKind || "props", opts);
+    return;
+  }
+  if(!ADS_VISIBLE){ /* 保险丝：任何漏网入口都不弹模拟广告，插屏直接放行 */
     if(opts.interstitial && opts.onClose) opts.onClose();
     return;
   }
@@ -3229,9 +3289,9 @@ function showSimAd(opts){
   }, 120);
 }
 function adGrantProp(kind){
-  if(!ADS_VISIBLE){ toast("道具次数已用完，本关将就着打 💪", 1800); return; } /* TG 内：耗尽仅提示，不弹广告 */
+  if(!AD_REWARD){ toast("道具次数已用完，本关将就着打 💪", 1800); return; } /* 无任何广告通道时：耗尽仅提示 */
   var names = { shuffle:"🔀 洗牌", remove:"📤 移出", undo:"↩️ 撤回", gather:"🧲 凑齐", expand:"➕ 扩容" };
-  showSimAd({ title:"道具补给 · " + (names[kind] || "道具"), icon:"🧰", onReward:function(){
+  showSimAd({ adKind:"props", title:"道具补给 · " + (names[kind] || "道具"), icon:"🧰", onReward:function(){
     if(kind === "shuffle") S.shuffleLeft++;
     else if(kind === "remove") S.removeLeft++;
     else if(kind === "undo") S.undoLeft++;
@@ -3264,7 +3324,7 @@ function reviveReturnTiles(){
   return n;
 }
 function askRevive(){
-  showSimAd({ title:"复活续关", icon:"🆘", onReward:function(){
+  showSimAd({ adKind:"revive", title:"复活续关", icon:"🆘", onReward:function(){
     var st = adStatsGet();
     st.revives++; adStatsSave(); renderAdStats();
     var n = reviveReturnTiles();
@@ -3276,7 +3336,7 @@ function askRevive(){
   }});
 }
 function askSupply(btn){
-  showSimAd({ title:"过关补给", icon:"🎁", onReward:function(){
+  showSimAd({ adKind:"supply", title:"过关补给", icon:"🎁", onReward:function(){
     S.supplyBonus = true;
     if(btn){ btn.disabled = true; btn.textContent = "🎁 补给已领 · 下一关道具各 +1 ✓"; }
     toast("🎁 补给备好了：进入下一关时，已解锁道具各 +1 次", 2600);
@@ -3480,7 +3540,7 @@ function onWin(){
       "本轮已闯 <b>" + clearedDepth + "</b> 层 · 累计消除 <b>" + S.endlessCleared + "</b> 张 · 本轮得分 <b>" + S.endlessScore + "</b></p>" +
       "<p>下一层：" + nextCfg.total + " 张 / " + nextCfg.layers + " 层 / " + nextCfg.kinds + " 种 · 难度「" + endlessDiffLabel(clearedDepth + 1) + "」" + (nextCfg.goal ? " · <b>收集目标层</b>" : "") + (nextCfg.blind ? " · 盲盒 " + nextCfg.blind + " 张" : "") + "。道具会重新补给。</p>" +
       '<button class="big-btn" id="m-next">继续第 ' + (clearedDepth + 1) + " 层 →</button>" +
-      (ADS_VISIBLE ? '<br><button class="ghost-btn" id="m-ad-supply-e">📺 看广告领补给 · 下一层道具各 +1</button>' : '') +
+      (AD_REWARD ? '<br><button class="ghost-btn" id="m-ad-supply-e">📺 看广告领补给 · 下一层道具各 +1</button>' : '') +
       '<br><button class="ghost-btn" id="m-exit-endless">结束本轮 · 回章节地图</button>';
     overlay.classList.add("show");
     renderStats(); renderLevels(); renderGoal(); renderFreeze(); renderLock(); renderGlass(); renderEndless(); renderDaily(); renderModeBar();
@@ -3521,7 +3581,7 @@ function onWin(){
     (last
       ? '<button class="big-btn" id="m-again">再玩一轮（第 1 关）</button>'
       : '<button class="big-btn" id="m-next">下一关 →</button>') +
-    (ADS_VISIBLE ? '<br><button class="ghost-btn" id="m-ad-supply">📺 看广告领补给 · 下一关道具各 +1</button>' : '') +
+    (AD_REWARD ? '<br><button class="ghost-btn" id="m-ad-supply">📺 看广告领补给 · 下一关道具各 +1</button>' : '') +
     '<br><button class="ghost-btn" id="m-replay">重玩本关</button>';
   overlay.classList.add("show");
   renderStats(); renderLevels(); renderGoal(); renderFreeze(); renderLock(); renderGlass(); renderDaily(); renderModeBar();
@@ -3539,7 +3599,7 @@ function onLose(){
       "<h2>📅 今日关 · 槽满了 😖</h2>" +
       "<p>今天是「" + S.dailyCfg.ruleName + "」，还剩 <b>" + remainingTiles() + "</b> 张牌没消完，本关已得 <b>" + S.score + "</b> 分 · 最高连锁 <b>×" + S.maxCombo + "</b>。</p>" +
       "<p>每日关全天都是同一关、同一个牌面种子——重开还是这一关，正好换个拿牌顺序再战。完成状态只在过关时记，失败不扣任何东西。</p>" +
-      (S.revived || !ADS_VISIBLE ? "" : '<button class="big-btn" id="m-daily-revive">📺 看广告复活 · 移走 3 张散牌</button><br>') +
+      (S.revived || !AD_REWARD ? "" : '<button class="big-btn" id="m-daily-revive">📺 看广告复活 · 移走 3 张散牌</button><br>') +
       '<button class="big-btn" id="m-daily-retry">重试今日关</button>' +
       '<br><button class="ghost-btn" id="m-daily-exit2">回章节地图</button>';
     overlay.classList.add("show");
@@ -3561,7 +3621,7 @@ function onLose(){
       "本轮累计消除 <b>" + runCleared + "</b> 张 · 本轮得分 <b>" + runScore + "</b> · 本层最高连锁 <b>×" + S.maxCombo + "</b><br>" +
       "历史最佳纪录：<b>第 " + S.endlessBest + " 层</b> · 最高分 <b>" + S.endlessBestScore + "</b></p>" +
       "<p>无限挑战没有终点：牌面、层数和盲盒会一直往上加。再来一轮从第 1 层重新冲，或者单重试这一层练手。</p>" +
-      (S.revived || !ADS_VISIBLE ? "" : '<button class="big-btn" id="m-revive-endless">📺 看广告复活 · 移走 3 张散牌</button><br>') +
+      (S.revived || !AD_REWARD ? "" : '<button class="big-btn" id="m-revive-endless">📺 看广告复活 · 移走 3 张散牌</button><br>') +
       '<button class="big-btn" id="m-again-endless">♾️ 再来一轮（从第 1 层）</button>' +
       '<br><button class="ghost-btn" id="m-retry-endless">重试第 ' + reached + ' 层（新牌面）</button> ' +
       '<button class="ghost-btn" id="m-exit-endless2">回章节地图</button>';
@@ -3581,7 +3641,7 @@ function onLose(){
     "<p>7 格被不同的牌塞满，没能凑出最后一组。<br>还剩 <b>" + remainingTiles() + "</b> 张牌没消完，本关已得 <b>" + S.score + "</b> 分 · 最高连锁 <b>×" + S.maxCombo + "</b>。</p>" +
     (cfg.goal ? "<p>BOSS 关只盯目标种类：草莓、奶酪、西瓜，其他牌能不碰就别碰，槽位留给目标。</p>" : "") +
     "<p>小提示：槽里有 4 张以上时，只拿「槽里已经有的种类」和「能立刻凑三的牌」，别再开新种类；实在危险就用移出" + undoTip + "</p>" +
-    (S.revived || !ADS_VISIBLE ? "" : '<button class="big-btn" id="m-revive">📺 看广告复活 · 移走 3 张散牌</button><br>') +
+    (S.revived || !AD_REWARD ? "" : '<button class="big-btn" id="m-revive">📺 看广告复活 · 移走 3 张散牌</button><br>') +
     '<button class="big-btn" id="m-retry">重开本关（' + cfg.name + '）</button>' +
     '<br><button class="ghost-btn" id="m-first">回选关地图</button>';
   overlay.classList.add("show");
