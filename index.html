@@ -896,6 +896,16 @@
       <div class="ad-card" id="ad-card"><!-- filled by JS --></div>
     </div>
 
+    <div class="overlay" id="mtg-tip-overlay" role="dialog" aria-modal="true" aria-label="看广告提示">
+      <div class="card">
+        <h2>📺 看广告领奖励</h2>
+        <p>广告开始后请等倒计时结束，点广告右上角的 ✕ 关闭即可领取奖励。</p>
+        <p>不要点击广告里的按钮或链接，点出去会领不到奖励。</p>
+        <button class="big-btn" id="mtg-tip-ok" type="button">知道了，看广告</button>
+        <br><button class="ghost-btn" id="mtg-tip-cancel" type="button">先不看了</button>
+      </div>
+    </div>
+
 <script>
 "use strict";
 /* ================= Telegram Mini App 适配（TG 版新增，基线无此段） =================
@@ -1161,6 +1171,12 @@ var I18N_EN = {
 "跳过广告":"Skip ad",
 "广告未看完，奖励没有发放":"Ad not finished — no reward given",
 "广告暂时加载失败，请稍后再试":"Ad failed to load — please try again later",
+"看广告提示":"Ad tips",
+"📺 看广告领奖励":"📺 Watch an ad, earn a reward",
+"广告开始后请等倒计时结束，点广告右上角的 ✕ 关闭即可领取奖励。":"Once the ad starts, wait for the countdown to finish, then tap the ✕ at the ad's top-right corner to close it and claim your reward.",
+"不要点击广告里的按钮或链接，点出去会领不到奖励。":"Do not tap any button or link inside the ad — tapping out leaves the game and you may lose the reward.",
+"知道了，看广告":"Got it — watch the ad",
+"先不看了":"Not now",
 "📺 广告 +1":"📺 Ad +1",
 "广告测试计数已清零":"Ad test counters reset",
 "已展示":"Shown",
@@ -3141,46 +3157,146 @@ function renderAdStats(){
   set("ad-shown", st.shown); set("ad-completed", st.completed);
   set("ad-rewarded", st.rewarded); set("ad-revives", st.revives); set("ad-sum-count", st.shown);
 }
-/* ================= Monetag 真广告（TG 版，2026-12-04 接入） =================
+/* ================= Monetag 真广告（TG 版，2026-12-04 接入；同日「小改法」补丁） =================
 仅 TG 环境经 showSimAd 路由到这一层。Monetag TMA SDK（head 内
 libtl.com/sdk.js，data-zone=12421619）加载后提供全局函数
 show_12421619()，三个激励位（revive 复活 / props 道具+1 / supply 补给）
-共用同一 zone，不再按 adKind 区分广告块。
-show_12421619() 返回 Promise：必须 resolve 且回调结果
+共用同一 zone，按 kind 以 requestVar 区分。
+发奖判据（不变）：show 的 Promise 必须 resolve 且回调结果
 reward_event_type === "valued" 才发奖；提前关闭 / non_valued / reject
 一律不发奖，按「广告未看完」toast 收尾。
-守卫口径：busy 防重入（一单在途时新点击静默忽略）；一次性 settled
-守卫保证只结算一次；60 秒超时兜底，Promise 永不结算也不会卡死入口；
-SDK 缺失 / 调用同步抛错 → 只 toast「广告暂时加载失败」，不发奖、
-不抛未捕获异常。函数为页面级全局（SDK 异步加载），点击时现取现判，
-不阻塞页面加载。 */
+「小改法」补丁（事故调研 MONETAG_REWARD_ISSUE.md 改法 1）：
+1) ymid：每次展示生成唯一 ymid（tg<telegram_id>_位别_时间戳_序号_随机串），
+   show 以对象参数 {ymid, requestVar: kind} 传入，便于后台对账；
+2) preload：进关卡时预加载 props、结算弹窗出现时预加载 supply/revive，
+   与后续 show 传相同 ymid + requestVar 复用同一条广告；每位同时只允许
+   一条在途/就绪的预加载，预加载失败只作废会话、绝不提示、不影响游玩；
+3) 看广告前提示：点任一激励位先弹提示（等倒计时结束点 ✕ 关闭领奖、
+   不要点广告内按钮/链接），玩家确认后才真正调 show，取消则什么都不
+   发生（不调 show、不发奖、不走 onClose）；
+4) 失败可分辨：reject 的错误信息含「Failed to verify the ad show」时记
+   console 标记 [monetag] verify_failed（校验失败，疑似回调确认丢失），
+   其余 reject 记 [monetag] ad_failed、non_valued 记 [monetag] non_valued、
+   60 秒超时记 [monetag] timeout；玩家侧提示口径不变。
+守卫口径：busy 防重入（提示打开期间与一单在途时新点击静默忽略）；
+一次性 settled 守卫保证只结算一次；60 秒超时兜底，Promise 永不结算也
+不会卡死入口；SDK 缺失 / 调用同步抛错 → 只 toast「广告暂时加载失败」，
+不发奖、不抛未捕获异常。函数为页面级全局（SDK 异步加载），用时现取。 */
 var _monetagBusy = false;
+var _mtgSessions = {}; /* kind -> { ymid, state: "loading"|"ready"|"failed" } */
+var _mtgSeq = 0;
+function mtgFn(){
+  return (typeof window !== "undefined" && typeof window.show_12421619 === "function") ? window.show_12421619 : null;
+}
+function mtgNewYmid(kind){
+  _mtgSeq++;
+  var uid = "";
+  try{ if(TGWA && TGWA.initDataUnsafe && TGWA.initDataUnsafe.user && TGWA.initDataUnsafe.user.id) uid = TGWA.initDataUnsafe.user.id; }catch(e){}
+  return (uid ? "tg" + uid : "tg") + "_" + kind + "_" + Date.now().toString(36) + "_" + _mtgSeq.toString(36) + Math.floor(Math.random() * 1679616).toString(36);
+}
+function mtgPreload(kind){
+  if(!IS_TG) return;
+  var fn = mtgFn();
+  if(!fn) return;
+  var cur = _mtgSessions[kind];
+  if(cur && (cur.state === "loading" || cur.state === "ready")) return; /* 已有在途/就绪会话，不重复并发预加载 */
+  var sess = { ymid: mtgNewYmid(kind), state: "loading" };
+  _mtgSessions[kind] = sess;
+  var p = null;
+  try{ p = fn({ type: "preload", ymid: sess.ymid, requestVar: kind }); }
+  catch(e){ sess.state = "failed"; return; }
+  Promise.resolve(p).then(function(){
+    if(_mtgSessions[kind] === sess) sess.state = "ready";
+  }, function(){
+    if(_mtgSessions[kind] === sess) sess.state = "failed"; /* 预加载失败静默作废，不提示玩家 */
+  });
+}
+/* ---- 看广告前提示弹窗（#mtg-tip-overlay，复用 .overlay/.card 样式与 i18n） ---- */
+var _mtgTipCb = null;
+function mtgAskTip(cb){
+  var ov = document.getElementById("mtg-tip-overlay");
+  if(!ov){ cb(true); return; } /* 弹窗节点缺失时不阻断广告主流程 */
+  _mtgTipCb = cb;
+  ov.classList.add("show");
+}
+function mtgTipDone(ok){
+  var ov = document.getElementById("mtg-tip-overlay");
+  if(ov) ov.classList.remove("show");
+  var cb = _mtgTipCb; _mtgTipCb = null;
+  if(cb) cb(ok);
+}
+(function(){
+  var okBtn = document.getElementById("mtg-tip-ok");
+  var noBtn = document.getElementById("mtg-tip-cancel");
+  var ov = document.getElementById("mtg-tip-overlay");
+  if(okBtn) okBtn.addEventListener("click", function(){ mtgTipDone(true); });
+  if(noBtn) noBtn.addEventListener("click", function(){ mtgTipDone(false); });
+  if(ov) ov.addEventListener("click", function(e){ if(e.target === ov) mtgTipDone(false); }); /* 点卡片外空白 = 取消 */
+})();
+/* 结算弹窗（补给/复活入口所在）出现时，预加载对应两位 */
+if(typeof MutationObserver !== "undefined" && typeof overlay !== "undefined" && overlay){
+  new MutationObserver(function(){
+    if(overlay.classList.contains("show")){ mtgPreload("supply"); mtgPreload("revive"); }
+  }).observe(overlay, { attributes: true, attributeFilter: ["class"] });
+}
 function showMonetagAd(kind, opts){
-opts = opts || {};
-if(_monetagBusy) return;
-var fn = (typeof window!== "undefined")? window.show_12421619: null;
-if(typeof fn!== "function"){
-toast("广告暂时加载失败，请稍后再试", 1800);
-if(opts.onClose) opts.onClose();
-return;
+  opts = opts || {};
+  if(_monetagBusy) return;
+  var fn = mtgFn();
+  if(!fn){
+    toast("广告暂时加载失败，请稍后再试", 1800);
+    if(opts.onClose) opts.onClose();
+    return;
+  }
+  _monetagBusy = true;
+  mtgAskTip(function(ok){
+    if(!ok){ _monetagBusy = false; return; } /* 取消：什么都不发生 */
+    mtgShowNow(kind, opts, fn);
+  });
 }
-_monetagBusy = true;
-var settled = false;
-var timer = setTimeout(function(){ settle(false, true);}, 60000); /* 60 秒无结算按加载失败收尾，防卡死 */
-function settle(granted, loadFail){
-if(settled) return; settled = true;
-clearTimeout(timer);
-_monetagBusy = false;
-if(granted){ if(opts.onReward) opts.onReward(); return;}
-toast(loadFail? "广告暂时加载失败，请稍后再试": "广告未看完，奖励没有发放", 1800);
-if(opts.onClose) opts.onClose();
-}
-var p = null;
-try{ p = fn();}catch(e){ settle(false, true); return;}
-Promise.resolve(p).then(function(res){
-if(res && res.reward_event_type === "valued") settle(true);
-else settle(false, false);
-}, function(){ settle(false, false);});
+function mtgShowNow(kind, opts, fn){
+  var sess = _mtgSessions[kind];
+  if(!sess) sess = { ymid: mtgNewYmid(kind), state: "none" };
+  delete _mtgSessions[kind]; /* 本次展示消费该会话（与 preload 同 ymid）；结算后由 settle 末尾重新预加载 */
+  var settled = false;
+  var timer = setTimeout(function(){ settle(false, true, "timeout"); }, 60000); /* 60 秒无结算按加载失败收尾，防卡死 */
+  function settle(granted, loadFail, why){
+    if(settled) return; settled = true;
+    clearTimeout(timer);
+    _monetagBusy = false;
+    if(why === "timeout"){ try{ console.warn("[monetag] timeout kind=" + kind + " ymid=" + sess.ymid); }catch(e){} }
+    if(granted){ if(opts.onReward) opts.onReward(); }
+    else{
+      toast(loadFail ? "广告暂时加载失败，请稍后再试" : "广告未看完，奖励没有发放", 1800);
+      if(opts.onClose) opts.onClose();
+    }
+    mtgPreload(kind); /* 为下一次同位展示重新备一条 */
+  }
+  var p = null;
+  try{ p = fn({ ymid: sess.ymid, requestVar: kind }); }
+  catch(e){
+    try{ console.warn("[monetag] ad_failed kind=" + kind + " ymid=" + sess.ymid + " err=sync_throw"); }catch(e2){}
+    settle(false, true, "throw");
+    return;
+  }
+  Promise.resolve(p).then(function(res){
+    if(res && res.reward_event_type === "valued") settle(true, false, "valued");
+    else{
+      try{ console.info("[monetag] non_valued kind=" + kind + " ymid=" + sess.ymid); }catch(e){}
+      settle(false, false, "non_valued");
+    }
+  }, function(err){
+    var msg = "";
+    try{ msg = err && err.message ? String(err.message) : String(err || ""); }catch(e){}
+    if(msg.indexOf("Failed to verify the ad show") >= 0){
+      /* 校验失败：疑似确认轮询未跑完/回调丢失（见 MONETAG_REWARD_ISSUE.md 路径 A），与普通失败分开记录 */
+      try{ console.warn("[monetag] verify_failed kind=" + kind + " ymid=" + sess.ymid); }catch(e){}
+      settle(false, false, "verify_failed");
+    }else{
+      try{ console.warn("[monetag] ad_failed kind=" + kind + " ymid=" + sess.ymid + " err=" + msg); }catch(e){}
+      settle(false, false, "ad_failed");
+    }
+  });
 }
 var _adTimer = null, _adOpen = false;
 var _adEarlyClose = null; /* 当前打开中广告的「提前关闭」例程（遮罩点击逃生口用），cleanup 时清空 */
@@ -3395,6 +3511,7 @@ function startEndlessLevel(n, keepScore){
   renderAll();
   showView("game");
   scrollToGame();
+  mtgPreload("props"); /* 进关卡预加载道具位广告（非 TG/无 SDK 时静默跳过） */
   if(cfg.goal) toast("第 " + n + " 层是收集目标层：集齐目标就进下一层", 2600);
   else if(cfg.blind) toast("无限第 " + n + " 层 · " + endlessDiffLabel(n) + " · 有 🎁 盲盒牌", 2200);
 }
@@ -3428,6 +3545,7 @@ function startDailyLevel(){
   renderAll();
   showView("game");
   scrollToGame();
+  mtgPreload("props"); /* 进关卡预加载道具位广告（非 TG/无 SDK 时静默跳过） */
 }
 function startLevel(i, keepScore){
   S.mode = "chapter"; S.endlessCfg = null;
@@ -3454,6 +3572,7 @@ function startLevel(i, keepScore){
   renderAll();
   showView("game");
   scrollToGame();
+  mtgPreload("props"); /* 进关卡预加载道具位广告（非 TG/无 SDK 时静默跳过） */
   if(cfg.goal) toast("Boss 关：集齐目标种类就过关，不用清完所有牌", 2600);
   else if(cfg.locked) toast("这一关有 ⛓️ 锁链牌：看牌下徽章的钥匙图案，先凑齐一组钥匙三消断链", 2600);
   else if(cfg.glass) toast("这一关有 🪟 玻璃罩牌：揭开后先点一次敲碎，再点一次拿牌", 2400);
