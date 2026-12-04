@@ -7,7 +7,8 @@
     <link rel="icon" href="data:," />
     <!-- Telegram Mini App SDK：必须在主 script 之前加载；普通浏览器里它只会留一个 platform=unknown 的空壳，下方 init 有守卫、零影响 -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+    <!-- Monetag TMA SDK（zone 12421619）：加载后提供全局函数 show_12421619；普通浏览器里调用方有守卫、无填充即友好提示，不影响游戏本体 -->
+    <script src="https://libtl.com/sdk.js" data-zone="12421619" data-sdk="show_12421619"></script>
     <title>市集叠叠消</title>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
@@ -911,11 +912,11 @@ if(IS_TG){
     if(TGWA.setHeaderColor) TGWA.setHeaderColor("#eaf5e3");
   }catch(e){ /* SDK 调用失败不拦游戏 */ }
 }
-/* 广告总开关（TG 版构建口径，2026-11-30 去模拟广告痕迹，为 Adsgram 送审）：
+/* 广告总开关（TG 版构建口径，2026-11-30 去模拟广告痕迹）：
    本构建模拟广告整体下线，ADS_VISIBLE 恒 false——任何环境都不渲染模拟广告
    统计面板（面板标记已移除）、不弹模拟广告浮层、不显示模拟广告入口。
    激励型入口（复活/道具+1/补给）的可见性走 AD_REWARD：仅 TG 内为真
-   （Adsgram 真广告，见下方 showSimAd 分发）；普通浏览器 = 无广告版，
+   （Monetag 真广告，见下方 showSimAd 分发）；普通浏览器 = 无广告版，
    激励入口直接不显示、插屏不触发，游戏本体完整可玩。 */
 var ADS_VISIBLE = false;
 var AD_REWARD = ADS_VISIBLE || IS_TG;
@@ -3107,8 +3108,8 @@ document.getElementById("btn-exit-endless").addEventListener("click", function()
 });
 
 /* ================= 广告集中分发 =================
-   【广告集中分发点】showSimAd 按环境分发：TG 内走 Adsgram 真广告
-   （showAdsgramAd，按 adKind 路由 blockId）；普通浏览器为无广告版：
+   【广告集中分发点】showSimAd 按环境分发：TG 内走 Monetag 真广告
+   （showMonetagAd，三个激励位共用 zone 12421619）；普通浏览器为无广告版：
    激励入口不渲染（AD_REWARD=false），万一有漏网调用由下方保险丝拦截
    （插屏直接放行、其余静默返回），其后的模拟广告实现保留但不可达。
    统计存 localStorage stackgrab.adtest.v1（shown/completed/rewarded/revives），
@@ -3140,95 +3141,54 @@ function renderAdStats(){
   set("ad-shown", st.shown); set("ad-completed", st.completed);
   set("ad-rewarded", st.rewarded); set("ad-revives", st.revives); set("ad-sum-count", st.shown);
 }
-/* ================= Adsgram 真广告（TG 版，2026-11-30 接入） =================
-   仅 TG 环境经 showSimAd 路由到这一层。Reward 广告块（partner.adsgram.ai 平台
-   Market Stack，PlatformID 59061）：revive 复活 / props 道具+1 / supply 补给。
-   【转正开关】ADSGRAM_DEBUG=false 为正式版（送审与上线均用此版）；改回 true
-   时 init 传 debug:true 出测试广告、不计统计，仅供自测，勿带 true 送审。
-   守卫口径：SDK 缺失/init 抛错/show 同步抛错 → 只 toast「广告暂时加载失败」，
-   不发奖、不抛未捕获异常；show() 看完才 resolve(done=true) 发奖，
-   跳过/无填充/出错走 reject → 按模拟广告中途关闭同口径 toast、不发奖。
-   controller 按 kind 懒初始化（首次点击时）并缓存，不阻塞页面加载。
-   默认弹窗抑制：init 后给 controller 挂 onBannerNotFound/onError/
-   onTooLongSession/onNonStopShow 监听（据官方文档，订阅后 SDK 不再弹默认
-   英文 alert）；错误类事件只记 console，并在有广告请求等待时经一次性守卫
-   按 reject 路径收尾，与 show() 的 Promise 结算互斥、只结算一次。 */
-var ADSGRAM_DEBUG = false;
-var ADSGRAM_BLOCKS = { revive: "63104", props: "63105", supply: "63106" };
-var _adsgramCtrls = {};
-var _adsgramBusy = false;
-var _adsgramPending = null; /* 当前等待结算的广告请求 {kind, settled, reward, fail}：事件与 Promise 共用一次性守卫 */
-function adsgramEvtHandler(kind, evName, settle){
-  return function(){
-    try{ console.log("[Adsgram] " + evName + " kind=" + kind); }catch(e){}
-    if(!settle) return; /* onNonStopShow 属播放状态通知（可连播多条），非失败：只记日志，结算仍以 show() 的 Promise 为准 */
-    var pd = _adsgramPending;
-    if(pd && !pd.settled && pd.kind === kind) pd.fail();
-  };
+/* ================= Monetag 真广告（TG 版，2026-12-04 接入） =================
+仅 TG 环境经 showSimAd 路由到这一层。Monetag TMA SDK（head 内
+libtl.com/sdk.js，data-zone=12421619）加载后提供全局函数
+show_12421619()，三个激励位（revive 复活 / props 道具+1 / supply 补给）
+共用同一 zone，不再按 adKind 区分广告块。
+show_12421619() 返回 Promise：必须 resolve 且回调结果
+reward_event_type === "valued" 才发奖；提前关闭 / non_valued / reject
+一律不发奖，按「广告未看完」toast 收尾。
+守卫口径：busy 防重入（一单在途时新点击静默忽略）；一次性 settled
+守卫保证只结算一次；60 秒超时兜底，Promise 永不结算也不会卡死入口；
+SDK 缺失 / 调用同步抛错 → 只 toast「广告暂时加载失败」，不发奖、
+不抛未捕获异常。函数为页面级全局（SDK 异步加载），点击时现取现判，
+不阻塞页面加载。 */
+var _monetagBusy = false;
+function showMonetagAd(kind, opts){
+opts = opts || {};
+if(_monetagBusy) return;
+var fn = (typeof window!== "undefined")? window.show_12421619: null;
+if(typeof fn!== "function"){
+toast("广告暂时加载失败，请稍后再试", 1800);
+if(opts.onClose) opts.onClose();
+return;
 }
-function adsgramCtrl(kind){
-  if(_adsgramCtrls[kind]) return _adsgramCtrls[kind];
-  var bid = ADSGRAM_BLOCKS[kind];
-  if(!bid) return null;
-  if(typeof window === "undefined" || !window.Adsgram || typeof window.Adsgram.init !== "function") return null;
-  var ctrl = null;
-  try{ ctrl = window.Adsgram.init({ blockId: bid, debug: ADSGRAM_DEBUG }); }catch(e){ return null; }
-  if(ctrl){
-    if(typeof ctrl.addEventListener === "function"){
-      var evs = [["onBannerNotFound", true], ["onError", true], ["onTooLongSession", true], ["onNonStopShow", false]];
-      for(var i = 0; i < evs.length; i++){
-        try{ ctrl.addEventListener(evs[i][0], adsgramEvtHandler(kind, evs[i][0], evs[i][1])); }catch(e){}
-      }
-    }
-    _adsgramCtrls[kind] = ctrl;
-  }
-  return ctrl;
+_monetagBusy = true;
+var settled = false;
+var timer = setTimeout(function(){ settle(false, true);}, 60000); /* 60 秒无结算按加载失败收尾，防卡死 */
+function settle(granted, loadFail){
+if(settled) return; settled = true;
+clearTimeout(timer);
+_monetagBusy = false;
+if(granted){ if(opts.onReward) opts.onReward(); return;}
+toast(loadFail? "广告暂时加载失败，请稍后再试": "广告未看完，奖励没有发放", 1800);
+if(opts.onClose) opts.onClose();
 }
-function showAdsgramAd(kind, opts){
-  opts = opts || {};
-  if(_adsgramBusy) return;
-  var ctrl = adsgramCtrl(kind);
-  if(!ctrl || typeof ctrl.show !== "function"){
-    toast("广告暂时加载失败，请稍后再试", 1800);
-    if(opts.onClose) opts.onClose();
-    return;
-  }
-  _adsgramBusy = true;
-  var pd = { kind: kind, settled: false,
-    reward: function(){
-      if(pd.settled) return; pd.settled = true;
-      if(_adsgramPending === pd) _adsgramPending = null;
-      _adsgramBusy = false;
-      if(opts.onReward) opts.onReward();
-    },
-    fail: function(){
-      if(pd.settled) return; pd.settled = true;
-      if(_adsgramPending === pd) _adsgramPending = null;
-      _adsgramBusy = false;
-      toast("广告未看完，奖励没有发放", 1800);
-      if(opts.onClose) opts.onClose();
-    }
-  };
-  _adsgramPending = pd;
-  var p = null;
-  try{ p = ctrl.show(); }catch(e){
-    if(_adsgramPending === pd) _adsgramPending = null;
-    _adsgramBusy = false;
-    toast("广告暂时加载失败，请稍后再试", 1800);
-    if(opts.onClose) opts.onClose();
-    return;
-  }
-  Promise.resolve(p).then(function(res){
-    if(res && res.done) pd.reward(); else pd.fail();
-  }, function(){ pd.fail(); });
+var p = null;
+try{ p = fn();}catch(e){ settle(false, true); return;}
+Promise.resolve(p).then(function(res){
+if(res && res.reward_event_type === "valued") settle(true);
+else settle(false, false);
+}, function(){ settle(false, false);});
 }
 var _adTimer = null, _adOpen = false;
 var _adEarlyClose = null; /* 当前打开中广告的「提前关闭」例程（遮罩点击逃生口用），cleanup 时清空 */
 function showSimAd(opts){
   opts = opts || {};
-  if(IS_TG){ /* TG 内走 Adsgram 真广告；插屏（非激励）本轮不接、直接放行 */
+  if(IS_TG){ /* TG 内走 Monetag 真广告；插屏（非激励）本轮不接、直接放行 */
     if(opts.interstitial){ if(opts.onClose) opts.onClose(); return; }
-    showAdsgramAd(opts.adKind || "props", opts);
+    showMonetagAd(opts.adKind || "props", opts);
     return;
   }
   if(!ADS_VISIBLE){ /* 保险丝：任何漏网入口都不弹模拟广告，插屏直接放行 */
