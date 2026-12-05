@@ -1171,6 +1171,7 @@ var I18N_EN = {
 "跳过广告":"Skip ad",
 "广告未看完，奖励没有发放":"Ad not finished — no reward given",
 "广告暂时加载失败，请稍后再试":"Ad failed to load — please try again later",
+"广告方暂未确认观看，本次免费送你":"The ad network didn't confirm your view — this reward is free, on us",
 "看广告提示":"Ad tips",
 "📺 看广告领奖励":"📺 Watch an ad, earn a reward",
 "广告开始后请等倒计时结束，点广告右上角的 ✕ 关闭即可领取奖励。":"Once the ad starts, wait for the countdown to finish, then tap the ✕ at the ad's top-right corner to close it and claim your reward.",
@@ -3157,14 +3158,16 @@ function renderAdStats(){
   set("ad-shown", st.shown); set("ad-completed", st.completed);
   set("ad-rewarded", st.rewarded); set("ad-revives", st.revives); set("ad-sum-count", st.shown);
 }
-/* ================= Monetag 真广告（TG 版，2026-12-04 接入；同日「小改法」补丁） =================
+/* ================= Monetag 真广告（TG 版，2026-12-04 接入；同日「小改法」补丁；2026-12-05「失败免费发」兜底） =================
 仅 TG 环境经 showSimAd 路由到这一层。Monetag TMA SDK（head 内
 libtl.com/sdk.js，data-zone=12421619）加载后提供全局函数
 show_12421619()，三个激励位（revive 复活 / props 道具+1 / supply 补给）
 共用同一 zone，按 kind 以 requestVar 区分。
-发奖判据（不变）：show 的 Promise 必须 resolve 且回调结果
-reward_event_type === "valued" 才发奖；提前关闭 / non_valued / reject
-一律不发奖，按「广告未看完」toast 收尾。
+发奖判据：show 的 Promise resolve 且回调结果
+reward_event_type === "valued" 为计费发奖；四类失败（non_valued /
+verify_failed / ad_failed / 60 秒 timeout）改走「失败免费发」兜底
+（见下 5)，与 valued 走完全相同的 onReward 路径发放；同步抛错 /
+SDK 缺失仍不发奖（广告根本没起来），按「广告暂时加载失败」toast 收尾。
 「小改法」补丁（事故调研 MONETAG_REWARD_ISSUE.md 改法 1）：
 1) ymid：每次展示生成唯一 ymid（tg<telegram_id>_位别_时间戳_序号_随机串），
    show 以对象参数 {ymid, requestVar: kind} 传入，便于后台对账；
@@ -3177,7 +3180,18 @@ reward_event_type === "valued" 才发奖；提前关闭 / non_valued / reject
 4) 失败可分辨：reject 的错误信息含「Failed to verify the ad show」时记
    console 标记 [monetag] verify_failed（校验失败，疑似回调确认丢失），
    其余 reject 记 [monetag] ad_failed、non_valued 记 [monetag] non_valued、
-   60 秒超时记 [monetag] timeout；玩家侧提示口径不变。
+   60 秒超时记 [monetag] timeout；四类失败触发免费发放时，标记在分类后
+   追加 free_grant（如 [monetag] non_valued free_grant），便于对账区分
+   计费发奖与免费发奖次数；
+5) 失败免费发兜底（2026-12-05，用户拍板）：Monetag 后台把本应用展示
+   全部判零价值（non_valued），前端永远等不到 valued——玩家看完广告却
+   拿不到复活/道具会弃游。故 show 已实际调用并以上述四类失败结算时，
+   奖励照发：走与 valued 完全相同的 onReward 路径（一次性 settled 守卫
+   保证不重复发放），原有奖励到账反馈照常出现，随后延时补一条
+   「广告方暂未确认观看，本次免费送你」toast 与正常发奖区分；原「没看完」
+   文案在这四类失败上不再使用。不设每日上限（存档本地制、奖励为软
+   消耗品，优先保玩家体验）。提示弹窗取消 / busy 在途连点 / SDK 缺失 /
+   同步抛错仍不发奖。
 守卫口径：busy 防重入（提示打开期间与一单在途时新点击静默忽略）；
 一次性 settled 守卫保证只结算一次；60 秒超时兜底，Promise 永不结算也
 不会卡死入口；SDK 缺失 / 调用同步抛错 → 只 toast「广告暂时加载失败」，
@@ -3264,8 +3278,14 @@ function mtgShowNow(kind, opts, fn){
     if(settled) return; settled = true;
     clearTimeout(timer);
     _monetagBusy = false;
-    if(why === "timeout"){ try{ console.warn("[monetag] timeout kind=" + kind + " ymid=" + sess.ymid); }catch(e){} }
+    if(why === "timeout"){ try{ console.warn("[monetag] timeout free_grant kind=" + kind + " ymid=" + sess.ymid); }catch(e){} }
     if(granted){ if(opts.onReward) opts.onReward(); }
+    else if(why === "non_valued" || why === "verify_failed" || why === "ad_failed" || why === "timeout"){
+      /* 失败免费发兜底：与 valued 完全相同的发放路径，奖励到账反馈照常；
+         免费文案延时到奖励反馈 toast 之后补出，与正常发奖区分 */
+      if(opts.onReward) opts.onReward();
+      setTimeout(function(){ toast("广告方暂未确认观看，本次免费送你", 2600); }, 3000);
+    }
     else{
       toast(loadFail ? "广告暂时加载失败，请稍后再试" : "广告未看完，奖励没有发放", 1800);
       if(opts.onClose) opts.onClose();
@@ -3282,7 +3302,7 @@ function mtgShowNow(kind, opts, fn){
   Promise.resolve(p).then(function(res){
     if(res && res.reward_event_type === "valued") settle(true, false, "valued");
     else{
-      try{ console.info("[monetag] non_valued kind=" + kind + " ymid=" + sess.ymid); }catch(e){}
+      try{ console.info("[monetag] non_valued free_grant kind=" + kind + " ymid=" + sess.ymid); }catch(e){}
       settle(false, false, "non_valued");
     }
   }, function(err){
@@ -3290,10 +3310,10 @@ function mtgShowNow(kind, opts, fn){
     try{ msg = err && err.message ? String(err.message) : String(err || ""); }catch(e){}
     if(msg.indexOf("Failed to verify the ad show") >= 0){
       /* 校验失败：疑似确认轮询未跑完/回调丢失（见 MONETAG_REWARD_ISSUE.md 路径 A），与普通失败分开记录 */
-      try{ console.warn("[monetag] verify_failed kind=" + kind + " ymid=" + sess.ymid); }catch(e){}
+      try{ console.warn("[monetag] verify_failed free_grant kind=" + kind + " ymid=" + sess.ymid); }catch(e){}
       settle(false, false, "verify_failed");
     }else{
-      try{ console.warn("[monetag] ad_failed kind=" + kind + " ymid=" + sess.ymid + " err=" + msg); }catch(e){}
+      try{ console.warn("[monetag] ad_failed free_grant kind=" + kind + " ymid=" + sess.ymid + " err=" + msg); }catch(e){}
       settle(false, false, "ad_failed");
     }
   });
