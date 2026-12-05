@@ -659,6 +659,75 @@
         .stars span{ animation:none; }
         .combo{ animation-duration:.01s; }
       }
+      /* ---------- v12: premium vector art pass ---------- */
+      /* custom SVG faces fill the round .emo well */
+      .tile .emo svg, .cell .emo svg{ display:block; }
+      .emo svg{ width:100%; height:100%; }
+      .tile .emo{ padding:7%; } .cell .emo{ padding:8%; }
+      /* frost badge is now an inline SVG chip, not an emoji pseudo-element */
+      .tile.frozen::after{ content:""; display:none; }
+      .frost-overlay::before, .frost-overlay::after{ content:""; }
+      .frost-badge{ position:absolute; top:-9px; right:-9px; width:24px; height:24px; z-index:6; background:#e7f5ff; border:1.5px solid #74c0fc; border-radius:50%; display:flex; align-items:center; justify-content:center; filter:drop-shadow(0 1px 2px rgba(30,80,120,.45)); pointer-events:none; padding:3px; }
+      /* lock overlay art (chain + key) and key badge */
+      .lock-art{ position:absolute; top:50%; left:50%; transform:translate(-50%,-56%); width:76%; z-index:5; pointer-events:none; filter:drop-shadow(0 1px 1px rgba(60,40,0,.5)); }
+      .lock-art svg{ display:block; width:100%; height:auto; }
+      .lock-badge{ display:inline-flex; align-items:center; gap:3px; }
+      .lock-badge .key-art{ width:15px; height:15px; display:inline-flex; flex:0 0 auto; }
+      .lock-badge .key-art svg{ width:100%; height:100%; display:block; }
+      /* hero tiles: glossy cards carrying the same SVG faces */
+      .hero-tile{ position:absolute; bottom:20px; transform:translateX(-50%); border:2px solid var(--tile-edge); border-radius:22%; display:flex; align-items:center; justify-content:center; padding:6px; box-shadow:0 10px 20px rgba(46,74,32,.28), inset 0 2px 0 rgba(255,255,255,.75), inset 0 -5px 0 rgba(60,40,0,.08); animation:floaty 3.2s ease-in-out infinite; z-index:1; }
+      .hero-tile svg{ display:block; width:100%; height:100%; }
+      /* string lights under the home awning */
+      .hero-lights{ position:absolute; top:15px; left:7%; right:7%; height:36px; pointer-events:none; z-index:2; }
+      .hero-lights svg{ width:100%; height:100%; filter:drop-shadow(0 0 5px rgba(255,190,60,.85)); }
+      /* wooden counter edge at the foot of the board */
+      .counter-edge{ height:11px; margin:5px -10px -8px; background:linear-gradient(180deg,#b08147,#7c5227); border-top:3px solid #5f3d1c; border-radius:0 0 20px 20px; box-shadow:inset 0 2px 0 rgba(255,235,200,.35); }
+      /* unified fine gold-tan card outline */
+      .stat, .map-panel, .mode-bubble, .home-map-btn, .rule-item, .adtest-panel, .status-bar, .goal-bar, .sound-row, .chapter-tabs{ border-color:rgba(190,150,90,.5); }
+      .mode-bubble.endless, .mode-bubble.daily{ border-color:rgba(190,150,90,.5); }
+      /* prop icon seats: white line glyphs on colored discs */
+      .prop-ico{ width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; padding:7px; box-shadow:inset 0 -3px 5px rgba(0,0,0,.20), inset 0 2px 2px rgba(255,255,255,.35), 0 2px 4px rgba(60,40,0,.18); flex:0 0 auto; }
+      .prop-ico svg{ width:100%; height:100%; display:block; }
+      #btn-shuffle .prop-ico{ background:linear-gradient(180deg,#5db2e8,#2f83c4); }
+      #btn-remove .prop-ico{ background:linear-gradient(180deg,#ffa94d,#ef7d1a); }
+      #btn-undo .prop-ico{ background:linear-gradient(180deg,#63cf7d,#2f9e44); }
+      #btn-gather .prop-ico{ background:linear-gradient(180deg,#f2767f,#d63b4a); }
+      #btn-expand .prop-ico{ background:linear-gradient(180deg,#f5c542,#d9a514); }
+      .lk{ display:inline-flex; width:12px; height:12px; vertical-align:-2px; margin-right:2px; }
+      .lk svg{ width:100%; height:100%; display:block; }
+      .unlock-ico{ display:inline-flex; width:19px; height:19px; vertical-align:-4px; color:#b8860b; }
+      .unlock-ico svg{ width:100%; height:100%; display:block; }
+      .rule-item .ri-ico svg{ width:23px; height:23px; display:block; }
+      .mode-ico{ display:inline-flex; width:18px; height:18px; vertical-align:-3px; margin-right:5px; }
+      .mode-ico svg{ width:100%; height:100%; display:block; }
+      .map-ico{ display:inline-flex; width:18px; height:18px; vertical-align:-3px; margin-right:2px; }
+      .map-ico svg{ width:100%; height:100%; display:block; }
+      .vt-ico{ display:inline-flex; width:18px; height:18px; vertical-align:-3px; margin-right:4px; }
+      .vt-ico svg{ width:100%; height:100%; display:block; }
+      .bn-ico svg{ width:22px; height:22px; display:block; }
+      .sound-ico{ display:inline-flex; width:18px; height:18px; vertical-align:-3px; margin-right:4px; }
+      .sound-ico svg{ width:100%; height:100%; display:block; }
+      .ad-emo svg{ width:56px; height:56px; display:inline-block; }
+      .brand-basket{ display:inline-flex; width:27px; height:27px; vertical-align:-6px; margin-right:2px; }
+      .brand-basket svg{ width:100%; height:100%; display:block; }
+      .fly-art{ width:74%; height:74%; display:flex; }
+      .fly-art svg{ width:100%; height:100%; display:block; }
+      /* home entrance: staggered rise, played once on first home mount */
+      @keyframes homein{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+      #view-home.enter .home-top{ animation:homein .24s ease both; }
+      #view-home.enter .home-hero{ animation:homein .24s ease .07s both; }
+      #view-home.enter .home-start{ animation:homein .24s ease .14s both; }
+      #view-home.enter .home-modes{ animation:homein .24s ease .21s both; }
+      #view-home.enter .home-map-btn{ animation:homein .24s ease .28s both; }
+      /* press feedback: sink + spring back */
+      .btn, .icon-btn, .big-btn, .ghost-btn, .home-start, .home-map-btn, .mode-bubble, .endless-btn, .sound-toggle, .status-chip, .chapter-tab{ transition:transform .2s cubic-bezier(.34,1.45,.64,1), box-shadow .2s ease; }
+      .btn:active:not(:disabled), .icon-btn:active, .ghost-btn:active, .home-map-btn:active, .mode-bubble:active, .status-chip:active, .chapter-tab:active{ transform:scale(.965); }
+      .big-btn:active, .endless-btn:active, .sound-toggle:active{ transform:translateY(2px) scale(.965); }
+      @media (prefers-reduced-motion: reduce){
+        .hero-tile{ animation:none; }
+        #view-home.enter .home-top, #view-home.enter .home-hero, #view-home.enter .home-start, #view-home.enter .home-modes, #view-home.enter .home-map-btn{ animation:none; }
+      }
+
       /* ---------- v11: three views / home / bottom nav / rules modal ---------- */
       .stat b{ font-family:ui-rounded,"Arial Rounded MT Bold","PingFang SC",system-ui,sans-serif; font-weight:900; letter-spacing:.01em; }
       .tile.covered{ filter:brightness(.78) saturate(.7); background-image:linear-gradient(rgba(10,18,8,.20), rgba(10,18,8,.20)); }
@@ -737,25 +806,26 @@
     <div class="wrap">
       <div id="view-home" class="view">
         <div class="home-top">
-          <div class="home-brand">🧺 市集叠叠消<small id="home-brand-sub">果蔬市集 · 四章 40 关</small></div>
+          <div class="home-brand"><span class="brand-basket" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M16 27a16 13 0 0 1 32 0" fill="none" stroke="#a06a35" stroke-width="3.6" stroke-linecap="round"/><path d="M44 15c4-3 9-3 12-1-1 5-5 8-10 7z" fill="#37b24d"/><path d="M11 28h42l-3.6 21a5 5 0 0 1-5 4.2H19.6a5 5 0 0 1-5-4.2z" fill="#b07a3f"/><path d="M13.5 36h37M15.5 44h33" stroke="#8a5a28" stroke-width="2.4"/><path d="M21 30l1.6 21M32 30v21M43 30l-1.6 21" stroke="#8a5a28" stroke-width="2" opacity=".7"/></svg></span>市集叠叠消<small id="home-brand-sub">果蔬市集 · 四章 40 关</small></div>
           <button class="icon-btn" id="btn-rules" type="button" aria-label="玩法说明">ⓘ 玩法</button>
         </div>
         <div class="home-hero">
+          <div class="hero-lights" aria-hidden="true"><svg viewBox="0 0 340 40" preserveAspectRatio="none" focusable="false"><path d="M6 3 Q170 36 334 3" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.6"/><g stroke="rgba(120,80,20,.55)" stroke-width="1.4"><path d="M24 7.6v3.4M62 13v3.4M100 16.8v3.4M138 19.1v3.4M170 19.7v3.4M202 19.1v3.4M240 16.8v3.4M278 13v3.4M316 7.6v3.4"/></g><g><circle cx="24" cy="14.4" r="3.4" fill="#ffd43b"/><circle cx="62" cy="19.8" r="3.4" fill="#ffb35c"/><circle cx="100" cy="23.6" r="3.4" fill="#fff3a0"/><circle cx="138" cy="25.9" r="3.4" fill="#ffd43b"/><circle cx="170" cy="26.5" r="3.4" fill="#ffb35c"/><circle cx="202" cy="25.9" r="3.4" fill="#fff3a0"/><circle cx="240" cy="23.6" r="3.4" fill="#ffd43b"/><circle cx="278" cy="19.8" r="3.4" fill="#ffb35c"/><circle cx="316" cy="14.4" r="3.4" fill="#fff3a0"/></g></svg></div>
           <div class="hero-stage" aria-hidden="true">
-            <span class="hero-emo" style="left:16%;font-size:38px;animation-delay:.5s">🥕</span>
-            <span class="hero-emo" style="left:33%;font-size:46px;animation-delay:.15s">🍇</span>
-            <span class="hero-emo" style="left:50%;font-size:60px">🍓</span>
-            <span class="hero-emo" style="left:67%;font-size:46px;animation-delay:.3s">🍉</span>
-            <span class="hero-emo" style="left:84%;font-size:38px;animation-delay:.7s">🧀</span>
+            <span class="hero-tile" data-hero="carrot" style="left:16%;width:54px;height:54px;animation-delay:.5s"></span>
+            <span class="hero-tile" data-hero="grape" style="left:33%;width:66px;height:66px;animation-delay:.15s"></span>
+            <span class="hero-tile" data-hero="berry" style="left:50%;width:86px;height:86px"></span>
+            <span class="hero-tile" data-hero="melon" style="left:67%;width:66px;height:66px;animation-delay:.3s"></span>
+            <span class="hero-tile" data-hero="cheese" style="left:84%;width:54px;height:54px;animation-delay:.7s"></span>
           </div>
-          <p>清晨菜市场 🥬 · 午后水果摊 🍉 · 夜市小吃摊 🏮 · 深夜烧烤摊 🌙<br>点没被压住的牌，3 个同款自动消除，槽满 7 格就输了。</p>
+          <p>清晨菜市场 · 午后水果摊 · 夜市小吃摊 · 深夜烧烤摊<br>点没被压住的牌，3 个同款自动消除，槽满 7 格就输了。</p>
           <button class="home-start" id="btn-home-start" type="button">▶ 开始第 1 关</button>
         </div>
         <div class="home-modes">
-          <button class="mode-bubble endless" id="btn-home-endless" type="button"><b>♾️ 无尽挑战</b><span id="home-endless-meta">历史最佳 第 0 层 · 0 分 · 没有终点，槽满结算</span></button>
-          <button class="mode-bubble daily" id="btn-home-daily" type="button"><b>📅 每日一关</b><span id="home-daily-meta">今日未完成 · 累计 0 天 · 全天同一关</span></button>
+          <button class="mode-bubble endless" id="btn-home-endless" type="button"><b><span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Z"/><path d="M12 12c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></g></svg></span>无尽挑战</b><span id="home-endless-meta">历史最佳 第 0 层 · 0 分 · 没有终点，槽满结算</span></button>
+          <button class="mode-bubble daily" id="btn-home-daily" type="button"><b><span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></g></svg></span>每日一关</b><span id="home-daily-meta">今日未完成 · 累计 0 天 · 全天同一关</span></button>
         </div>
-        <button class="home-map-btn" id="btn-home-map" type="button">🗺️ 关卡地图 · 选关挑战</button>
+        <button class="home-map-btn" id="btn-home-map" type="button"><span class="map-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5 9 4.5z"/><path d="M9 4.5v13M15 6.5v13"/></g></svg></span>关卡地图 · 选关挑战</button>
       </div>
 
       <div class="view-topbar" id="game-topbar" hidden>
@@ -774,11 +844,11 @@
 
       <div class="view-topbar" id="map-topbar" hidden>
         <button class="icon-btn" id="btn-back-home" type="button">← 返回主页</button>
-        <span class="vt-title">🗺️ 关卡地图</span>
+        <span class="vt-title"><span class="vt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5 9 4.5z"/><path d="M9 4.5v13M15 6.5v13"/></g></svg></span>关卡地图</span>
       </div>
       <div class="map-panel">
         <div class="map-head">
-          <b id="map-title">第一章 · 清晨菜市场 🥬</b>
+          <b id="map-title">第一章 · 清晨菜市场</b>
           <span id="map-prog">已点亮 0 / 10</span>
         </div>
         <div class="chapter-tabs" id="chapter-tabs" role="tablist" aria-label="章节切换"></div>
@@ -788,8 +858,8 @@
       <div class="endless-panel" id="endless-panel">
         <div class="endless-head">
           <div>
-            <b>♾️ 无限挑战 · 没有终点</b>
-            <p>一层接一层往下闯：牌越来越多、层数越来越深、盲盒越来越多，每 5 层还有一层收集目标关。槽满就结束，看你能闯到第几层！道具每层补给；第 10 层起解锁凑齐与扩容，第 15 层起混入 ⛓️ 锁链、第 20 层起混入 🪟 玻璃。</p>
+            <b>无限挑战 · 没有终点</b>
+            <p>一层接一层往下闯：牌越来越多、层数越来越深、盲盒越来越多，每 5 层还有一层收集目标关。槽满就结束，看你能闯到第几层！道具每层补给；第 10 层起解锁凑齐与扩容，第 15 层起混入锁链、第 20 层起混入玻璃。</p>
           </div>
           <button class="endless-btn" id="btn-endless" type="button">开始无限挑战 →</button>
         </div>
@@ -804,7 +874,7 @@
       <div class="daily-panel" id="daily-panel">
         <div class="endless-head">
           <div>
-            <b>📅 每日一关 · 今天也要来一局</b>
+            <b>每日一关 · 今天也要来一局</b>
             <p>每天一关，全天同一关：「大牌面 / 收集目标 / 冰冻混入」按日轮换，完成计入累计天数。</p>
           </div>
           <button class="endless-btn" id="btn-daily" type="button">开始今日关 →</button>
@@ -818,7 +888,7 @@
       </div>
 
       <div class="mode-bar" id="mode-bar" role="status">
-        <span>♾️ 无限挑战 · <b id="mode-depth">第 1 层</b> <span id="mode-diff"></span></span>
+        <span>无限挑战 · <b id="mode-depth">第 1 层</b> <span id="mode-diff"></span></span>
         <button type="button" id="btn-exit-endless">退出到章节地图</button>
       </div>
 
@@ -828,6 +898,7 @@
 
       <div class="board-shell">
         <div id="board" aria-label="堆叠牌面"></div>
+        <div class="counter-edge" aria-hidden="true"></div>
       </div>
 
       <div class="slot-wrap" id="slot-wrap">
@@ -839,12 +910,12 @@
       </div>
 
       <div class="actions">
-        <button class="btn prop" id="btn-shuffle" type="button">🔀 洗牌 <small id="shuffle-n"></small></button>
-        <button class="btn prop" id="btn-remove" type="button">📤 移出 <small id="remove-n"></small></button>
-        <button class="btn prop" id="btn-undo" type="button">↩️ 撤回 <small id="undo-n"></small></button>
-        <button class="btn prop" id="btn-gather" type="button">🧲 凑齐 <small id="gather-n"></small></button>
-        <button class="btn prop" id="btn-expand" type="button">➕ 扩容 <small id="expand-n"></small></button>
-        <button class="btn" id="btn-hint" type="button">💡 提示</button>
+        <button class="btn prop" id="btn-shuffle" type="button"><span class="prop-ico" data-pico="shuffle" aria-hidden="true"></span>洗牌 <small id="shuffle-n"></small></button>
+        <button class="btn prop" id="btn-remove" type="button"><span class="prop-ico" data-pico="remove" aria-hidden="true"></span>移出 <small id="remove-n"></small></button>
+        <button class="btn prop" id="btn-undo" type="button"><span class="prop-ico" data-pico="undo" aria-hidden="true"></span>撤回 <small id="undo-n"></small></button>
+        <button class="btn prop" id="btn-gather" type="button"><span class="prop-ico" data-pico="gather" aria-hidden="true"></span>凑齐 <small id="gather-n"></small></button>
+        <button class="btn prop" id="btn-expand" type="button"><span class="prop-ico" data-pico="expand" aria-hidden="true"></span>扩容 <small id="expand-n"></small></button>
+        <button class="btn" id="btn-hint" type="button">提示</button>
         <button class="btn" id="btn-restart" type="button">↺ 重开本关</button>
       </div>
 
@@ -853,10 +924,10 @@
     </div>
 
     <nav class="bottom-nav" id="bottom-nav" aria-label="主导航">
-      <button type="button" data-nav="home"><span class="bn-ico">🏠</span>主页</button>
-      <button type="button" data-nav="map"><span class="bn-ico">🗺️</span>地图</button>
-      <button type="button" data-nav="daily"><span class="bn-ico">📅</span>每日</button>
-      <button type="button" data-nav="endless"><span class="bn-ico">♾️</span>无尽</button>
+      <button type="button" data-nav="home"><span class="bn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.8 12 3.5l8.5 7.3"/><path d="M5.5 9.3V20a.8.8 0 0 0 .8.8h11.4a.8.8 0 0 0 .8-.8V9.3"/><path d="M9.8 20.5v-5.5h4.4v5.5"/></g></svg></span>主页</button>
+      <button type="button" data-nav="map"><span class="bn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5 9 4.5z"/><path d="M9 4.5v13M15 6.5v13"/></g></svg></span>地图</button>
+      <button type="button" data-nav="daily"><span class="bn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></g></svg></span>每日</button>
+      <button type="button" data-nav="endless"><span class="bn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Z"/><path d="M12 12c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></g></svg></span>无尽</button>
     </nav>
 
     <div class="overlay" id="rules-overlay" role="dialog" aria-modal="true" aria-label="玩法说明">
@@ -864,22 +935,22 @@
         <button class="card-close" id="rules-close" type="button" aria-label="关闭玩法说明">✕</button>
         <h2>ⓘ 玩法说明</h2>
         <div class="rule-grid">
-          <div class="rule-item"><span class="ri-ico">👆</span><span>点<b>没被压住</b>的牌，飞进收纳槽；<b>3 个同款</b>自动消除</span></div>
-          <div class="rule-item"><span class="ri-ico">🧺</span><span>槽共 <b>7 格</b>，塞满还没凑齐就输了；剩 1 格时槽会红色脉冲预警</span></div>
-          <div class="rule-item"><span class="ri-ico">🗺️</span><span><b>10 关一章</b>：教学 → 爽关 → 组合 → 奖励 → <b>HARD</b> → <b>👑 Boss</b>（集齐目标即过关）</span></div>
-          <div class="rule-item"><span class="ri-ico">🧰</span><span>道具<b>按关解锁</b>：洗牌 3 关 · 移出 5 关 · 撤回 8 关 · 凑齐 12 关 · 扩容 15 关</span></div>
-          <div class="rule-item"><span class="ri-ico">🎁</span><span><b>盲盒</b>扣着放、<b>❄️ 冰冻</b> 2 次三消解冻、<b>⛓️ 锁链</b>钥匙三消断链、<b>🪟 玻璃</b>先敲碎再拿牌</span></div>
-          <div class="rule-item"><span class="ri-ico">✅</span><span>每关按真实通关顺序逆向生成，<b>保证有解</b>，道具是救援不是必需品</span></div>
-          <div class="rule-item"><span class="ri-ico">🔥</span><span><b>连锁加分</b>：<b>2.6 秒内连续三消</b>，连锁越高每消得分越高（100 → 120 → 140…），断了就从 100 重新算</span></div>
-          <div class="rule-item"><span class="ri-ico">♾️</span><span><b>无尽挑战</b>：没有终点，每 5 层一层收集目标关，槽满结算并记历史最佳</span></div>
-          <div class="rule-item"><span class="ri-ico">📅</span><span><b>每日一关</b>：全天同一关，规则按日轮换，完成计入累计天数</span></div>
+          <div class="rule-item"><span class="ri-ico"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13.5" r="2.4"/><path d="M4.6 8.4A8.2 8.2 0 0 1 17.4 8.4"/><path d="M7.6 11A4.4 4.4 0 0 1 14.4 11"/></g></svg></span><span>点<b>没被压住</b>的牌，飞进收纳槽；<b>3 个同款</b>自动消除</span></div>
+          <div class="rule-item"><span class="ri-ico"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10h15l-1.5 8.1a2.6 2.6 0 0 1-2.6 2.1H8.6A2.6 2.6 0 0 1 6 18.1L4.5 10z"/><path d="M8.2 10a4.6 4.6 0 0 1 7.6 0"/><path d="M8.6 14h6.8"/></g></svg></span><span>槽共 <b>7 格</b>，塞满还没凑齐就输了；剩 1 格时槽会红色脉冲预警</span></div>
+          <div class="rule-item"><span class="ri-ico"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5 9 4.5z"/><path d="M9 4.5v13M15 6.5v13"/></g></svg></span><span><b>10 关一章</b>：教学 → 爽关 → 组合 → 奖励 → <b>HARD</b> → <b>Boss</b>（集齐目标即过关）</span></div>
+          <div class="rule-item"><span class="ri-ico"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="10" rx="2"/><path d="M9 9.5V7a3 3 0 0 1 6 0v2.5"/><path d="M3 13.8h18"/><path d="M10.3 13.8h3.4v2.4h-3.4z"/></g></svg></span><span>道具<b>按关解锁</b>：洗牌 3 关 · 移出 5 关 · 撤回 8 关 · 凑齐 12 关 · 扩容 15 关</span></div>
+          <div class="rule-item"><span class="ri-ico"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="3.6"/><path d="M5.8 14.6V20a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1v-5.4"/><path d="M12 11v10"/><path d="M12 11a2.6 2.6 0 1 1 2.6-2.6C14.6 10 12 11 12 11z"/><path d="M12 11a2.6 2.6 0 1 0-2.6-2.6C9.4 10 12 11 12 11z"/></g></svg></span><span><b>盲盒</b>扣着放、<b>冰冻</b> 2 次三消解冻、<b>锁链</b>钥匙三消断链、<b>玻璃</b>先敲碎再拿牌</span></div>
+          <div class="rule-item"><span class="ri-ico"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M8.4 12.3l2.5 2.5 4.7-5.2"/></g></svg></span><span>每关按真实通关顺序逆向生成，<b>保证有解</b>，道具是救援不是必需品</span></div>
+          <div class="rule-item"><span class="ri-ico"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g></svg></span><span><b>连锁加分</b>：<b>2.6 秒内连续三消</b>，连锁越高每消得分越高（100 → 120 → 140…），断了就从 100 重新算</span></div>
+          <div class="rule-item"><span class="ri-ico"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Z"/><path d="M12 12c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></g></svg></span><span><b>无尽挑战</b>：没有终点，每 5 层一层收集目标关，槽满结算并记历史最佳</span></div>
+          <div class="rule-item"><span class="ri-ico"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></g></svg></span><span><b>每日一关</b>：全天同一关，规则按日轮换，完成计入累计天数</span></div>
         </div>
         <div class="sound-row">
-          <span class="sound-label">🔊 音效</span>
+          <span class="sound-label"><span class="sound-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.8v4.4h3.3L12 18.6V5.4L7.3 9.8H4z"/><path d="M15.8 9.8a3.4 3.4 0 0 1 0 4.4"/><path d="M18.3 7.3a7.2 7.2 0 0 1 0 9.4"/></g></svg></span>音效</span>
           <button class="sound-toggle" id="btn-sound-toggle" type="button">已开启</button>
         </div>
         <div class="sound-row">
-          <span class="sound-label">🌐 语言 Language</span>
+          <span class="sound-label">语言 Language</span>
           <button class="sound-toggle" id="btn-lang-toggle" type="button" data-no-i18n>中文</button>
         </div>
         <button class="big-btn" id="rules-ok" type="button">知道了，开玩</button>
@@ -898,7 +969,7 @@
 
     <div class="overlay" id="mtg-tip-overlay" role="dialog" aria-modal="true" aria-label="看广告提示">
       <div class="card">
-        <h2>📺 看广告领奖励</h2>
+        <h2>看广告领奖励</h2>
         <p>广告开始后请等倒计时结束，点广告右上角的 ✕ 关闭即可领取奖励。</p>
         <p>不要点击广告里的按钮或链接，点出去会领不到奖励。</p>
         <button class="big-btn" id="mtg-tip-ok" type="button">知道了，看广告</button>
@@ -998,6 +1069,7 @@ var I18N_EN = {
 "关闭开始页":"Close start page",
 "关闭":"Close",
 "清晨菜市场 🥬 · 午后水果摊 🍉 · 夜市小吃摊 🏮 · 深夜烧烤摊 🌙":"Morning Market 🥬 · Afternoon Fruit Stall 🍉 · Night Market Snacks 🏮 · Late-Night BBQ 🌙",
+"清晨菜市场 · 午后水果摊 · 夜市小吃摊 · 深夜烧烤摊":"Morning Market · Afternoon Fruit Stall · Night Market Snacks · Late-Night BBQ ",
 "清晨菜市场":"Morning Market",
 "午后水果摊":"Afternoon Fruit Stall",
 "夜市小吃摊":"Night Market Snacks",
@@ -1011,11 +1083,14 @@ var I18N_EN = {
 "第三章 · 夜市小吃摊 🏮":"Chapter 3 · Night Market Snacks 🏮",
 "第四章 · 深夜烧烤摊 🌙":"Chapter 4 · Late-Night BBQ 🌙",
 "🗺️ 关卡地图":"🗺️ Level Map",
+"关卡地图":"Level Map",
 "🗺️ 关卡地图 · 选关挑战":"🗺️ Level Map · Pick a Level",
+"关卡地图 · 选关挑战":"Level Map · Pick a Level",
 "← 返回主页":"← Back Home",
 "← 退出":"← Exit",
 "点没被压住的牌，3 个同款自动消除，槽满 7 格就输了。":"Tap a tile that isn't covered — 3 of a kind clear automatically. Fill all 7 slots and you lose.",
 "四章 40 关的果蔬市集抓消：清晨菜市场 🥬 · 午后水果摊 🍉 · 夜市小吃摊 🏮 · 深夜烧烤摊 🌙":"A fruit & veg market tile-grab across 4 chapters and 40 levels: Morning Market 🥬 · Afternoon Fruit Stall 🍉 · Night Market Snacks 🏮 · Late-Night BBQ 🌙",
+"四章 40 关的果蔬市集抓消：清晨菜市场 · 午后水果摊 · 夜市小吃摊 · 深夜烧烤摊":"A fruit & veg market tile-grab across 4 chapters and 40 levels: Morning Market · Afternoon Fruit Stall · Night Market Snacks · Late-Night BBQ ",
 "剩余牌":"Tiles left",
 "已消除":"Cleared",
 "收纳槽":"Tray",
@@ -1024,12 +1099,14 @@ var I18N_EN = {
 "收纳槽 · 凑满 3 个相同自动消除":"Tray · 3 of a kind clear automatically",
 "槽满 7 格还没凑齐就失败":"Fill all 7 slots without a match and you fail",
 "💡 提示":"💡 Hint",
+"提示":"Hint",
 "↺ 重开本关":"↺ Restart",
 "🔀 洗牌":"🔀 Shuffle",
 "📤 移出":"📤 Remove",
 "↩️ 撤回":"↩️ Undo",
 "🧲 凑齐":"🧲 Gather",
 "➕ 扩容":"➕ Expand",
+"扩容":"Expand",
 "➕ 临时扩容":"➕ Expand",
 "已用完":"Used up",
 "本关 8 格中":"8 slots this level",
@@ -1050,26 +1127,34 @@ var I18N_EN = {
 "槽里有恰好 2 张同款时，把第三张直接吸进槽里凑三消。下一关它就在道具栏里，带 NEW 标记等你试。":"When the tray holds exactly 2 of a kind, pulls the third one straight into the tray to clear. It'll be in your prop bar next level, marked NEW.",
 "本关收纳槽从 7 格临时变 8 格，下一关恢复。下一关它就在道具栏里，带 NEW 标记等你试。":"This level's tray grows from 7 to 8 slots; back to 7 next level. It'll be in your prop bar next level, marked NEW.",
 "♾️ 无尽挑战":"♾️ Endless Challenge",
+"无尽挑战":"Endless Challenge",
 "♾️ 无限挑战":"♾️ Endless Challenge",
 "无限挑战":"Endless Challenge",
 "♾️ 无限挑战 · 没有终点":"♾️ Endless Challenge · No Finish Line",
+"无限挑战 · 没有终点":"Endless Challenge · No Finish Line",
 "♾️ 无限挑战 ·":"♾️ Endless · ",
+"无限挑战 ·":"Endless · ",
 "开始无限挑战 →":"Start Endless →",
 "♾️ 直接玩无限挑战":"♾️ Jump into Endless",
+"直接玩无限挑战":"Jump into Endless",
 "♾️ 再来一轮（从第 1 层）":"♾️ One more run (from Floor 1)",
+"再来一轮（从第 1 层）":"One more run (from Floor 1)",
 "↺ 从第 1 层重开无限":"↺ Restart Endless from Floor 1",
 "结束本轮 · 回章节地图":"End run · Back to chapter map",
 "当前层数":"Current floor",
 "本轮累计消除":"Cleared this run",
 "本轮得分":"Run score",
 "历史最佳":"Best",
-"一层接一层往下闯：牌越来越多、层数越来越深、盲盒越来越多，每 5 层还有一层收集目标关。槽满就结束，看你能闯到第几层！道具每层补给；第 10 层起解锁凑齐与扩容，第 15 层起混入 ⛓️ 锁链、第 20 层起混入 🪟 玻璃。":"Floor after floor: more tiles, deeper stacks, more mystery tiles, and a collection-goal floor every 5 floors. A full tray ends the run — how far can you get? Props refill each floor; Gather and Expand unlock from Floor 10, ⛓️ Chains join from Floor 15 and 🪟 Glass from Floor 20.",
+"一层接一层往下闯：牌越来越多、层数越来越深、盲盒越来越多，每 5 层还有一层收集目标关。槽满就结束，看你能闯到第几层！道具每层补给；第 10 层起解锁凑齐与扩容，第 15 层起混入锁链、第 20 层起混入玻璃。":"Floor after floor: more tiles, deeper stacks, more mystery tiles, and a collection-goal floor every 5 floors. A full tray ends the run — how far can you get? Props refill each floor; Gather and Expand unlock from Floor 10, ⛓️ Chains join from Floor 15 and 🪟 Glass from Floor 20.",
 "无限挑战没有终点：牌面、层数和盲盒会一直往上加。再来一轮从第 1 层重新冲，或者单重试这一层练手。":"Endless has no finish line: tiles, layers and mystery tiles keep ramping up. Start a fresh run from Floor 1, or retry this floor for practice.",
 "♾️ 无限挑战开始！一层一层往下闯，槽满本轮结束":"♾️ Endless starts! Floor by floor — a full tray ends the run",
+"无限挑战开始！一层一层往下闯，槽满本轮结束":"Endless starts! Floor by floor — a full tray ends the run",
 "📅 每日一关":"📅 Daily Level",
 "每日一关":"Daily Level",
 "📅 玩今日每日关":"📅 Play today's daily",
+"玩今日每日关":"Play today's daily",
 "📅 每日一关 · 今天也要来一局":"📅 Daily Level · One for Today",
+"每日一关 · 今天也要来一局":"Daily Level · One for Today",
 "开始今日关 →":"Start today's level →",
 "今日":"Today",
 "今日规则":"Today's rule",
@@ -1082,7 +1167,9 @@ var I18N_EN = {
 "每天一关，全天同一关：「大牌面 / 收集目标 / 冰冻混入」按日轮换，完成计入累计天数。":"One level a day, the same all day: Big Board / Collection Goal / Frozen Mix rotate daily. Finishing counts toward your total days.",
 "每日关全天都是同一关、同一个牌面种子——重开还是这一关，正好换个拿牌顺序再战。完成状态只在过关时记，失败不扣任何东西。":"The daily level is the same level with the same layout all day — restarting gives you the same board, so try a different picking order. Completion only counts on a clear; failing costs nothing.",
 "📅 每日一关完成！":"📅 Daily level complete!",
+"每日一关完成！":"Daily level complete!",
 "📅 今日关 · 槽满了 😖":"📅 Today's level · Tray full 😖",
+"今日关 · 槽满了":"Today's level · Tray full ",
 "重试今日关":"Retry today's level",
 "↺ 重开今日关":"↺ Restart today's level",
 "再玩一次今日关":"Play today's level again",
@@ -1091,9 +1178,11 @@ var I18N_EN = {
 "回选关地图":"Back to level map",
 "——明天再来，新的一关在等你。":" — come back tomorrow for a new one.",
 "🏅 每日一关累计完成":"🏅 Daily levels completed: ",
+"每日一关累计完成":"Daily levels completed: ",
 "ⓘ 玩法说明":"ⓘ How to Play",
 "知道了，开玩":"Got it — let's play",
 "🔊 音效":"🔊 Sound",
+"音效":"Sound",
 "已开启":"On",
 "已关闭":"Off",
 "点":"Tap ",
@@ -1115,10 +1204,13 @@ var I18N_EN = {
 "盲盒":"Mystery tiles",
 "扣着放、":" lie face-down, ",
 "❄️ 冰冻":"❄️ Frozen",
+"冰冻":"Frozen",
 "2 次三消解冻、":" thaws after 2 triples, ",
 "⛓️ 锁链":"⛓️ Chains",
+"锁链":"Chains",
 "钥匙三消断链、":" break with a key triple, ",
 "🪟 玻璃":"🪟 Glass",
+"玻璃":"Glass",
 "玻璃罩":"glass cover",
 "先敲碎再拿牌":" crack it first, then take the tile",
 "每关按真实通关顺序逆向生成，":"Every level is generated backwards from a real clear order, ",
@@ -1131,8 +1223,11 @@ var I18N_EN = {
 "：没有终点，每 5 层一层收集目标关，槽满结算":": no finish line, a collection-goal floor every 5 floors; a full tray ends the run",
 "：全天同一关，规则按日轮换，完成计入累计天数":": the same level all day, rules rotate daily, finishing counts toward your total",
 "🎉 过关！":"🎉 Level Clear!",
+"过关！":"Level Clear!",
 "👑 Boss 过关！":"👑 Boss Cleared!",
+"Boss 过关！":"Boss Cleared!",
 "槽满了 😖":"Tray Full 😖",
+"槽满了":"Tray Full ",
 "本关得分":"Level score ",
 "· 消掉":" · Cleared ",
 "张牌过关":" tiles to clear",
@@ -1168,17 +1263,20 @@ var I18N_EN = {
 "鲜果市集大促（虚构演示）":"Fresh Market Sale (fictional demo)",
 "清晨直采 · 满 3 件包邮 —— 这是一条假广告，只用来验证广告点位与奖励流程，不会跳转任何页面。":"Morning-fresh picks · Free shipping over 3 items — this is a fake ad, only for testing placements and the reward flow. It never leaves this page.",
 "🎁 领取奖励":"🎁 Claim Reward",
+"领取奖励":"Claim Reward",
 "跳过广告":"Skip ad",
 "广告未看完，奖励没有发放":"Ad not finished — no reward given",
 "广告暂时加载失败，请稍后再试":"Ad failed to load — please try again later",
 "广告方暂未确认观看，本次免费送你":"The ad network didn't confirm your view — this reward is free, on us",
 "看广告提示":"Ad tips",
 "📺 看广告领奖励":"📺 Watch an ad, earn a reward",
+"看广告领奖励":"Watch an ad, earn a reward",
 "广告开始后请等倒计时结束，点广告右上角的 ✕ 关闭即可领取奖励。":"Once the ad starts, wait for the countdown to finish, then tap the ✕ at the ad's top-right corner to close it and claim your reward.",
 "不要点击广告里的按钮或链接，点出去会领不到奖励。":"Do not tap any button or link inside the ad — tapping out leaves the game and you may lose the reward.",
 "知道了，看广告":"Got it — watch the ad",
 "先不看了":"Not now",
 "📺 广告 +1":"📺 Ad +1",
+"广告 +1":"Ad +1",
 "广告测试计数已清零":"Ad test counters reset",
 "已展示":"Shown",
 "已看完":"Completed",
@@ -1187,11 +1285,17 @@ var I18N_EN = {
 "清零计数":"Reset",
 "全部是模拟广告：不联网、不跳转、不收集信息。看广告可得道具 +1、失败复活、过关补给；插屏只在章节结算时限频出现。":"All simulated ads: no network, no redirects, no data collected. Watch for prop +1, a revive on failure, or a clear bonus; interstitials only appear, rate-limited, on chapter-clear screens.",
 "📺 看广告复活 · 移走 3 张散牌":"📺 Watch an ad to revive · Move 3 loose tiles back",
+"看广告复活 · 移走 3 张散牌":"Watch an ad to revive · Move 3 loose tiles back",
 "📺 看广告领补给 · 下一关道具各 +1":"📺 Watch an ad · All props +1 next level",
+"看广告领补给 · 下一关道具各 +1":"Watch an ad · All props +1 next level",
 "📺 看广告领补给 · 下一层道具各 +1":"📺 Watch an ad · All props +1 next floor",
+"看广告领补给 · 下一层道具各 +1":"Watch an ad · All props +1 next floor",
 "道具次数已用完，本关将就着打 💪":"Out of prop uses — make this level work 💪",
+"道具次数已用完，本关将就着打":"Out of prop uses — make this level work ",
 "🎁 补给备好了：进入下一关时，已解锁道具各 +1 次":"🎁 Supply ready: next level, every unlocked prop gets +1 use",
+"补给备好了：进入下一关时，已解锁道具各 +1 次":"Supply ready: next level, every unlocked prop gets +1 use",
 "📺 补给已生效：本关已解锁道具各 +1 次":"📺 Supply applied: every unlocked prop +1 use this level",
+"补给已生效：本关已解锁道具各 +1 次":"Supply applied: every unlocked prop +1 use this level",
 "广告结束，可以跳过了":"Ad over — you can skip now",
 "广告结束，点击领取奖励":"Ad over — tap to claim your reward",
 "宽牌堆":"Wide Stack",
@@ -1234,20 +1338,28 @@ var I18N_EN = {
 "🔑 🍉西瓜":"🔑 🍉 Watermelon",
 "Boss 关：集齐目标种类就过关，不用清完所有牌":"Boss level: hit the collection goal to clear — no need to clear every tile",
 "这一关有 🎁 盲盒牌，揭开上层才翻面":"This level has 🎁 mystery tiles — uncover the tiles above to flip them",
+"这一关有盲盒牌，揭开上层才翻面":"This level has mystery tiles — uncover the tiles above to flip them",
 "这一关有 ❄️ 冰冻牌：先凑 2 次三消解冻":"This level has ❄️ frozen tiles: clear 2 triples to thaw them",
+"这一关有冰冻牌：先凑 2 次三消解冻":"This level has frozen tiles: clear 2 triples to thaw them",
 "这一关有 🪟 玻璃罩牌：揭开后先点一次敲碎，再点一次拿牌":"This level has 🪟 glass tiles: once uncovered, tap once to crack the glass, again to take the tile",
+"这一关有玻璃罩牌：揭开后先点一次敲碎，再点一次拿牌":"This level has glass tiles: once uncovered, tap once to crack the glass, again to take the tile",
 "这一关有 ⛓️ 锁链牌：看牌下徽章的钥匙图案，先凑齐一组钥匙三消断链":"This level has ⛓️ chained tiles: check the key badge under a tile and clear a triple of that key kind to break the chain",
+"这一关有锁链牌：看牌下徽章的钥匙图案，先凑齐一组钥匙三消断链":"This level has chained tiles: check the key badge under a tile and clear a triple of that key kind to break the chain",
 "这是盲盒牌，还被压着——先拿走压着它的牌，它才会翻面":"This is a mystery tile, still covered — take the tiles on top of it first and it will flip over",
 "这张被上面的牌压住了，先拿走压着它的牌":"This tile is covered by the ones above — take those first",
 "🧊 冰破了！冰冻牌全部解冻，现在可以点了":"🧊 Ice broken! All frozen tiles have thawed — tappable now",
+"冰破了！冰冻牌全部解冻，现在可以点了":"Ice broken! All frozen tiles have thawed — tappable now",
 "剩下的牌太少，不用洗了":"Too few tiles left — no need to shuffle",
 "这次没洗出安全的排布，再试一次":"No safe layout this time — try again",
 "洗牌完成：牌面已重排，仍然保证有解":"Shuffled: the board is rearranged and still guaranteed solvable",
 "已撤回上一步":"Undid the last move",
 "本关已经扩容到 8 格了":"This level's tray is already at 8 slots",
 "➕ 临时扩容：本关收纳槽变 8 格（槽满也按 8 格算），下一关恢复 7 格":"➕ Expand: this level's tray is now 8 slots (full = 8), back to 7 next level",
+"临时扩容：本关收纳槽变 8 格（槽满也按 8 格算），下一关恢复 7 格":"Expand: this level's tray is now 8 slots (full = 8), back to 7 next level",
 "🧲 凑齐要用在「槽里恰好有 2 张同款」的时候——现在槽里还没有对子，这次不扣次数":"🧲 Gather works when the tray holds exactly 2 of a kind — there's no pair yet, so this try is free",
+"凑齐要用在「槽里恰好有 2 张同款」的时候——现在槽里还没有对子，这次不扣次数":"Gather works when the tray holds exactly 2 of a kind — there's no pair yet, so this try is free",
 "🧲 第三张暂时吸不过来，再试一次":"🧲 The third tile can't be pulled in yet — try again",
+"第三张暂时吸不过来，再试一次":"The third tile can't be pulled in yet — try again",
 "已回到章节地图":"Back at the chapter map",
 "已回到选关地图，点任意关卡继续":"Back at the level map — tap any level to continue",
 "已回到选关页，点任意关卡开始":"Back at the level page — tap any level to start",
@@ -1255,18 +1367,26 @@ var I18N_EN = {
 "只有 2 层、4 种牌，道具先不用。先把上面一层拿光，再处理下面。":"Only 2 layers and 4 kinds — no props needed yet. Clear the top layer first, then work on the one below.",
 "开始有 3 层了。槽里已经有 1 个的种类，优先再去找它的同伴——这一关就是要你打到想重开、又确实能过。":"Now there are 3 layers. If the tray already holds 1 of a kind, hunt for its partners first — this level is tuned so you'll want to restart, yet it really is clearable.",
 "🔀 洗牌解锁！每关 1 次：把剩余牌面重排，仍然保证有解。留到槽位最危险时再用。":"🔀 Shuffle unlocked! Once per level: reshuffles the remaining tiles and still guarantees a solution. Save it for the most dangerous moment.",
+"洗牌解锁！每关 1 次：把剩余牌面重排，仍然保证有解。留到槽位最危险时再用。":"Shuffle unlocked! Once per level: reshuffles the remaining tiles and still guarantees a solution. Save it for the most dangerous moment.",
 "10 种牌、牌堆变宽。先定 2–3 个主攻种类，别贪多——每种都拿一个，槽会被塞死。":"10 kinds and a wider stack. Pick 2–3 main kinds first and don't get greedy — one of everything will jam the tray.",
 "📤 移出解锁！每关 1 次：把槽里最碍事的 3 张放回牌堆顶层。两种道具都齐了，配合着用。":"📤 Remove unlocked! Once per level: put the 3 most awkward tiles from your tray back on top of the stack. Both props are in hand now — use them together.",
+"移出解锁！每关 1 次：把槽里最碍事的 3 张放回牌堆顶层。两种道具都齐了，配合着用。":"Remove unlocked! Once per level: put the 3 most awkward tiles from your tray back on top of the stack. Both props are in hand now — use them together.",
 "🎁 盲盒牌登场：底层有 10 张牌扣着放，揭开压着它的牌才翻面——看不见就没法提前规划，槽里要留余量。":"🎁 Mystery tiles debut: 10 tiles lie face-down on the bottom layer and only flip when the tiles above them are taken — you can't plan for what you can't see, so keep tray space in reserve.",
+"盲盒牌登场：底层有 10 张牌扣着放，揭开压着它的牌才翻面——看不见就没法提前规划，槽里要留余量。":"Mystery tiles debut: 10 tiles lie face-down on the bottom layer and only flip when the tiles above them are taken — you can't plan for what you can't see, so keep tray space in reserve.",
 "5 层深堆 + 盲盒的组合关。层数越深越忌讳乱开新种类，先清一角、再顺藤摸瓜。":"A combo level: a 5-layer deep stack plus mystery tiles. The deeper it is, the worse it is to open new kinds — clear one corner first, then follow the trail.",
 "奖励关：每种牌 12 张、三消连成串，放开打连消。↩️ 撤回解锁：每关 2 次，拿错一步可以反悔。":"Bonus level: 12 of every kind, triples chain together — go for chain clears. ↩️ Undo unlocked: twice per level, take back a wrong pick.",
+"奖励关：每种牌 12 张、三消连成串，放开打连消。 撤回解锁：每关 2 次，拿错一步可以反悔。":"Bonus level: 12 of every kind, triples chain together — go for chain clears. Undo unlocked: twice per level, take back a wrong pick.",
 "⚠ 卡点关：发牌窗口窄、盲盒多，槽位会逼近 7 格。三种道具全留到最危险的那一手。":"⚠ Bottleneck: a narrow deal window and lots of mystery tiles — the tray will get close to 7. Save all three props for the most dangerous move.",
 "👑 章节 Boss：不用清完 96 张——集齐草莓 ×3 组、奶酪 ×2 组、西瓜 ×2 组就过关。盯着目标种类打，别被其他牌带偏。":"👑 Chapter Boss: no need to clear all 96 — collect Strawberry ×3 sets, Cheese ×2 sets, Watermelon ×2 sets to clear. Stay on the goal kinds.",
+"章节 Boss：不用清完 96 张——集齐草莓 ×3 组、奶酪 ×2 组、西瓜 ×2 组就过关。盯着目标种类打，别被其他牌带偏。":"Chapter Boss: no need to clear all 96 — collect Strawberry ×3 sets, Cheese ×2 sets, Watermelon ×2 sets to clear. Stay on the goal kinds.",
 "❄️ 冰冻牌登场：冻住的牌（右上角有雪花）点不了——先凑 2 次三消，冰就破了。这一关只冻了 3 张、都在底层，不挡路，慢慢来。":"❄️ Frozen tiles debut: frozen tiles (snowflake in the corner) can't be tapped — clear 2 triples and the ice breaks. Only 3 here, all on the bottom and out of the way. Take it slow.",
+"冰冻牌登场：冻住的牌（右上角有雪花）点不了——先凑 2 次三消，冰就破了。这一关只冻了 3 张、都在底层，不挡路，慢慢来。":"Frozen tiles debut: frozen tiles (snowflake in the corner) can't be tapped — clear 2 triples and the ice breaks. Only 3 here, all on the bottom and out of the way. Take it slow.",
 "🧲 凑齐解锁！每关 1 次：槽里有恰好 2 张同款时，把牌面上一张能点的同款直接吸进槽里凑三消。槽里没对子、或第三张还拿不到时，用它会给你提示、不扣次数。":"🧲 Gather unlocked! Once per level: when the tray holds exactly 2 of a kind, pull a tappable matching tile from the board straight in to clear the triple. No pair, or the third tile isn't reachable yet? It'll tell you — and won't use up the charge.",
+"凑齐解锁！每关 1 次：槽里有恰好 2 张同款时，把牌面上一张能点的同款直接吸进槽里凑三消。槽里没对子、或第三张还拿不到时，用它会给你提示、不扣次数。":"Gather unlocked! Once per level: when the tray holds exactly 2 of a kind, pull a tappable matching tile from the board straight in to clear the triple. No pair, or the third tile isn't reachable yet? It'll tell you — and won't use up the charge.",
 "爽关里混了 3 张冰冻牌。先在上层凑三消解冻，底层的好牌随后就归你了。":"A breezy level with 3 frozen tiles mixed in. Clear triples up top to thaw them, and the good tiles underneath are yours.",
 "冰冻牌从这关起常规混入，还搭着盲盒。开局先定主攻种类，2 次三消解冻后局面会一下子打开。":"From here, frozen tiles show up regularly, mystery tiles too. Set your main kinds early; after 2 triples thaw the ice, the board opens right up.",
 "➕ 临时扩容解锁！每关 1 次：本关收纳槽从 7 格临时变 8 格，槽满判定也按 8 格走——只在本关有效，下一关恢复 7 格。留到槽位最危险时再开。":"➕ Expand unlocked! Once per level: the tray temporarily grows from 7 to 8 slots, and 'full' counts at 8 too — this level only, back to 7 next level. Save it for the most dangerous moment.",
+"临时扩容解锁！每关 1 次：本关收纳槽从 7 格临时变 8 格，槽满判定也按 8 格走——只在本关有效，下一关恢复 7 格。留到槽位最危险时再开。":"Expand unlocked! Once per level: the tray temporarily grows from 7 to 8 slots, and 'full' counts at 8 too — this level only, back to 7 next level. Save it for the most dangerous moment.",
 "5 层深堆、9 张冰冻。解冻前先清上层，解冻后底层一排都是现成的牌，别在解冻前把槽塞满。":"A 5-layer deep stack with 9 frozen tiles. Clear the top before thawing; after the thaw, the whole bottom row is ready-made — don't jam the tray before then.",
 "组合关：5 层 + 盲盒 + 冰冻全齐。凑齐和扩容都在手里，卡住时先想想道具，再想想顺序。":"Combo level: 5 layers + mystery + frozen, all together. Gather and Expand are in hand — when stuck, think props first, then order.",
 "奖励关：每种 12 张、连消成串——三消来得快，冰冻牌解冻也快，正好一口气清场。":"Bonus level: 12 of every kind, triples chain up — triples come fast, frozen tiles thaw fast, clear the whole board in one go.",
@@ -1274,30 +1394,47 @@ var I18N_EN = {
 "奖励关：每种 12 张连消成串——解冻和开锁都快。":"Bonus level: 12 of every kind in chains — thawing and unlocking both go fast.",
 "⚠ 卡点关：96 张大牌面、12 张冰冻、盲盒也多。扩容留到槽剩 1 格时开，凑齐留给最关键的那一对。":"⚠ Bottleneck: a 96-tile board, 12 frozen tiles and lots of mystery tiles. Save Expand for when 1 slot is left, and Gather for the most critical pair.",
 "👑 第二章 Boss：120 张大牌面 + 12 张冰冻，仍然只看收集目标——集齐草莓 ×3 组、奶酪 ×2 组、西瓜 ×2 组就过关。先解冻、再盯目标，扩容和凑齐都是为目标服务的。":"👑 Chapter 2 Boss: a 120-tile board + 12 frozen tiles, still all about the collection goal — Strawberry ×3 sets, Cheese ×2 sets, Watermelon ×2 sets. Thaw first, then hunt the goals; Expand and Gather both serve the goal.",
+"第二章 Boss：120 张大牌面 + 12 张冰冻，仍然只看收集目标——集齐草莓 ×3 组、奶酪 ×2 组、西瓜 ×2 组就过关。先解冻、再盯目标，扩容和凑齐都是为目标服务的。":"Chapter 2 Boss: a 120-tile board + 12 frozen tiles, still all about the collection goal — Strawberry ×3 sets, Cheese ×2 sets, Watermelon ×2 sets. Thaw first, then hunt the goals; Expand and Gather both serve the goal.",
 "⛓️ 锁链牌登场：被锁链锁住的牌点不了，牌下方的徽章标着钥匙图案——先凑齐一组🍓草莓三消，3 张锁链牌就全断开。钥匙牌都在明处，先打草莓。":"⛓️ Chained tiles debut: chained tiles can't be tapped, and the badge under each tile shows its key — clear a triple of 🍓 Strawberry first and all 3 chained tiles break free. The key tiles are all in the open: hit Strawberry first.",
+"锁链牌登场：被锁链锁住的牌点不了，牌下方的徽章标着钥匙图案——先凑齐一组草莓三消，3 张锁链牌就全断开。钥匙牌都在明处，先打草莓。":"Chained tiles debut: chained tiles can't be tapped, and the badge under each tile shows its key — clear a triple of Strawberry first and all 3 chained tiles break free. The key tiles are all in the open: hit Strawberry first.",
 "爽关里锁了 3 张，钥匙是🧀奶酪。奶酪三消一成，锁链立断，后面就是顺风局。":"A breezy level with 3 tiles chained, and the key is 🧀 Cheese. One Cheese triple and the chains snap — smooth sailing after that.",
+"爽关里锁了 3 张，钥匙是奶酪。奶酪三消一成，锁链立断，后面就是顺风局。":"A breezy level with 3 tiles chained, and the key is Cheese. One Cheese triple and the chains snap — smooth sailing after that.",
 "两把钥匙：🍇葡萄锁 3 张、🍎苹果锁 3 张。先开哪把都行，看哪组先凑齐。":"Two keys: 🍇 Grapes lock 3 tiles, 🍎 Apple locks 3. Open either first — whichever set completes sooner.",
+"两把钥匙：葡萄锁 3 张、苹果锁 3 张。先开哪把都行，看哪组先凑齐。":"Two keys: Grapes lock 3 tiles, Apple locks 3. Open either first — whichever set completes sooner.",
 "锁链混着盲盒：6 张锁链牌的钥匙都是🍊橙子。盲盒翻开前别把槽塞满，留着余量等橙子。":"Chains mixed with mystery tiles: all 6 chained tiles take the 🍊 Orange key. Don't jam the tray before the mystery tiles flip — keep room for Oranges.",
+"锁链混着盲盒：6 张锁链牌的钥匙都是橙子。盲盒翻开前别把槽塞满，留着余量等橙子。":"Chains mixed with mystery tiles: all 6 chained tiles take the Orange key. Don't jam the tray before the mystery tiles flip — keep room for Oranges.",
 "🪟 玻璃罩牌登场：罩着玻璃的牌，揭开后第一次点只是敲碎玻璃——不进槽、不占格；再点一次才真正拿牌。先敲碎、再规划，别把敲碎当拿牌。":"🪟 Glass tiles debut: a tile under glass, once uncovered, takes one tap just to crack the glass — it doesn't enter the tray or use a slot; a second tap actually takes it. Crack first, then plan — don't mistake cracking for taking.",
+"玻璃罩牌登场：罩着玻璃的牌，揭开后第一次点只是敲碎玻璃——不进槽、不占格；再点一次才真正拿牌。先敲碎、再规划，别把敲碎当拿牌。":"Glass tiles debut: a tile under glass, once uncovered, takes one tap just to crack the glass — it doesn't enter the tray or use a slot; a second tap actually takes it. Crack first, then plan — don't mistake cracking for taking.",
 "锁链 + 玻璃同场：先凑🍓草莓开锁，玻璃牌路过就先敲碎，省得临拿时多费一手。":"Chains + glass together: clear 🍓 Strawberry to unlock, and crack glass tiles as you pass them so they don't cost an extra move later.",
+"锁链 + 玻璃同场：先凑草莓开锁，玻璃牌路过就先敲碎，省得临拿时多费一手。":"Chains + glass together: clear Strawberry to unlock, and crack glass tiles as you pass them so they don't cost an extra move later.",
 "组合关：冰冻、锁链、玻璃三件套第一次同场。先凑三消解冻、再凑🧀奶酪开锁，玻璃顺手敲碎，顺序别乱。":"Combo level: Frozen, Chains and Glass share the stage for the first time. Thaw with triples first, then unlock with 🧀 Cheese, cracking glass as you go — keep the order straight.",
+"组合关：冰冻、锁链、玻璃三件套第一次同场。先凑三消解冻、再凑奶酪开锁，玻璃顺手敲碎，顺序别乱。":"Combo level: Frozen, Chains and Glass share the stage for the first time. Thaw with triples first, then unlock with Cheese, cracking glass as you go — keep the order straight.",
 "组合关：5 层深堆、9 张冰冻。解冻前先清上层。":"Combo level: a 5-layer deep stack with 9 frozen tiles. Clear the top before thawing.",
 "组合关：盲盒 10 张、三障碍全齐。先清一角揭盲盒。":"Combo level: 10 mystery tiles and all three obstacles. Clear a corner first to flip the mystery tiles.",
 "组合关：12 种牌、双钥匙、玻璃 6 张。发牌窗口窄，槽位会逼近 7 格。":"Combo level: 12 kinds, two keys and 6 glass tiles. A narrow deal window — the tray will get close to 7.",
 "⚠ 卡点关：96 张大牌面，三障碍全混、锁链 9 张分两把钥匙。":"⚠ Bottleneck: a 96-tile board, all three obstacles mixed, 9 chained tiles split between two keys.",
 "⚠ 卡点关：96 张大牌面，三障碍全混、锁链 9 张分两把钥匙。扩容留到槽剩 1 格时开，先开锁再清底层。":"⚠ Bottleneck: a 96-tile board, all three obstacles mixed, 9 chained tiles split between two keys. Save Expand for when 1 slot is left; unlock first, then clear the bottom.",
 "👑 第三章 Boss：120 张 + 冰冻 6 + 锁链 9（🍓草莓、🍉西瓜两把钥匙）+ 玻璃 9，三障碍全混。仍然只看收集目标：集齐草莓 ×3 组、奶酪 ×2 组、西瓜 ×2 组——开🍓锁本身就在推进目标，先解冻、再开锁、盯目标打。":"👑 Chapter 3 Boss: 120 tiles + 6 Frozen + 9 Chains (two keys: 🍓 Strawberry, 🍉 Watermelon) + 9 Glass — all three obstacles mixed. Still all about the goal: Strawberry ×3 sets, Cheese ×2 sets, Watermelon ×2 sets. Unlocking with 🍓 itself advances the goal — thaw first, then unlock, then hunt the goals.",
+"第三章 Boss：120 张 + 冰冻 6 + 锁链 9（草莓、西瓜两把钥匙）+ 玻璃 9，三障碍全混。仍然只看收集目标：集齐草莓 ×3 组、奶酪 ×2 组、西瓜 ×2 组——开锁本身就在推进目标，先解冻、再开锁、盯目标打。":"Chapter 3 Boss: 120 tiles + 6 Frozen + 9 Chains (two keys: Strawberry, Watermelon) + 9 Glass — all three obstacles mixed. Still all about the goal: Strawberry ×3 sets, Cheese ×2 sets, Watermelon ×2 sets. Unlocking with itself advances the goal — thaw first, then unlock, then hunt the goals.",
 "🌙 第四章开张：冰冻、锁链同场小试。先凑🍓草莓开锁、凑 2 次三消解冻。":"🌙 Chapter 4 opens: a small trial with Frozen and Chains together. Clear 🍓 Strawberry to unlock, and 2 triples to thaw.",
+"第四章开张：冰冻、锁链同场小试。先凑草莓开锁、凑 2 次三消解冻。":"Chapter 4 opens: a small trial with Frozen and Chains together. Clear Strawberry to unlock, and 2 triples to thaw.",
 "爽关：盲盒 6 张垫底、玻璃 3 张点缀。先清一角再顺藤摸瓜。":"Breezy: 6 mystery tiles on the bottom, 3 glass tiles sprinkled in. Clear a corner first, then follow the trail.",
 "常规关：10 种牌、三障碍齐。先定 2–3 个主攻种类，别贪多。":"Standard: 10 kinds, all three obstacles. Pick 2–3 main kinds first — don't get greedy.",
 "锁链 6 张、钥匙都是🍊橙子。先在上层凑橙子开锁。":"6 chained tiles, all keyed to 🍊 Orange. Build Oranges up top to unlock.",
+"锁链 6 张、钥匙都是橙子。先在上层凑橙子开锁。":"6 chained tiles, all keyed to Orange. Build Oranges up top to unlock.",
 "👑 第四章 Boss：三障碍全混。集齐草莓 ×3 组、奶酪 ×2 组、西瓜 ×2 组过关。":"👑 Chapter 4 Boss: all three obstacles mixed. Collect Strawberry ×3 sets, Cheese ×2 sets, Watermelon ×2 sets to clear.",
+"第四章 Boss：三障碍全混。集齐草莓 ×3 组、奶酪 ×2 组、西瓜 ×2 组过关。":"Chapter 4 Boss: all three obstacles mixed. Collect Strawberry ×3 sets, Cheese ×2 sets, Watermelon ×2 sets to clear.",
 "📅 今日规则「大牌面常规局」：90 张、5 层，清完牌面即完成。":"📅 Today's rule “Big Board (Standard)”: 90 tiles, 5 layers — clear the board to finish.",
+"今日规则「大牌面常规局」：90 张、5 层，清完牌面即完成。":"Today's rule “Big Board (Standard)”: 90 tiles, 5 layers — clear the board to finish.",
 "📅 今日规则「收集目标局」：集齐草莓 ×2 组、奶酪 ×2 组、西瓜 ×1 组即完成，不用清完。":"📅 Today's rule “Collection Goal”: collect Strawberry ×2 sets, Cheese ×2 sets, Watermelon ×1 set to finish — no need to clear everything.",
+"今日规则「收集目标局」：集齐草莓 ×2 组、奶酪 ×2 组、西瓜 ×1 组即完成，不用清完。":"Today's rule “Collection Goal”: collect Strawberry ×2 sets, Cheese ×2 sets, Watermelon ×1 set to finish — no need to clear everything.",
 "📅 今日规则「冰冻混入局」：9 张冰冻牌在底层，先凑 2 次三消解冻，再清场。":"📅 Today's rule “Frozen Mix”: 9 frozen tiles on the bottom layer — clear 2 triples to thaw, then clear the board.",
+"今日规则「冰冻混入局」：9 张冰冻牌在底层，先凑 2 次三消解冻，再清场。":"Today's rule “Frozen Mix”: 9 frozen tiles on the bottom layer — clear 2 triples to thaw, then clear the board.",
 "🌐 语言 Language":"🌐 Language",
+"语言 Language":"Language",
 "插屏广告（模拟）：无奖励，3 秒后可跳过；只在章节结算时限频出现，对局中永不弹。":"Interstitial (sim): no reward, skippable after 3s; only appears, rate-limited, on chapter-clear screens — never mid-level.",
 "📺 广告测试（模拟）· 已展示":"📺 Ad Test (Sim) · Shown ",
+"广告测试（模拟）· 已展示":"Ad Test (Sim) · Shown ",
 "张 · 槽位峰值":" tiles · Peak tray ",
 "· 最高连锁":" · Best chain ",
 "收集目标层":"Collection-goal floor",
@@ -1311,17 +1448,17 @@ var I18N_PAT = [
   [/^第 (\d+) 关$/, "Level $1"],
   [/^▶ 开始第 (\d+) 关$/, "▶ Start Level $1"],
   [/^开始第 (\d+) 关$/, "Start Level $1"],
-  [/^🏆 已全通关 · 重玩第 (\d+) 关$/, "🏆 All clear! Replay Level $1"],
+  [/^已全通关 · 重玩第 (\d+) 关$/, "All clear! Replay Level $1"],
   [/^下一关 →$/, "Next Level →"],
   [/^继续第 (\d+) 层 →$/, "Continue to Floor $1 →"],
   [/^重试第 (\d+) 层（新牌面）$/, "Retry Floor $1 (new layout)"],
   [/^重开本关（第 (\d+) 关）$/, "Restart Level $1"],
   [/^第 (\d+) 关 · (.+)$/, function(m, n, beat){ return "Level " + n + " · " + (I18N_EN[beat] || beat); }],
-  [/^♾️ 无尽挑战 · 第 (\d+) 层$/, "♾️ Endless · Floor $1"],
-  [/^♾️ 本轮结束 · 闯到第 (\d+) 层$/, "♾️ Run over · Reached Floor $1"],
-  [/^♾️ 第 (\d+) 层过关！$/, "♾️ Floor $1 cleared!"],
-  [/^🔒 第 (\d+) 关解锁$/, "🔒 Unlock Lv $1"],
-  [/^🔒 第 (\d+) 层起$/, "🔒 From Floor $1"],
+  [/^无尽挑战 · 第 (\d+) 层$/, "Endless · Floor $1"],
+  [/^本轮结束 · 闯到第 (\d+) 层$/, "Run over · Reached Floor $1"],
+  [/^第 (\d+) 层过关！$/, "Floor $1 cleared!"],
+  [/^第 (\d+) 关解锁$/, "Unlock Lv $1"],
+  [/^第 (\d+) 层起$/, "From Floor $1"],
   [/^第 (\d+)–(\d+) 关 · (\d+)\/10$/, "Levels $1–$2 · $3/10"],
   [/^本章已点亮 (\d+) \/ 10 · 全部 (\d+) \/ (\d+)$/, "Lit $1 / 10 here · $2 / $3 total"],
   [/^已点亮 (\d+) \/ (\d+)$/, "Lit $1 / $2"],
@@ -1339,36 +1476,36 @@ var I18N_PAT = [
   [/^重开本关（每日 · (.+)）$/, function(m, s){ return "Restart (Daily · " + (I18N_EN[s] || s) + ")"; }],
   [/^🔒 已锁定$/, "🔒 Locked"],
   [/^广告剩余 (\d+) 秒$/, "Ad ends in $1s"],
-  [/^🎯 (\S+) (\d+)\/(\d+) 组$/, "🎯 $1 $2/$3 sets"],
-  [/^❄️×(\d+) 解冻 (\d+)\/(\d+)$/, "❄️×$1 Thaw $2/$3"],
-  [/^🪟 已敲碎 (\d+)\/(\d+)$/, "🪟 Cracked $1/$2"],
+  [/^(\S+) (\d+)\/(\d+) 组$/, function(m, nm, a, b){ return (I18N_EN[nm] || nm) + " " + a + "/" + b + " sets"; }],
+  [/^冰冻 ×(\d+) 解冻 (\d+)\/(\d+)$/, "Frozen ×$1 · thaw $2/$3"],
+  [/^已敲碎 (\d+)\/(\d+)$/, "Cracked $1/$2"],
   [/^连锁 ×(\d+) ＋(\d+)分$/, "Chain ×$1 +$2"],
-  [/^新道具解锁：(.+)$/, function(m, s){ return "New prop unlocked: " + (I18N_EN[s] || s); }],
+  [/^新道具解锁：(.*)$/, function(m, s){ return "New prop unlocked:" + (s ? " " + (I18N_EN[s] || s) : ""); }],
   [/^道具补给 · (.+)$/, function(m, s){ return "Prop supply · " + (I18N_EN[s] || s); }],
   [/^激励广告（模拟）：(.+) —— 看完 (\d+) 秒才能领取，中途关闭不发放。$/, function(m, t, s){ return "Rewarded ad (sim): " + (trCore(t) || t) + " — watch " + s + "s to claim; closing early gives nothing."; }],
   [/^历史最佳 第 (\d+) 层 · (\d+) 分 · 没有终点，槽满结算$/, "Best: Floor $1 · $2 pts · No finish line — a full tray ends the run"],
   [/^今日(已完成 ✓|未完成) · (.+) · 累计完成 (\d+) 天$/, function(m, st, rule, d){ return "Today " + (st === "未完成" ? "not done" : "done ✓") + " · " + (I18N_EN[rule] || rule) + " · " + d + " days total"; }],
   [/^(\d{4}-\d{2}-\d{2}) · 规则「(.+)」$/, function(m, d, rule){ return d + " · Rule: " + (I18N_EN[rule] || rule); }],
   [/^今天是「(.+)」，还剩$/, function(m, rule){ return "Today's rule is “" + (I18N_EN[rule] || rule) + "”. Tiles left: "; }],
-  [/^📅 每日一关 · (\d{4}-\d{2}-\d{2}) · (.+)——全天同一关，明天换新关$/, function(m, d, rule){ return "📅 Daily · " + d + " · " + (I18N_EN[rule] || rule) + " — same level all day, new one tomorrow"; }],
-  [/^📅 每日一关 · (.+)$/, function(m, s){ return "📅 Daily · " + (I18N_EN[s] || s); }],
+  [/^每日一关 · (\d{4}-\d{2}-\d{2}) · (.+)——全天同一关，明天换新关$/, function(m, d, rule){ return "Daily · " + d + " · " + (I18N_EN[rule] || rule) + " — same level all day, new one tomorrow"; }],
+  [/^每日一关 · (.+)$/, function(m, s){ return "Daily · " + (I18N_EN[s] || s); }],
   [/^· (.+) \/ (\d+) 张$/, function(m, rule, n){ return "· " + (I18N_EN[rule] || rule) + " / " + n + " tiles"; }],
   [/^· (\d+) 张 \/ (\d+) 层 \/ (\d+) 种$/, "· $1 tiles / $2 layers / $3 kinds"],
   [/^ · 盲盒 (\d+) 张$/, " · Mystery ×$1"],
   [/^下一层：(\d+) 张 \/ (\d+) 层 \/ (\d+) 种 · 难度「(.+)」$/, function(m, t, l, k, d){ return "Next floor: " + t + " tiles / " + l + " layers / " + k + " kinds · Difficulty “" + (I18N_EN[d] || d) + "”"; }],
   [/^第 (\d+) 层是收集目标层：集齐目标就进下一层$/, "Floor $1 is a collection-goal floor: hit the goal to advance"],
-  [/^无限第 (\d+) 层 · (.+) · 有 🎁 盲盒牌$/, function(m, n, d){ return "Endless Floor " + n + " · " + (I18N_EN[d] || d) + " · 🎁 mystery tiles inside"; }],
-  [/^这一关有 ❄️ 冰冻牌：先凑 (\d+) 次三消解冻$/, "This level has ❄️ frozen tiles: clear $1 triples to thaw them"],
-  [/^❄️ 这张被冻住了，先再凑 (\d+) 次三消，冰就破了$/, "❄️ This tile is frozen — clear $1 more triple(s) and the ice breaks"],
-  [/^⛓️ 这张被锁链锁住了——先凑齐一组(.+)三消，锁链就断了$/, function(m, k){ return "⛓️ This tile is chained — clear a triple of " + trTypePhrase(k) + " to break the chain"; }],
-  [/^🪟 玻璃敲碎了！再点一次就能拿这张(.+)（敲碎不占槽）$/, function(m, k){ return "🪟 Glass cracked! Tap again to take this " + trTypePhrase(k) + " (cracking uses no slot)"; }],
-  [/^⛓️💥 断链！(.+)三消达成，(\d+) 张锁链牌全部解开$/, function(m, k, n){ return "⛓️💥 Chain broken! A " + trTypePhrase(k) + " triple — all " + n + " chained tiles are free"; }],
-  [/^🧲 凑齐：把第三张(.+)吸进槽里！$/, function(m, k){ return "🧲 Gather: pulled the third " + trTypePhrase(k) + " into the tray!"; }],
+  [/^无限第 (\d+) 层 · (.+) · 有盲盒牌$/, function(m, n, d){ return "Endless Floor " + n + " · " + (I18N_EN[d] || d) + " · mystery tiles inside"; }],
+  [/^这一关有冰冻牌：先凑 (\d+) 次三消解冻$/, "This level has frozen tiles: clear $1 triples to thaw them"],
+  [/^这张被冻住了，先再凑 (\d+) 次三消，冰就破了$/, "This tile is frozen — clear $1 more triple(s) and the ice breaks"],
+  [/^这张被锁链锁住了——先凑齐一组(.+)三消，锁链就断了$/, function(m, k){ return "This tile is chained — clear a triple of " + trTypePhrase(k) + " to break the chain"; }],
+  [/^玻璃敲碎了！再点一次就能拿这张(.+)（敲碎不占槽）$/, function(m, k){ return "Glass cracked! Tap again to take this " + trTypePhrase(k) + " (cracking uses no slot)"; }],
+  [/^断链！(.+)三消达成，(\d+) 张锁链牌全部解开$/, function(m, k, n){ return "Chain broken! A " + trTypePhrase(k) + " triple — all " + n + " chained tiles are free"; }],
+  [/^凑齐：把第三张(.+)吸进槽里！$/, function(m, k){ return "Gather: pulled the third " + trTypePhrase(k) + " into the tray!"; }],
   [/^已把 (\d+) 张牌移回牌堆下方空地，随时可以再拿$/, "Moved $1 tiles back to the open space below the stack — take them any time"],
-  [/^🆘 复活成功！移走了 (\d+) 张散牌回牌堆，槽腾出来了，继续加油$/, "🆘 Revived! Moved $1 loose tiles back to the stack — the tray has room again, keep going"],
-  [/^📺 广告奖励到账：(.+) \+1 次$/, function(m, k){ return "📺 Ad reward: " + (I18N_EN[k] || k) + " +1 use"; }],
-  [/^槽里已经有(.+)了，拿这张(.+)$/, function(m, nm, emo){ return "The tray already has " + (I18N_EN[nm] || nm) + " — take this " + emo; }],
-  [/^试试这张 (\S+) (.+)$/, function(m, emo, nm){ return "Try this " + emo + " " + (I18N_EN[nm] || nm); }],
+  [/^复活成功！移走了 (\d+) 张散牌回牌堆，槽腾出来了，继续加油$/, "Revived! Moved $1 loose tiles back to the stack — the tray has room again, keep going"],
+  [/^广告奖励到账：(.+) \+1 次$/, function(m, k){ return "Ad reward: " + (I18N_EN[k] || k) + " +1 use"; }],
+  [/^槽里已经有(.+)了，就拿这张(.+)$/, function(m, nm, nm2){ return "The tray already has " + (I18N_EN[nm] || nm) + " — take this " + (I18N_EN[nm2] || nm2); }],
+  [/^试试这张 (.+)$/, function(m, nm){ return "Try this " + (I18N_EN[nm] || nm); }],
   [/^收集目标：(.+) 已集 (\d+) \/ (\d+) 组(，已达成 ✓|，集齐即过关，不用清完所有牌)$/, function(m, nm, a, b, tail){ return "Goal: " + (I18N_EN[nm] || nm) + " " + a + " / " + b + " sets" + (tail.indexOf("已达成") === 1 ? " — done ✓" : " — collect all to clear, no need to clear the board"); }],
   [/^冰冻牌 ×(\d+)：冻住点不了，再凑 (\d+) 次三消就全部解冻$/, "Frozen tiles ×$1: can't be tapped — clear $2 more triple(s) to thaw them all"],
   [/^钥匙 (.+) 的锁链已全部断开 ✓$/, function(m, nm){ return "All chains for the " + (I18N_EN[nm] || nm) + " key are broken ✓"; }],
@@ -1378,8 +1515,8 @@ var I18N_PAT = [
   [/^(.+)（冰冻，还需 (\d+) 次三消解冻）$/, function(m, nm, n){ return (I18N_EN[nm] || nm) + " (frozen — " + n + " more triples to thaw)"; }],
   [/^(.+)（玻璃罩：先点一次敲碎玻璃，再点一次拿牌）$/, function(m, nm){ return (I18N_EN[nm] || nm) + " (glass cover: tap once to crack, again to take)"; }],
   [/^(.+)（被锁链锁住，钥匙是(.+)，先凑齐一组它的三消）$/, function(m, nm, key){ return (I18N_EN[nm] || nm) + " (chained — key is " + (I18N_EN[key] || key) + "; clear a triple of it first)"; }],
-  [/^无限挑战第 (\d+) 层（(.+)）：(\d+) 张牌、(\d+) 层、(\d+) 种(.*)。过关自动进下一层，槽满本轮结束。$/, function(m, n, d, t, l, k, tail){ var s = "Endless Floor " + n + " (" + (I18N_EN[d] || d) + "): " + t + " tiles, " + l + " layers, " + k + " kinds"; if(tail){ s += tail.replace(/、(\d+) 张盲盒/, ", $1 mystery tiles").replace(/、⛓️锁链 (\d+) 张（钥匙🍓草莓）/, ", ⛓️ $1 chained tiles (key 🍓 Strawberry)").replace(/、🪟玻璃 (\d+) 张/, ", 🪟 $1 glass tiles"); } return s + ". Clear to advance automatically; a full tray ends the run."; }],
-  [/^♾️ 无限挑战第 (\d+) 层 · 收集目标层：不用清完 (\d+) 张，集齐草莓 ×(\d+) 组、奶酪 ×(\d+) 组、西瓜 ×(\d+) 组就进下一层。只盯目标种类打。(.*)$/, function(m, n, total, a, b, c, tail){ var s = "♾️ Endless Floor " + n + " · Collection floor: no need to clear all " + total + " — collect Strawberry ×" + a + " sets, Cheese ×" + b + " sets, Watermelon ×" + c + " sets to advance. Focus on the goal kinds."; if(tail){ s += tail.replace(/ 本层还有⛓️锁链 (\d+) 张（钥匙🍓草莓，开锁也在推进目标）。/, " This floor also has ⛓️ $1 chained tiles (key 🍓 Strawberry — unlocking also advances the goal).").replace(/ 另有🪟玻璃 (\d+) 张，揭开先敲碎再拿。/, " Plus 🪟 $1 glass tiles — crack first, then take."); } return s; }],
+  [/^无限挑战第 (\d+) 层（(.+)）：(\d+) 张牌、(\d+) 层、(\d+) 种(.*)。过关自动进下一层，槽满本轮结束。$/, function(m, n, d, t, l, k, tail){ var s = "Endless Floor " + n + " (" + (I18N_EN[d] || d) + "): " + t + " tiles, " + l + " layers, " + k + " kinds"; if(tail){ s += tail.replace(/、(\d+) 张盲盒/, ", $1 mystery tiles").replace(/、锁链 (\d+) 张（钥匙草莓）/, ", $1 chained tiles (key Strawberry)").replace(/、玻璃 (\d+) 张/, ", $1 glass tiles"); } return s + ". Clear to advance automatically; a full tray ends the run."; }],
+  [/^无限挑战第 (\d+) 层 · 收集目标层：不用清完 (\d+) 张，集齐草莓 ×(\d+) 组、奶酪 ×(\d+) 组、西瓜 ×(\d+) 组就进下一层。只盯目标种类打。(.*)$/, function(m, n, total, a, b, c, tail){ var s = "Endless Floor " + n + " · Collection floor: no need to clear all " + total + " — collect Strawberry ×" + a + " sets, Cheese ×" + b + " sets, Watermelon ×" + c + " sets to advance. Focus on the goal kinds."; if(tail){ s += tail.replace(/ 本层还有锁链 (\d+) 张（钥匙草莓，开锁也在推进目标）。/, " This floor also has $1 chained tiles (key Strawberry — unlocking also advances the goal).").replace(/ 另有玻璃 (\d+) 张，揭开先敲碎再拿。/, " Plus $1 glass tiles — crack first, then take."); } return s; }],
   [/^· (\d+) 张 \/ (\d+) 层 \/ (\d+) 种(.*)$/, function(m, t, l, k, tail){ var s = "· " + t + " tiles / " + l + " layers / " + k + " kinds"; if(tail){ s += tail.replace(/ \/ 盲盒 (\d+)/g, " / Mystery $1").replace(/ \/ 锁链 (\d+)/g, " / Chains $1").replace(/ \/ 玻璃 (\d+)/g, " / Glass $1").replace(/ \/ 收集目标层/g, " / Collection floor"); } return s; }],
   [/^· (.+) \/ (\d+) 张(.*)$/, function(m, rule, n, tail){ var s = "· " + (I18N_EN[rule] || rule) + " / " + n + " tiles"; if(tail){ s += tail.replace(/ \/ 冰冻 (\d+)/g, " / Frozen $1").replace(/ \/ 收集目标/g, " / Collection goal"); } return s; }]
 ];
@@ -1521,6 +1658,59 @@ var TYPES = [
   { id:"milk",   emo:"🥛", name:"牛奶",   tint:"#e7f5ff", edge:"#9ecdf2" },
   { id:"broc",   emo:"🥦", name:"西兰花", tint:"#e3f6e3", edge:"#93cf93" }
 ];
+/* ================= custom vector faces (soft-clay / frosted-jelly) =================
+   Every tile face is drawn here as inline SVG, keyed by type id; renderers
+   below never print a system emoji for a tile type. Same string is reused
+   for every tile of a kind. */
+var TYPE_SVG = {
+berry:'<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><defs><radialGradient id="pg-berry" cx="35%" cy="26%" r="85%"><stop offset="0%" stop-color="#ff9aa8"/><stop offset="55%" stop-color="#f43f52"/><stop offset="100%" stop-color="#cf2233"/></radialGradient></defs><path d="M33 15c1-4 3-7 7-9" fill="none" stroke="#2b8a3e" stroke-width="3.4" stroke-linecap="round"/><path d="M32 58C19 47 11 37 11 27c0-6 5-10 10-10 5 0 8 2 11 6 3-4 6-6 11-6 5 0 10 4 10 10 0 10-8 20-21 31z" fill="url(#pg-berry)"/><path d="M32 21l-3-6-4 5-8-3 3 7-8 2 7 4-4 7 8-2 3 7 6-6 6 6 3-7 8 2-4-7 7-4-8-2 3-7-8-3-4-5z" fill="#37b24d"/><g fill="#fff" opacity=".85"><ellipse cx="24" cy="35" rx="1.7" ry="2.6"/><ellipse cx="33" cy="41" rx="1.7" ry="2.6"/><ellipse cx="42" cy="34" rx="1.7" ry="2.6"/><ellipse cx="28" cy="48" rx="1.7" ry="2.6"/><ellipse cx="39" cy="47" rx="1.7" ry="2.6"/></g><ellipse cx="21" cy="27" rx="6" ry="3.6" fill="#fff" opacity=".38" transform="rotate(-28 21 27)"/></svg>',
+carrot:'<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="pg-carrot" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffa94d"/><stop offset="100%" stop-color="#f76707"/></linearGradient></defs><path d="M30 16C26 10 20 7 14 7c2 6 6 10 12 12z" fill="#37b24d"/><path d="M33 15c0-6 2-10 6-13 2 6 0 11-4 15z" fill="#2f9e44"/><path d="M35 17c4-4 9-6 14-5-1 6-5 10-11 11z" fill="#40c057"/><path d="M24 20c5-4 13-4 17 0 3 3 2 8-1 15-4 9-10 17-14 21-2 2-5 1-6-2-2-6-2-14 0-22 1-6 2-10 4-12z" fill="url(#pg-carrot)"/><path d="M25 32q6 3 12 1M26 43q5 2 9 0" stroke="#d9480f" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".6"/><ellipse cx="27" cy="25" rx="4.6" ry="2.6" fill="#fff" opacity=".35" transform="rotate(-24 27 25)"/></svg>',
+corn:'<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="pg-corn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe066"/><stop offset="100%" stop-color="#fab005"/></linearGradient></defs><path d="M15 28c-3 11 0 21 6 28l4.5-6C20 44 18 36 19 27z" fill="#8fd694"/><path d="M49 28c3 11 0 21-6 28l-4.5-6C44 44 46 36 45 27z" fill="#8fd694"/><rect x="21" y="7" width="22" height="48" rx="10" fill="url(#pg-corn)"/><g stroke="#e8a90c" stroke-width="1.6" opacity=".5" fill="none"><path d="M28.5 10v42M35.5 10v42M23.5 20h17M23.5 30h17M23.5 40h17"/></g><rect x="25" y="11" width="5" height="30" rx="2.5" fill="#fff" opacity=".32"/></svg>',
+grape:'<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><defs><radialGradient id="pg-grape" cx="35%" cy="28%" r="85%"><stop offset="0%" stop-color="#c5aefc"/><stop offset="60%" stop-color="#9775fa"/><stop offset="100%" stop-color="#7048c9"/></radialGradient></defs><path d="M32 14c0-4 2-7 5-9" stroke="#7a4a21" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M34 12c4-5 10-6 15-4-1 6-6 9-12 9z" fill="#37b24d"/><g fill="url(#pg-grape)"><circle cx="32" cy="21" r="7.5"/><circle cx="23" cy="29" r="8"/><circle cx="41" cy="29" r="8"/><circle cx="16" cy="40" r="8.5"/><circle cx="32" cy="41" r="8.5"/><circle cx="48" cy="40" r="8.5"/><circle cx="24" cy="52" r="8"/><circle cx="40" cy="52" r="8"/></g><g fill="#fff" opacity=".8"><circle cx="29.5" cy="18" r="1.9"/><circle cx="20" cy="26" r="1.9"/><circle cx="13.5" cy="37" r="1.9"/><circle cx="29" cy="38" r="1.9"/><circle cx="21.5" cy="49" r="1.9"/><circle cx="45" cy="37" r="1.9"/></g></svg>',
+apple:'<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><defs><radialGradient id="pg-apple" cx="34%" cy="26%" r="85%"><stop offset="0%" stop-color="#ff9d9d"/><stop offset="55%" stop-color="#f2504b"/><stop offset="100%" stop-color="#d92b2b"/></radialGradient></defs><path d="M32 17c0-5 2-8 6-10" stroke="#7a4a21" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M34 13c3-5 9-7 14-5-1 6-5 9-11 9z" fill="#37b24d"/><path d="M32 21c-2-3-6-5-10-4-8 1-12 8-11 17 1 11 8 22 13 22 3 0 5-1 8-1s5 1 8 1c5 0 12-11 13-22 1-9-3-16-11-17-4-1-8 1-10 4z" fill="url(#pg-apple)"/><ellipse cx="22" cy="31" rx="6" ry="4" fill="#fff" opacity=".4" transform="rotate(-26 22 31)"/></svg>',
+orange:'<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><defs><radialGradient id="pg-orange" cx="34%" cy="26%" r="85%"><stop offset="0%" stop-color="#ffd8a8"/><stop offset="55%" stop-color="#ff922b"/><stop offset="100%" stop-color="#f76707"/></radialGradient></defs><path d="M33 13c3-4 8-5 12-4-1 5-5 7-10 7z" fill="#37b24d"/><circle cx="32" cy="35" r="20" fill="url(#pg-orange)"/><circle cx="32" cy="15.5" r="3.2" fill="#2f9e44"/><g fill="#d9480f" opacity=".4"><circle cx="24" cy="30" r="1.5"/><circle cx="40" cy="41" r="1.5"/><circle cx="30" cy="46" r="1.5"/><circle cx="42" cy="26" r="1.5"/><circle cx="36" cy="33" r="1.3"/></g><ellipse cx="23" cy="27" rx="6" ry="3.8" fill="#fff" opacity=".38" transform="rotate(-26 23 27)"/></svg>',
+cheese:'<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="pg-cheese" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe066"/><stop offset="100%" stop-color="#f5b921"/></linearGradient></defs><path d="M9 45L53 19c3-1.4 5 .4 4.4 3.4L51 49c-.5 3-2.4 4.6-5.4 4.4L14 51.4C9.6 51 7.4 48.6 9 45z" fill="url(#pg-cheese)"/><g fill="#dfa008"><circle cx="31" cy="37" r="5.2"/><circle cx="43" cy="29" r="3.5"/><circle cx="22" cy="45" r="3.1"/><circle cx="38" cy="44" r="2.4"/></g><g fill="#c78f0a" opacity=".55"><circle cx="31" cy="38.6" r="5.2"/><circle cx="43" cy="30.4" r="3.5"/><circle cx="22" cy="46.2" r="3.1"/></g><path d="M14 42L50 21" stroke="#fff" stroke-width="2.6" opacity=".3" stroke-linecap="round"/></svg>',
+donut:'<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="pg-donut" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eec088"/><stop offset="100%" stop-color="#d99a55"/></linearGradient><linearGradient id="pg-frost" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffa8c5"/><stop offset="100%" stop-color="#f06595"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#pg-donut)" d="M32 8a24 24 0 1 0 .01 0Z M32 23a9 9 0 1 1-.01 0Z"/><path fill-rule="evenodd" fill="url(#pg-frost)" d="M8.6 25a24 24 0 0 1 46.8 0c-2 3-5 .8-7 2.8s-2 5-5 4-3-4-6-3-3 3-6 3-4-4-7-3-3 2-6 1-4-3.6-6-2.8-3-.4-3.4-2Z M32 23a9 9 0 1 1-.01 0Z"/><circle cx="32" cy="32" r="9" fill="none" stroke="#c98a4b" stroke-width="2" opacity=".55"/><g stroke-width="2.6" stroke-linecap="round"><path d="M19 17l4 2" stroke="#fff"/><path d="M38 13l3 3" stroke="#4dabf7"/><path d="M47 21l4-1" stroke="#ffd43b"/><path d="M25 24l3-2" stroke="#51cf66"/><path d="M43 28l3 2" stroke="#fff"/></g></svg>',
+melon:'<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="pg-melon" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff9d9d"/><stop offset="100%" stop-color="#fa5252"/></linearGradient></defs><path d="M8 20a24 24 0 0 0 48 0z" fill="#2b8a3e"/><path d="M12 20a20 20 0 0 0 40 0z" fill="#f1fcf0"/><path d="M15.5 20a16.5 16.5 0 0 0 33 0z" fill="url(#pg-melon)"/><g fill="#26221f"><ellipse cx="24" cy="28" rx="1.5" ry="2.2"/><ellipse cx="32" cy="32" rx="1.5" ry="2.2"/><ellipse cx="40" cy="28" rx="1.5" ry="2.2"/><ellipse cx="28" cy="24.8" rx="1.4" ry="2"/><ellipse cx="36" cy="24.8" rx="1.4" ry="2"/></g><path d="M13 21a21 21 0 0 0 6 12" stroke="#fff" stroke-width="2.4" fill="none" opacity=".35" stroke-linecap="round"/></svg>',
+sheep:'<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><g fill="#faf6ec" stroke="#ddd2bd" stroke-width="1.6"><circle cx="20" cy="27" r="9"/><circle cx="32" cy="21" r="10"/><circle cx="44" cy="27" r="9"/><circle cx="16" cy="37" r="8"/><circle cx="48" cy="37" r="8"/><circle cx="25" cy="42" r="8"/><circle cx="39" cy="42" r="8"/><circle cx="32" cy="32" r="10"/></g><ellipse cx="20" cy="38" rx="4" ry="6.5" fill="#8a5a3b" transform="rotate(24 20 38)"/><ellipse cx="44" cy="38" rx="4" ry="6.5" fill="#8a5a3b" transform="rotate(-24 44 38)"/><ellipse cx="32" cy="39" rx="9.5" ry="10.5" fill="#a06a42"/><g stroke="#40260f" stroke-width="2" fill="none" stroke-linecap="round"><path d="M25.5 38q2.5 2.6 5 0"/><path d="M33.5 38q2.5 2.6 5 0"/><path d="M29 45q3 2.6 6 0"/></g></svg>',
+milk:'<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="pg-milk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cfe8fb"/></linearGradient></defs><rect x="25" y="5" width="14" height="7" rx="2.5" fill="#3b9bd4"/><path d="M27 12h10l1 6 5 7v27a5 5 0 0 1-5 5H26a5 5 0 0 1-5-5V25l5-7z" fill="url(#pg-milk)"/><path d="M21 34h22v13H21z" fill="#3b9bd4"/><path d="M32 37.5c2.2 2.8 3.6 4.6 3.6 6.4a3.6 3.6 0 1 1-7.2 0c0-1.8 1.4-3.6 3.6-6.4z" fill="#fff"/><rect x="24.5" y="26" width="4" height="22" rx="2" fill="#fff" opacity=".55"/></svg>',
+broc:'<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><defs><radialGradient id="pg-broc" cx="38%" cy="28%" r="85%"><stop offset="0%" stop-color="#4cc05e"/><stop offset="100%" stop-color="#1e7d34"/></radialGradient></defs><path d="M27 36h10l2.5 15a4 4 0 0 1-4 4.6h-7A4 4 0 0 1 24.5 51z" fill="#a9d97c"/><path d="M32 41v11" stroke="#8bc95e" stroke-width="2.4" stroke-linecap="round"/><g fill="url(#pg-broc)"><circle cx="19" cy="29" r="9"/><circle cx="32" cy="21" r="10.5"/><circle cx="45" cy="29" r="9"/><circle cx="25" cy="35" r="8.5"/><circle cx="39" cy="35" r="8.5"/><circle cx="32" cy="30" r="9"/></g><g fill="#8ce99a" opacity=".85"><circle cx="26" cy="24" r="1.7"/><circle cx="38" cy="20" r="1.7"/><circle cx="44" cy="31" r="1.7"/><circle cx="20" cy="33" r="1.7"/><circle cx="33" cy="33" r="1.7"/></g></svg>',
+wild:'<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="pg-wild" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe066"/><stop offset="55%" stop-color="#fab005"/><stop offset="100%" stop-color="#e8890c"/></linearGradient></defs><path d="M32 3l6.5 22.5L61 32l-22.5 6.5L32 61l-6.5-22.5L3 32l22.5-6.5z" fill="url(#pg-wild)"/><path d="M32 16l3.4 12.6L48 32l-12.6 3.4L32 48l-3.4-12.6L16 32l12.6-3.4z" fill="#fff3bf" opacity=".92"/><circle cx="27" cy="25" r="2.6" fill="#fff"/></svg>'
+};
+function typeSVG(id){ return TYPE_SVG[id] || TYPE_SVG.wild; }
+var GIFT_SVG = '<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="pg-gift" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff7a85"/><stop offset="100%" stop-color="#d63b4a"/></linearGradient></defs><path d="M32 17C26 9 15 11 16 17c1 5 9 6 16 3z" fill="#ffd43b"/><path d="M32 17c6-8 17-6 16 0-1 5-9 6-16 3z" fill="#ffd43b"/><rect x="13" y="27" width="38" height="27" rx="3.5" fill="url(#pg-gift)"/><rect x="10" y="18" width="44" height="10" rx="3" fill="#e05260"/><rect x="29" y="18" width="6" height="36" fill="#ffd43b"/><circle cx="32" cy="17" r="3.4" fill="#f5b921"/></svg>';
+var SNOW_SVG = '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><g stroke="#3b9bd4" stroke-width="2" stroke-linecap="round" fill="none"><path d="M12 3v18M5 7.5l14 9M19 7.5l-14 9"/><path d="M12 3L9.8 5.4M12 3l2.2 2.4M12 21l-2.2-2.4M12 21l2.2-2.4"/></g><circle cx="12" cy="12" r="1.8" fill="#3b9bd4"/></svg>';
+var CHAIN_SVG = '<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true"><ellipse cx="24" cy="27" rx="12" ry="8" transform="rotate(-28 24 27)" fill="none" stroke="#9aa1a9" stroke-width="4.5"/><ellipse cx="41" cy="36" rx="12" ry="8" transform="rotate(-28 41 36)" fill="none" stroke="#767d85" stroke-width="4.5"/><circle cx="46" cy="47" r="5" fill="none" stroke="#f5b921" stroke-width="3.6"/><path d="M50 51l7 7M54.5 54.5l3.4-.4.4 3.4" stroke="#f5b921" stroke-width="3.6" stroke-linecap="round" fill="none"/></svg>';
+var LOCK_SVG = '<span class="lk" aria-hidden="true"><svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#8a6d1a" stroke-width="2.6"/><rect x="5" y="11" width="14" height="9" rx="2" fill="#c78f0a"/><circle cx="12" cy="15.4" r="1.8" fill="#fff3bf"/></svg></span>';
+var PROP_SVG = {
+  shuffle:'<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3.5h4.5V8"/><path d="M3.5 20.5L20.5 3.5"/><path d="M16 20.5h4.5V16"/><path d="M14.5 14.5l6 6"/><path d="M3.5 4l5.5 5.5"/></g></svg>',
+  remove:'<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14V4"/><path d="M6.5 9L12 3.8 17.5 9"/><path d="M4 15.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-2.5"/></g></svg>',
+  undo:'<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5L4.5 9.5l4 4"/><path d="M4.5 9.5H14a5.5 5.5 0 0 1 0 11h-3.5"/></g></svg>',
+  gather:'<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M6.5 4v6.8a5.5 5.5 0 0 0 11 0V4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M5.8 3.4h4.4v5H5.8zM13.8 3.4h4.4v5h-4.4z" fill="currentColor"/></svg>',
+  expand:'<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>'
+};
+var ICO_SVG = {
+  tap:'<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 21.5a2 2 0 0 1-2-2v-6.3L5.6 9.6a1.9 1.9 0 0 1 3.1-1.8l.8 1V5.6a2 2 0 0 1 4 0v-.9a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v6.1a7.5 7.5 0 0 1-7.5 7.5h-2.3a3.2 3.2 0 0 1-2.2-1.3z"/></g></svg>',
+  basket:'<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10h15l-1.5 8.1a2.6 2.6 0 0 1-2.6 2.1H8.6A2.6 2.6 0 0 1 6 18.1L4.5 10z"/><path d="M8.2 10a4.6 4.6 0 0 1 7.6 0"/><path d="M8.6 14h6.8"/></g></svg>',
+  map:'<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5 9 4.5z"/><path d="M9 4.5v13M15 6.5v13"/></g></svg>',
+  toolbox:'<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="10" rx="2"/><path d="M9 9.5V7a3 3 0 0 1 6 0v2.5"/><path d="M3 13.8h18"/><path d="M10.3 13.8h3.4v2.4h-3.4z"/></g></svg>',
+  gift:'<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="3.6"/><path d="M5.8 14.6V20a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1v-5.4"/><path d="M12 11v10"/><path d="M12 11a2.6 2.6 0 1 1 2.6-2.6C14.6 10 12 11 12 11z"/><path d="M12 11a2.6 2.6 0 1 0-2.6-2.6C9.4 10 12 11 12 11z"/></g></svg>',
+  check:'<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M8.4 12.3l2.5 2.5 4.7-5.2"/></g></svg>',
+  infinity:'<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Z"/><path d="M12 12c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></g></svg>',
+  calendar:'<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></g></svg>'
+};
+function fillHeroTiles(root){
+  if(!root || !root.querySelectorAll) return;
+  var tiles = root.querySelectorAll("[data-hero]");
+  for(var i = 0; i < tiles.length; i++){
+    var tp = typeById(tiles[i].getAttribute("data-hero"));
+    if(!tp) continue;
+    tiles[i].style.background = tp.tint;
+    tiles[i].style.borderColor = tp.edge;
+    tiles[i].innerHTML = typeSVG(tp.id);
+  }
+}
+/* 第一章 · 清晨菜市场：10 关一循环的节拍
 /* 第一章 · 清晨菜市场：10 关一循环的节拍 ——
    1 教学 → 2-3 爽关 → 4-6 常规 → 7 机制组合 → 8 奖励 → 9 卡点 HARD → 10 Boss 收集目标。
    道具按关解锁：洗牌第 3 关、移出第 5 关、撤回第 8 关，每关限次（羊了个羊式节奏）。 */
@@ -1530,35 +1720,35 @@ var LEVELS = [
   { name:"第 2 关", beat:"爽关", sub:"36 张", total:36, kinds:6,  per:6,  layers:3, cols:4, rows:3, win:9,  shuffle:0, remove:0, undo:0, blind:0,
     intro:"开始有 3 层了。槽里已经有 1 个的种类，优先再去找它的同伴——这一关就是要你打到想重开、又确实能过。" },
   { name:"第 3 关", beat:"爽关", sub:"45 张 · 洗牌解锁", total:45, kinds:5,  per:9,  layers:3, cols:5, rows:3, win:9,  shuffle:1, remove:0, undo:0, blind:0,
-    intro:"🔀 洗牌解锁！每关 1 次：把剩余牌面重排，仍然保证有解。留到槽位最危险时再用。" },
+    intro:"洗牌解锁！每关 1 次：把剩余牌面重排，仍然保证有解。留到槽位最危险时再用。" },
   { name:"第 4 关", beat:"常规", sub:"60 张 · 宽牌堆", total:60, kinds:10, per:6,  layers:4, cols:5, rows:3, win:6,  shuffle:1, remove:0, undo:0, blind:0,
     intro:"10 种牌、牌堆变宽。先定 2–3 个主攻种类，别贪多——每种都拿一个，槽会被塞死。" },
   { name:"第 5 关", beat:"常规", sub:"72 张", total:72, kinds:8,  per:9,  layers:4, cols:6, rows:3, win:9,  shuffle:1, remove:1, undo:0, blind:0,
-    intro:"📤 移出解锁！每关 1 次：把槽里最碍事的 3 张放回牌堆顶层。两种道具都齐了，配合着用。" },
+    intro:"移出解锁！每关 1 次：把槽里最碍事的 3 张放回牌堆顶层。两种道具都齐了，配合着用。" },
   { name:"第 6 关", beat:"常规", sub:"72 张 · 盲盒登场", total:72, kinds:12, per:6,  layers:4, cols:6, rows:3, win:6,  shuffle:1, remove:1, undo:0, blind:10,
-    intro:"🎁 盲盒牌登场：底层有 10 张牌扣着放，揭开压着它的牌才翻面——看不见就没法提前规划，槽里要留余量。" },
+    intro:"盲盒牌登场：底层有 10 张牌扣着放，揭开压着它的牌才翻面——看不见就没法提前规划，槽里要留余量。" },
   { name:"第 7 关", beat:"组合关", sub:"90 张 · 5 层 + 盲盒", total:90, kinds:10, per:9,  layers:5, cols:6, rows:3, win:9,  shuffle:1, remove:1, undo:0, blind:12,
     intro:"5 层深堆 + 盲盒的组合关。层数越深越忌讳乱开新种类，先清一角、再顺藤摸瓜。" },
   { name:"第 8 关", beat:"奖励关", sub:"72 张 · 撤回解锁", total:72, kinds:6,  per:12, layers:4, cols:6, rows:3, win:12, shuffle:1, remove:1, undo:2, blind:0,
-    intro:"奖励关：每种牌 12 张、三消连成串，放开打连消。↩️ 撤回解锁：每关 2 次，拿错一步可以反悔。" },
+    intro:"奖励关：每种牌 12 张、三消连成串，放开打连消。 撤回解锁：每关 2 次，拿错一步可以反悔。" },
   { name:"第 9 关", beat:"HARD", sub:"90 张 · 卡点关", total:90, kinds:10, per:9,  layers:5, cols:6, rows:3, win:6,  shuffle:1, remove:1, undo:2, blind:14,
     intro:"⚠ 卡点关：发牌窗口窄、盲盒多，槽位会逼近 7 格。三种道具全留到最危险的那一手。" },
   { name:"第 10 关", beat:"BOSS", sub:"96 张 · 收集目标", total:96, kinds:8,  per:12, layers:4, cols:6, rows:4, win:9,  shuffle:1, remove:1, undo:2, blind:12,
     goal:{ berry:3, cheese:2, melon:2 },
-    intro:"👑 章节 Boss：不用清完 96 张——集齐草莓 ×3 组、奶酪 ×2 组、西瓜 ×2 组就过关。盯着目标种类打，别被其他牌带偏。" },
+    intro:"章节 Boss：不用清完 96 张——集齐草莓 ×3 组、奶酪 ×2 组、西瓜 ×2 组就过关。盯着目标种类打，别被其他牌带偏。" },
   /* ===== 第二章 · 午后水果摊（第 11–20 关）：节拍同第一章，主打新障碍「冰冻牌」。
      冰冻牌只落在底层、且排在生成顺序里至少 2 组三消之后才轮得到的位置——
      不挡任何牌、开局必有足够可动牌凑出解冻所需的三消（离线已逐关验）。 */
   { name:"第 11 关", beat:"教学", sub:"36 张 · 冰冻登场", total:36, kinds:6,  per:6,  layers:3, cols:4, rows:3, win:9,  shuffle:1, remove:1, undo:2, blind:0,  frozen:3, thawNeed:2, gather:0, expand:0,
-    intro:"❄️ 冰冻牌登场：冻住的牌（右上角有雪花）点不了——先凑 2 次三消，冰就破了。这一关只冻了 3 张、都在底层，不挡路，慢慢来。" },
+    intro:"冰冻牌登场：冻住的牌（右上角有雪花）点不了——先凑 2 次三消，冰就破了。这一关只冻了 3 张、都在底层，不挡路，慢慢来。" },
   { name:"第 12 关", beat:"爽关", sub:"45 张 · 凑齐解锁", total:45, kinds:5,  per:9,  layers:3, cols:5, rows:3, win:9,  shuffle:1, remove:1, undo:2, blind:0,  frozen:0, gather:1, expand:0,
-    intro:"🧲 凑齐解锁！每关 1 次：槽里有恰好 2 张同款时，把牌面上一张能点的同款直接吸进槽里凑三消。槽里没对子、或第三张还拿不到时，用它会给你提示、不扣次数。" },
+    intro:"凑齐解锁！每关 1 次：槽里有恰好 2 张同款时，把牌面上一张能点的同款直接吸进槽里凑三消。槽里没对子、或第三张还拿不到时，用它会给你提示、不扣次数。" },
   { name:"第 13 关", beat:"爽关", sub:"60 张 · 冰冻小试", total:60, kinds:10, per:6,  layers:4, cols:5, rows:3, win:6,  shuffle:1, remove:1, undo:2, blind:0,  frozen:3, thawNeed:2, gather:1, expand:0,
     intro:"爽关里混了 3 张冰冻牌。先在上层凑三消解冻，底层的好牌随后就归你了。" },
   { name:"第 14 关", beat:"常规", sub:"72 张 · 冰冻+盲盒", total:72, kinds:8,  per:9,  layers:4, cols:6, rows:3, win:9,  shuffle:1, remove:1, undo:2, blind:6,  frozen:6, thawNeed:2, gather:1, expand:0,
     intro:"冰冻牌从这关起常规混入，还搭着盲盒。开局先定主攻种类，2 次三消解冻后局面会一下子打开。" },
   { name:"第 15 关", beat:"常规", sub:"72 张 · 扩容解锁", total:72, kinds:12, per:6,  layers:4, cols:6, rows:3, win:6,  shuffle:1, remove:1, undo:2, blind:6,  frozen:6, thawNeed:2, gather:1, expand:1,
-    intro:"➕ 临时扩容解锁！每关 1 次：本关收纳槽从 7 格临时变 8 格，槽满判定也按 8 格走——只在本关有效，下一关恢复 7 格。留到槽位最危险时再开。" },
+    intro:"临时扩容解锁！每关 1 次：本关收纳槽从 7 格临时变 8 格，槽满判定也按 8 格走——只在本关有效，下一关恢复 7 格。留到槽位最危险时再开。" },
   { name:"第 16 关", beat:"常规", sub:"90 张 · 冰冻加量", total:90, kinds:10, per:9,  layers:5, cols:6, rows:3, win:9,  shuffle:1, remove:1, undo:2, blind:6, frozen:9, thawNeed:2, gather:1, expand:1,
     intro:"5 层深堆、9 张冰冻。解冻前先清上层，解冻后底层一排都是现成的牌，别在解冻前把槽塞满。" },
   { name:"第 17 关", beat:"组合关", sub:"90 张 · 三件套组合", total:90, kinds:10, per:9,  layers:5, cols:6, rows:3, win:6,  shuffle:1, remove:1, undo:2, blind:6, frozen:9, thawNeed:2, gather:1, expand:1,
@@ -1569,45 +1759,45 @@ var LEVELS = [
     intro:"⚠ 卡点关：96 张大牌面、12 张冰冻、盲盒也多。扩容留到槽剩 1 格时开，凑齐留给最关键的那一对。" },
   { name:"第 20 关", beat:"BOSS", sub:"120 张 · 收集目标", total:120, kinds:10, per:12, layers:5, cols:6, rows:4, win:9,  shuffle:1, remove:1, undo:2, blind:10, frozen:12, thawNeed:2, gather:1, expand:1,
     goal:{ berry:3, cheese:2, melon:2 },
-    intro:"👑 第二章 Boss：120 张大牌面 + 12 张冰冻，仍然只看收集目标——集齐草莓 ×3 组、奶酪 ×2 组、西瓜 ×2 组就过关。先解冻、再盯目标，扩容和凑齐都是为目标服务的。" },
+    intro:"第二章 Boss：120 张大牌面 + 12 张冰冻，仍然只看收集目标——集齐草莓 ×3 组、奶酪 ×2 组、西瓜 ×2 组就过关。先解冻、再盯目标，扩容和凑齐都是为目标服务的。" },
   /* ===== 第三章 · 夜市小吃摊（第 21–30 关）：障碍三件套后两件登场。
      锁链牌：第 21 关教学；钥匙组（该牌种的一组三消）必须在锁链挡路前可达——
      钥匙牌不进锁链、也不被冰冻，锁链牌只落在生成顺序里钥匙三消完成之后、
      且位于底层或第 1 层的位置（离线已把解锁时序算进模拟逐关验）。
      玻璃罩牌：第 25 关教学；揭开后第一次点击只敲碎、不入槽，第二次才拿牌。 */
   { name:"第 21 关", beat:"教学", sub:"36 张 · 锁链登场", total:36, kinds:6,  per:6,  layers:3, cols:4, rows:3, win:9,  shuffle:1, remove:1, undo:2, blind:0,  frozen:0, gather:1, expand:1, locked:3, lockKeys:{ berry:3 }, glass:0,
-    intro:"⛓️ 锁链牌登场：被锁链锁住的牌点不了，牌下方的徽章标着钥匙图案——先凑齐一组🍓草莓三消，3 张锁链牌就全断开。钥匙牌都在明处，先打草莓。" },
+    intro:"锁链牌登场：被锁链锁住的牌点不了，牌下方的徽章标着钥匙图案——先凑齐一组草莓三消，3 张锁链牌就全断开。钥匙牌都在明处，先打草莓。" },
   { name:"第 22 关", beat:"爽关", sub:"45 张 · 锁链小试", total:45, kinds:5,  per:9,  layers:3, cols:5, rows:3, win:9,  shuffle:1, remove:1, undo:2, blind:0,  frozen:0, gather:1, expand:1, locked:3, lockKeys:{ cheese:3 }, glass:0,
-    intro:"爽关里锁了 3 张，钥匙是🧀奶酪。奶酪三消一成，锁链立断，后面就是顺风局。" },
+    intro:"爽关里锁了 3 张，钥匙是奶酪。奶酪三消一成，锁链立断，后面就是顺风局。" },
   { name:"第 23 关", beat:"爽关", sub:"60 张 · 双钥匙", total:60, kinds:10, per:6,  layers:4, cols:5, rows:3, win:6,  shuffle:1, remove:1, undo:2, blind:0,  frozen:0, gather:1, expand:1, locked:6, lockKeys:{ grape:3, apple:3 }, glass:0,
-    intro:"两把钥匙：🍇葡萄锁 3 张、🍎苹果锁 3 张。先开哪把都行，看哪组先凑齐。" },
+    intro:"两把钥匙：葡萄锁 3 张、苹果锁 3 张。先开哪把都行，看哪组先凑齐。" },
   { name:"第 24 关", beat:"常规", sub:"72 张 · 锁链+盲盒", total:72, kinds:8,  per:9,  layers:4, cols:6, rows:3, win:9,  shuffle:1, remove:1, undo:2, blind:6,  frozen:0, gather:1, expand:1, locked:6, lockKeys:{ orange:6 }, glass:0,
-    intro:"锁链混着盲盒：6 张锁链牌的钥匙都是🍊橙子。盲盒翻开前别把槽塞满，留着余量等橙子。" },
+    intro:"锁链混着盲盒：6 张锁链牌的钥匙都是橙子。盲盒翻开前别把槽塞满，留着余量等橙子。" },
   { name:"第 25 关", beat:"常规", sub:"72 张 · 玻璃登场", total:72, kinds:12, per:6,  layers:4, cols:6, rows:3, win:6,  shuffle:1, remove:1, undo:2, blind:6,  frozen:0, gather:1, expand:1, locked:0, glass:6,
-    intro:"🪟 玻璃罩牌登场：罩着玻璃的牌，揭开后第一次点只是敲碎玻璃——不进槽、不占格；再点一次才真正拿牌。先敲碎、再规划，别把敲碎当拿牌。" },
+    intro:"玻璃罩牌登场：罩着玻璃的牌，揭开后第一次点只是敲碎玻璃——不进槽、不占格；再点一次才真正拿牌。先敲碎、再规划，别把敲碎当拿牌。" },
   { name:"第 26 关", beat:"常规", sub:"90 张 · 锁链+玻璃", total:90, kinds:10, per:9,  layers:5, cols:6, rows:3, win:9,  shuffle:1, remove:1, undo:2, blind:6,  frozen:0, gather:1, expand:1, locked:6, lockKeys:{ berry:6 }, glass:6,
-    intro:"锁链 + 玻璃同场：先凑🍓草莓开锁，玻璃牌路过就先敲碎，省得临拿时多费一手。" },
+    intro:"锁链 + 玻璃同场：先凑草莓开锁，玻璃牌路过就先敲碎，省得临拿时多费一手。" },
   { name:"第 27 关", beat:"组合关", sub:"90 张 · 冰冻+锁链+玻璃", total:90, kinds:10, per:9,  layers:5, cols:6, rows:3, win:6,  shuffle:1, remove:1, undo:2, blind:6,  frozen:6, thawNeed:2, gather:1, expand:1, locked:6, lockKeys:{ cheese:6 }, glass:6,
-    intro:"组合关：冰冻、锁链、玻璃三件套第一次同场。先凑三消解冻、再凑🧀奶酪开锁，玻璃顺手敲碎，顺序别乱。" },
+    intro:"组合关：冰冻、锁链、玻璃三件套第一次同场。先凑三消解冻、再凑奶酪开锁，玻璃顺手敲碎，顺序别乱。" },
   { name:"第 28 关", beat:"奖励关", sub:"72 张 · 连消开锁", total:72, kinds:6,  per:12, layers:4, cols:6, rows:3, win:12, shuffle:1, remove:1, undo:2, blind:0,  frozen:6, thawNeed:2, gather:1, expand:1, locked:3, lockKeys:{ melon:3 }, glass:6,
     intro:"奖励关：每种 12 张连消成串——三消来得快，解冻和开锁都快，玻璃敲起来也顺手。" },
   { name:"第 29 关", beat:"HARD", sub:"96 张 · 卡点关", total:96, kinds:8,  per:12, layers:4, cols:6, rows:4, win:9,  shuffle:1, remove:1, undo:2, blind:10, frozen:6, thawNeed:2, gather:1, expand:1, locked:9, lockKeys:{ grape:5, melon:4 }, glass:9,
     intro:"⚠ 卡点关：96 张大牌面，三障碍全混、锁链 9 张分两把钥匙。扩容留到槽剩 1 格时开，先开锁再清底层。" },
   { name:"第 30 关", beat:"BOSS", sub:"120 张 · 三障碍全混", total:120, kinds:10, per:12, layers:5, cols:6, rows:4, win:9,  shuffle:1, remove:1, undo:2, blind:8, frozen:6, thawNeed:2, gather:1, expand:1, locked:9, lockKeys:{ berry:5, melon:4 }, glass:9,
     goal:{ berry:3, cheese:2, melon:2 },
-    intro:"👑 第三章 Boss：120 张 + 冰冻 6 + 锁链 9（🍓草莓、🍉西瓜两把钥匙）+ 玻璃 9，三障碍全混。仍然只看收集目标：集齐草莓 ×3 组、奶酪 ×2 组、西瓜 ×2 组——开🍓锁本身就在推进目标，先解冻、再开锁、盯目标打。" },
+    intro:"第三章 Boss：120 张 + 冰冻 6 + 锁链 9（草莓、西瓜两把钥匙）+ 玻璃 9，三障碍全混。仍然只看收集目标：集齐草莓 ×3 组、奶酪 ×2 组、西瓜 ×2 组——开锁本身就在推进目标，先解冻、再开锁、盯目标打。" },
   /* ===== 第四章 · 深夜烧烤摊（第 31–40 关）：三障碍全混成常态。
      冰冻、锁链、玻璃从第一关起同场，节拍仍是教学 → 爽关 → 常规 →
      组合 → 奖励 → HARD → Boss 收集目标，障碍时序口径与前三章一致
      （冰冻在解冻点之后、锁链在钥匙三消之后、玻璃纯多一击）。 */
   { name:"第 31 关", beat:"教学", sub:"36 张 · 三障碍小试", total:36, kinds:6,  per:6,  layers:3, cols:4, rows:3, win:9,  shuffle:1, remove:1, undo:2, blind:0,  frozen:3, thawNeed:2, gather:1, expand:1, locked:3, lockKeys:{ berry:3 }, glass:0,
-    intro:"🌙 第四章开张：冰冻、锁链同场小试。先凑🍓草莓开锁、凑 2 次三消解冻。" },
+    intro:"第四章开张：冰冻、锁链同场小试。先凑草莓开锁、凑 2 次三消解冻。" },
   { name:"第 32 关", beat:"爽关", sub:"45 张 · 盲盒+玻璃", total:45, kinds:5,  per:9,  layers:3, cols:5, rows:3, win:9,  shuffle:1, remove:1, undo:2, blind:6,  frozen:3, thawNeed:2, gather:1, expand:1, locked:0, lockKeys:null, glass:3,
     intro:"爽关：盲盒 6 张垫底、玻璃 3 张点缀。先清一角再顺藤摸瓜。" },
   { name:"第 33 关", beat:"常规", sub:"60 张 · 三障碍常规", total:60, kinds:10, per:6,  layers:4, cols:5, rows:3, win:6,  shuffle:1, remove:1, undo:2, blind:6,  frozen:6, thawNeed:2, gather:1, expand:1, locked:3, lockKeys:{ cheese:3 }, glass:3,
     intro:"常规关：10 种牌、三障碍齐。先定 2–3 个主攻种类，别贪多。" },
   { name:"第 34 关", beat:"常规", sub:"72 张 · 锁链加量", total:72, kinds:8,  per:9,  layers:4, cols:6, rows:3, win:9,  shuffle:1, remove:1, undo:2, blind:6,  frozen:6, thawNeed:2, gather:1, expand:1, locked:6, lockKeys:{ orange:6 }, glass:3,
-    intro:"锁链 6 张、钥匙都是🍊橙子。先在上层凑橙子开锁。" },
+    intro:"锁链 6 张、钥匙都是橙子。先在上层凑橙子开锁。" },
   { name:"第 35 关", beat:"组合关", sub:"72 张 · 双钥匙+玻璃", total:72, kinds:12, per:6,  layers:4, cols:6, rows:3, win:6,  shuffle:1, remove:1, undo:2, blind:6,  frozen:6, thawNeed:2, gather:1, expand:1, locked:6, lockKeys:{ grape:3, apple:3 }, glass:6,
     intro:"组合关：12 种牌、双钥匙、玻璃 6 张。发牌窗口窄，槽位会逼近 7 格。" },
   { name:"第 36 关", beat:"组合关", sub:"90 张 · 5 层深堆", total:90, kinds:10, per:9,  layers:5, cols:6, rows:3, win:9,  shuffle:1, remove:1, undo:2, blind:6,  frozen:9, thawNeed:2, gather:1, expand:1, locked:6, lockKeys:{ berry:6 }, glass:6,
@@ -1620,7 +1810,7 @@ var LEVELS = [
     intro:"⚠ 卡点关：96 张大牌面，三障碍全混、锁链 9 张分两把钥匙。" },
   { name:"第 40 关", beat:"BOSS", sub:"120 张 · 三障碍全混", total:120, kinds:10, per:12, layers:5, cols:6, rows:4, win:9,  shuffle:1, remove:1, undo:2, blind:8, frozen:9, thawNeed:2, gather:1, expand:1, locked:9, lockKeys:{ berry:5, melon:4 }, glass:9,
     goal:{ berry:3, cheese:2, melon:2 },
-    intro:"👑 第四章 Boss：三障碍全混。集齐草莓 ×3 组、奶酪 ×2 组、西瓜 ×2 组过关。" }
+    intro:"第四章 Boss：三障碍全混。集齐草莓 ×3 组、奶酪 ×2 组、西瓜 ×2 组过关。" }
 ];
 LEVELS.forEach(function(c, i){
   c.chapter = Math.floor(i / 10) + 1;
@@ -1632,10 +1822,10 @@ LEVELS.forEach(function(c, i){
   if(c.glass === undefined) c.glass = 0;
 });
 var CHAPTERS = [
-  { n:1, title:"第一章 · 清晨菜市场 🥬", short:"清晨菜市场" },
-  { n:2, title:"第二章 · 午后水果摊 🍉", short:"午后水果摊" },
-  { n:3, title:"第三章 · 夜市小吃摊 🏮", short:"夜市小吃摊" },
-  { n:4, title:"第四章 · 深夜烧烤摊 🌙", short:"深夜烧烤摊" }
+  { n:1, title:"第一章 · 清晨菜市场", short:"清晨菜市场" },
+  { n:2, title:"第二章 · 午后水果摊", short:"午后水果摊" },
+  { n:3, title:"第三章 · 夜市小吃摊", short:"夜市小吃摊" },
+  { n:4, title:"第四章 · 深夜烧烤摊", short:"深夜烧烤摊" }
 ];
 var CN_NUM = ["一", "二", "三", "四"];
 var SLOT_MAX = 7;
@@ -1692,7 +1882,7 @@ function genEndlessCfg(n){
     total:total, kinds:kinds, per:per, layers:g.layers, cols:g.cols, rows:g.rows,
     win:win, shuffle:1, remove:1, undo:2, gather:(n >= 10 ? 1 : 0), expand:(n >= 10 ? 1 : 0), blind:blind, frozen:0, endless:true, depth:n,
     locked:eLocked, lockKeys: eLocked ? { berry:eLocked } : null, glass:eGlass,
-    intro:"无限挑战第 " + n + " 层（" + endlessDiffLabel(n) + "）：" + total + " 张牌、" + g.layers + " 层、" + kinds + " 种" + (blind ? "、" + blind + " 张盲盒" : "") + (eLocked ? "、⛓️锁链 " + eLocked + " 张（钥匙🍓草莓）" : "") + (eGlass ? "、🪟玻璃 " + eGlass + " 张" : "") + "。过关自动进下一层，槽满本轮结束。"
+    intro:"无限挑战第" + n + " 层（" + endlessDiffLabel(n) + "）：" + total + " 张牌、" + g.layers + " 层、" + kinds + " 种" + (blind ? "、" + blind + " 张盲盒" : "") + (eLocked ? "、锁链 " + eLocked + " 张（钥匙草莓）" : "") + (eGlass ? "、玻璃 " + eGlass + " 张" : "") + "。过关自动进下一层，槽满本轮结束。"
   };
   if(isGoal){
     /* 目标种类在渲染时由 buildTiles 强制入池；目标组数随层数小幅增长但不超过库存 */
@@ -1700,7 +1890,7 @@ function genEndlessCfg(n){
     var need = Math.max(2, Math.min(groups, 2 + Math.floor(n / 10)));
     cfg.goal = { berry:need, cheese:Math.max(1, need - 1), melon:Math.max(1, need - 1) };
     /* 若某个目标种不在 kinds 池里，buildTiles 会替换入池，库存仍为 per，need 合法 */
-    cfg.intro = "♾️ 无限挑战第 " + n + " 层 · 收集目标层：不用清完 " + total + " 张，集齐草莓 ×" + cfg.goal.berry + " 组、奶酪 ×" + cfg.goal.cheese + " 组、西瓜 ×" + cfg.goal.melon + " 组就进下一层。只盯目标种类打。" + (eLocked ? " 本层还有⛓️锁链 " + eLocked + " 张（钥匙🍓草莓，开锁也在推进目标）。" : "") + (eGlass ? " 另有🪟玻璃 " + eGlass + " 张，揭开先敲碎再拿。" : "");
+    cfg.intro = "无限挑战第 " + n + " 层 · 收集目标层：不用清完 " + total + " 张，集齐草莓 ×" + cfg.goal.berry + " 组、奶酪 ×" + cfg.goal.cheese + " 组、西瓜 ×" + cfg.goal.melon + " 组就进下一层。只盯目标种类打。" + (eLocked ? " 本层还有锁链 " + eLocked + " 张（钥匙草莓，开锁也在推进目标）。" : "") + (eGlass ? " 另有玻璃 " + eGlass + " 张，揭开先敲碎再拿。" : "");
   }
   return cfg;
 }
@@ -1738,18 +1928,18 @@ function genDailyCfg(dateStr){
     base.name = "每日 · 大牌面"; base.sub = "90 张"; base.ruleName = "大牌面常规局";
     base.total = 90; base.kinds = 10; base.per = 9; base.layers = 5; base.cols = 6; base.rows = 3;
     base.win = 6; base.blind = 6; base.frozen = 0;
-    base.intro = "📅 今日规则「大牌面常规局」：90 张、5 层，清完牌面即完成。";
+    base.intro = "今日规则「大牌面常规局」：90 张、5 层，清完牌面即完成。";
   } else if(rule === 1){
     base.name = "每日 · 收集目标"; base.sub = "72 张 · 收集目标"; base.ruleName = "收集目标局";
     base.total = 72; base.kinds = 8; base.per = 9; base.layers = 4; base.cols = 6; base.rows = 3;
     base.win = 9; base.blind = 6; base.frozen = 0;
     base.goal = { berry:2, cheese:2, melon:1 };
-    base.intro = "📅 今日规则「收集目标局」：集齐草莓 ×2 组、奶酪 ×2 组、西瓜 ×1 组即完成，不用清完。";
+    base.intro = "今日规则「收集目标局」：集齐草莓 ×2 组、奶酪 ×2 组、西瓜 ×1 组即完成，不用清完。";
   } else {
     base.name = "每日 · 冰冻混入"; base.sub = "72 张 · 冰冻混入"; base.ruleName = "冰冻混入局";
     base.total = 72; base.kinds = 8; base.per = 9; base.layers = 4; base.cols = 6; base.rows = 3;
     base.win = 9; base.blind = 0; base.frozen = 9; base.thawNeed = 2;
-    base.intro = "📅 今日规则「冰冻混入局」：9 张冰冻牌在底层，先凑 2 次三消解冻，再清场。";
+    base.intro = "今日规则「冰冻混入局」：9 张冰冻牌在底层，先凑 2 次三消解冻，再清场。";
   }
   return base;
 }
@@ -2312,14 +2502,13 @@ function renderBoard(){
     }
     var e = document.createElement("span");
     e.className = "emo";
-    e.style.fontSize = Math.floor(geom.size * 0.58) + "px";
     if(hidden){
       d.classList.add("blind");
-      e.textContent = "🎁";
+      e.innerHTML = GIFT_SVG;
       d.setAttribute("aria-label", "盲盒牌（被压住，揭开才知道是什么）");
     } else {
       d.style.background = t.type.tint; d.style.borderColor = t.type.edge;
-      e.textContent = t.type.emo;
+      e.innerHTML = typeSVG(t.type.id);
       d.setAttribute("aria-label", t.type.name + (covered ? "（被压住）" : ""));
     }
     if(justFlipped){ d.classList.add("flip"); Snd.prop(); }
@@ -2333,14 +2522,18 @@ function renderBoard(){
       for(var dfi = 0; dfi < (curCfg().thawNeed || 2); dfi++) dotsF += (dfi < (S.tripleClears || 0) ? "●" : "○");
       fo.innerHTML = '<span class="frost-dots">' + dotsF + "</span>";
       d.appendChild(fo);
+      var fb = document.createElement("span");
+      fb.className = "frost-badge";
+      fb.innerHTML = SNOW_SVG;
+      d.appendChild(fb);
     }
     if(t.locked && !t.unlocked && !hidden){
       d.classList.add("locked");
       var keyTp = typeById(t.lockKey);
       var lo = document.createElement("span");
       lo.className = "lock-overlay";
-      lo.innerHTML = '<span class="lock-chain">⛓️⛓️⛓️⛓️</span>' +
-        '<span class="lock-badge">🔑 ' + (keyTp ? keyTp.emo + keyTp.name : "钥匙") + "</span>";
+      lo.innerHTML = '<span class="lock-art">' + CHAIN_SVG + "</span>" +
+        '<span class="lock-badge">' + (keyTp ? '<span class="key-art">' + typeSVG(keyTp.id) + "</span>" + keyTp.name : "钥匙") + "</span>";
       d.appendChild(lo);
       d.setAttribute("aria-label", t.type.name + "（被锁链锁住，钥匙是" + (keyTp ? keyTp.name : "") + "，先凑齐一组它的三消）");
     }
@@ -2377,8 +2570,7 @@ function renderSlot(popType){
       c.classList.add("filled");
       c.style.background = st.tint;
       var e = document.createElement("span");
-      e.className = "emo"; e.textContent = st.emo;
-      e.style.fontSize = Math.floor(Math.min(44, slotEl.clientWidth/9)) + "px";
+      e.className = "emo"; e.innerHTML = typeSVG(st.id);
       c.appendChild(e);
       if(popType && st.id === popType) c.classList.add("just");
     } else { c.classList.add("empty"); }
@@ -2405,9 +2597,9 @@ function renderStats(){
   var pct = cfg.goal ? goalProgress() : (total ? S.clearedCount/total : 0);
   document.getElementById("prog-bar").style.width = (pct*100) + "%";
   var shLock = !propUnlocked("shuffle"), rmLock = !propUnlocked("remove"), unLock = !propUnlocked("undo");
-  document.getElementById("shuffle-n").textContent = shLock ? "🔒 第 3 关解锁" : (S.shuffleLeft > 0 ? "× " + S.shuffleLeft : (AD_REWARD ? "📺 广告 +1" : "已用完"));
-  document.getElementById("remove-n").textContent = rmLock ? "🔒 第 5 关解锁" : (S.removeLeft > 0 ? "× " + S.removeLeft : (AD_REWARD ? "📺 广告 +1" : "已用完"));
-  document.getElementById("undo-n").textContent = unLock ? "🔒 第 8 关解锁" : (S.undoLeft > 0 ? "× " + S.undoLeft : (AD_REWARD ? "📺 广告 +1" : "已用完"));
+  document.getElementById("shuffle-n").innerHTML = shLock ? LOCK_SVG + "第 3 关解锁" : (S.shuffleLeft > 0 ? "× " + S.shuffleLeft : (AD_REWARD ? "广告 +1" : "已用完"));
+  document.getElementById("remove-n").innerHTML = rmLock ? LOCK_SVG + "第 5 关解锁" : (S.removeLeft > 0 ? "× " + S.removeLeft : (AD_REWARD ? "广告 +1" : "已用完"));
+  document.getElementById("undo-n").innerHTML = unLock ? LOCK_SVG + "第 8 关解锁" : (S.undoLeft > 0 ? "× " + S.undoLeft : (AD_REWARD ? "广告 +1" : "已用完"));
   document.getElementById("btn-shuffle").disabled = shLock || S.busy || S.over;
   document.getElementById("btn-shuffle").classList.toggle("ad-ready", !shLock && S.shuffleLeft <= 0 && AD_REWARD);
   document.getElementById("btn-remove").disabled = rmLock || S.busy || S.over || (S.removeLeft > 0 && S.slot.length === 0);
@@ -2415,8 +2607,8 @@ function renderStats(){
   document.getElementById("btn-undo").disabled = unLock || S.busy || S.over || (S.undoLeft > 0 && S.history.length === 0);
   document.getElementById("btn-undo").classList.toggle("ad-ready", !unLock && S.undoLeft <= 0 && AD_REWARD);
   var gaLock = !propUnlocked("gather"), exLock = !propUnlocked("expand");
-  document.getElementById("gather-n").textContent = gaLock ? (S.mode === "endless" ? "🔒 第 10 层起" : "🔒 第 12 关解锁") : (S.gatherLeft > 0 ? "× " + S.gatherLeft : (AD_REWARD ? "📺 广告 +1" : "已用完"));
-  document.getElementById("expand-n").textContent = exLock ? (S.mode === "endless" ? "🔒 第 10 层起" : "🔒 第 15 关解锁") : (S.slotMax > SLOT_MAX ? "本关 8 格中" : (S.expandLeft > 0 ? "× " + S.expandLeft : (AD_REWARD ? "📺 广告 +1" : "已用完")));
+  document.getElementById("gather-n").innerHTML = gaLock ? LOCK_SVG + (S.mode === "endless" ? "第 10 层起" : "第 12 关解锁") : (S.gatherLeft > 0 ? "× " + S.gatherLeft : (AD_REWARD ? "广告 +1" : "已用完"));
+  document.getElementById("expand-n").innerHTML = exLock ? LOCK_SVG + (S.mode === "endless" ? "第 10 层起" : "第 15 关解锁") : (S.slotMax > SLOT_MAX ? "本关 8 格中" : (S.expandLeft > 0 ? "× " + S.expandLeft : (AD_REWARD ? "广告 +1" : "已用完")));
   document.getElementById("btn-gather").disabled = gaLock || S.busy || S.over;
   document.getElementById("btn-gather").classList.toggle("ad-ready", !gaLock && S.gatherLeft <= 0 && AD_REWARD);
   document.getElementById("btn-expand").disabled = exLock || S.slotMax > SLOT_MAX || S.busy || S.over;
@@ -2447,7 +2639,7 @@ function renderStatusBar(){
     Object.keys(g).forEach(function(id){
       var tp = typeById(id);
       var have = Math.min(S.collected[id] || 0, g[id]);
-      chips.push({ html:"🎯 " + tp.emo + " " + have + "/" + g[id] + " 组", detail:"收集目标：" + tp.name + " 已集 " + have + " / " + g[id] + " 组" + (have >= g[id] ? "，已达成 ✓" : "，集齐即过关，不用清完所有牌"), met:have >= g[id] });
+      chips.push({ html:tp.name + " " + have + "/" + g[id] + " 组", detail:"收集目标：" + tp.name + " 已集 " + have + " / " + g[id] + " 组" + (have >= g[id] ? "，已达成 ✓" : "，集齐即过关，不用清完所有牌"), met:have >= g[id] });
     });
   }
   var frozenTiles = S.tiles.filter(function(t){ return t.frozen; });
@@ -2455,7 +2647,7 @@ function renderStatusBar(){
     var needF2 = curCfg().thawNeed || 2;
     var thawedAll = frozenTiles.every(function(t){ return t.thawed; });
     var haveF = Math.min(S.tripleClears || 0, needF2);
-    chips.push({ html:"❄️×" + frozenTiles.length + " 解冻 " + haveF + "/" + needF2, detail: thawedAll ? "冰冻牌已全部解冻，现在可以点了" : "冰冻牌 ×" + frozenTiles.length + "：冻住点不了，再凑 " + (needF2 - haveF) + " 次三消就全部解冻", met:thawedAll });
+    chips.push({ html:"冰冻 ×" + frozenTiles.length + " 解冻 " + haveF + "/" + needF2, detail: thawedAll ? "冰冻牌已全部解冻，现在可以点了" : "冰冻牌 ×" + frozenTiles.length + "：冻住点不了，再凑 " + (needF2 - haveF) + " 次三消就全部解冻", met:thawedAll });
   }
   var lockedTiles = S.tiles.filter(function(t){ return t.locked; });
   if(lockedTiles.length){
@@ -2465,13 +2657,13 @@ function renderStatusBar(){
       var tp2 = typeById(kid);
       var open = keyMap[kid].every(function(t){ return t.unlocked; });
       var leftL = keyMap[kid].filter(function(t){ return !t.unlocked; }).length;
-      chips.push({ html:"⛓️×" + keyMap[kid].length + " 🔑" + (tp2 ? tp2.emo : ""), detail: open ? "钥匙 " + (tp2 ? tp2.name : kid) + " 的锁链已全部断开 ✓" : "锁链牌 ×" + keyMap[kid].length + "（还锁着 " + leftL + " 张）：先凑齐一组 " + (tp2 ? tp2.emo + tp2.name : kid) + " 三消，锁链就断了", met:open });
+      chips.push({ html:"锁链 ×" + keyMap[kid].length + " · 钥匙 " + (tp2 ? tp2.name : kid), detail: open ? "钥匙 " + (tp2 ? tp2.name : kid) + " 的锁链已全部断开 ✓" : "锁链牌 ×" + keyMap[kid].length + "（还锁着 " + leftL + " 张）：先凑齐一组 " + (tp2 ? tp2.name : kid) + " 三消，锁链就断了", met:open });
     });
   }
   var glassTiles = S.tiles.filter(function(t){ return t.glass; });
   if(glassTiles.length){
     var crackedN = glassTiles.filter(function(t){ return t.cracked; }).length;
-    chips.push({ html:"🪟 已敲碎 " + crackedN + "/" + glassTiles.length, detail:"玻璃罩牌 ×" + glassTiles.length + "：揭开后先点一次敲碎（不进槽、不占格），再点一次才拿牌。已敲碎 " + crackedN + " 张", met:crackedN >= glassTiles.length });
+    chips.push({ html:"已敲碎 " + crackedN + "/" + glassTiles.length, detail:"玻璃罩牌 ×" + glassTiles.length + "：揭开后先点一次敲碎（不进槽、不占格），再点一次才拿牌。已敲碎 " + crackedN + " 张", met:crackedN >= glassTiles.length });
   }
   if(!chips.length){ bar.hidden = true; bar.innerHTML = ""; return; }
   bar.hidden = false;
@@ -2520,7 +2712,7 @@ function renderLevels(){
     b.innerHTML =
       (S.done[i] ? '<span class="node-done">✓</span>' : "") +
       '<span class="node-num">' + (i + 1) + '</span>' +
-      '<span class="node-beat">' + (cfg.goal ? "👑 BOSS" : cfg.beat) + '</span>' +
+      '<span class="node-beat">' + (cfg.goal ? "BOSS" : cfg.beat) + '</span>' +
       '<span class="node-stars">' + (S.done[i] ? starRow(S.stars[i] || 1) : '<span class="off">☆☆☆</span>') + '</span>' +
       '<span class="node-sub">' + cfg.sub + '</span>';
     b.addEventListener("click", function(){ S.gameFrom = "map"; startLevel(i); });
@@ -2552,12 +2744,12 @@ function renderModeBar(){
     bar.classList.add("show");
     document.getElementById("mode-depth").textContent = "第 " + S.endlessLevel + " 层";
     document.getElementById("mode-diff").textContent = "· " + S.endlessCfg.total + " 张 / " + S.endlessCfg.layers + " 层 / " + S.endlessCfg.kinds + " 种" + (S.endlessCfg.blind ? " / 盲盒 " + S.endlessCfg.blind : "") + (S.endlessCfg.locked ? " / 锁链 " + S.endlessCfg.locked : "") + (S.endlessCfg.glass ? " / 玻璃 " + S.endlessCfg.glass : "") + (S.endlessCfg.goal ? " / 收集目标层" : "");
-    bar.querySelector("span").firstChild.textContent = "♾️ 无限挑战 · ";
+    bar.querySelector("span").firstChild.textContent = "无限挑战 · ";
   } else if(S.mode === "daily" && S.dailyCfg){
     bar.classList.add("show");
     document.getElementById("mode-depth").textContent = "每日一关 · " + (S.dailyDate || todayStr());
     document.getElementById("mode-diff").textContent = "· " + S.dailyCfg.ruleName + " / " + S.dailyCfg.total + " 张" + (S.dailyCfg.frozen ? " / 冰冻 " + S.dailyCfg.frozen : "") + (S.dailyCfg.goal ? " / 收集目标" : "");
-    bar.querySelector("span").firstChild.textContent = "📅 ";
+    bar.querySelector("span").firstChild.textContent = "";
   } else {
     bar.classList.remove("show");
   }
@@ -2575,7 +2767,7 @@ function renderHome(){
   var btn = document.getElementById("btn-home-start");
   if(btn){
     var nx = nextLevelIndex();
-    btn.textContent = nx >= 0 ? "▶ 开始第 " + (nx + 1) + " 关" : "🏆 已全通关 · 重玩第 " + LEVELS.length + " 关";
+    btn.textContent = nx >= 0 ? "▶ 开始第 " + (nx + 1) + " 关" : "已全通关 · 重玩第 " + LEVELS.length + " 关";
   }
   var em = document.getElementById("home-endless-meta");
   if(em) em.textContent = "历史最佳 第 " + S.endlessBest + " 层 · " + S.endlessBestScore + " 分 · 没有终点，槽满结算";
@@ -2588,12 +2780,18 @@ function renderHome(){
 function updateGameTitle(){
   var el = document.getElementById("game-title");
   if(!el) return;
-  if(S.mode === "endless") el.textContent = "♾️ 无尽挑战 · 第 " + S.endlessLevel + " 层";
-  else if(S.mode === "daily") el.textContent = "📅 每日一关 · " + (S.dailyCfg ? S.dailyCfg.ruleName : "");
+  if(S.mode === "endless") el.textContent = "无尽挑战 · 第 " + S.endlessLevel + " 层";
+  else if(S.mode === "daily") el.textContent = "每日一关 · " + (S.dailyCfg ? S.dailyCfg.ruleName : "");
   else el.textContent = (LEVELS[S.level] ? LEVELS[S.level].name : "") + " · " + (LEVELS[S.level] ? LEVELS[S.level].beat : "");
 }
+var homeEntered = false;
 function showView(v){
   S.view = v;
+  if(v === "home" && !homeEntered){
+    homeEntered = true;
+    var hv = document.getElementById("view-home");
+    if(hv){ hv.classList.add("enter"); setTimeout(function(){ hv.classList.remove("enter"); }, 700); }
+  }
   function disp(id, on){ var el = document.getElementById(id); if(el) el.style.display = on ? "" : "none"; }
   function dispFlex(id, on){ var el = document.getElementById(id); if(el) el.style.display = on ? "flex" : "none"; }
   var home = v === "home", map = v === "map", game = v === "game";
@@ -2655,14 +2853,14 @@ function onTileClick(t, el){
     el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
     Snd.error();
     var needLeft2 = Math.max(0, (curCfg().thawNeed || 2) - (S.tripleClears || 0));
-    toast("❄️ 这张被冻住了，先再凑 " + needLeft2 + " 次三消，冰就破了");
+    toast("这张被冻住了，先再凑 " + needLeft2 + " 次三消，冰就破了");
     return;
   }
   if(t.locked && !t.unlocked){
     el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
     Snd.error();
     var keyTp2 = typeById(t.lockKey);
-    toast("⛓️ 这张被锁链锁住了——先凑齐一组" + (keyTp2 ? keyTp2.emo + keyTp2.name : "钥匙牌") + "三消，锁链就断了");
+    toast("这张被锁链锁住了——先凑齐一组" + (keyTp2 ? keyTp2.name : "钥匙牌") + "三消，锁链就断了");
     return;
   }
   if(t.glass && !t.cracked){
@@ -2672,7 +2870,7 @@ function onTileClick(t, el){
     t.cracked = true;
     el.classList.remove("crackpop"); void el.offsetWidth; el.classList.add("crackpop");
     Snd.trayIn();
-    toast("🪟 玻璃敲碎了！再点一次就能拿这张" + t.type.emo + t.type.name + "（敲碎不占槽）", 2200);
+    toast("玻璃敲碎了！再点一次就能拿这张" + t.type.name + "（敲碎不占槽）", 2200);
     setTimeout(function(){ renderAll(); }, 240);
     return;
   }
@@ -2689,7 +2887,7 @@ function onTileClick(t, el){
   fly.style.left = r1.left + "px"; fly.style.top = r1.top + "px";
   fly.style.width = r1.width + "px"; fly.style.height = r1.height + "px";
   fly.style.background = t.type.tint; fly.style.border = "2px solid " + t.type.edge;
-  fly.innerHTML = '<span style="font-size:' + Math.floor(r1.width*0.58) + 'px">' + t.type.emo + "</span>";
+  fly.innerHTML = '<span class="fly-art">' + typeSVG(t.type.id) + "</span>";
   document.body.appendChild(fly);
   el.style.visibility = "hidden";
   var dx = (r2.left + r2.width/2) - (r1.left + r1.width/2);
@@ -2749,8 +2947,8 @@ function matchBurst(type){
     ], { duration:620, easing:"cubic-bezier(.2,.7,.3,1)", fill:"forwards" });
   }
   var emo = document.createElement("div");
-  emo.textContent = type.emo;
-  emo.style.cssText = "position:fixed;left:" + cx + "px;top:" + cy + "px;font-size:34px;line-height:1;filter:drop-shadow(0 3px 5px rgba(60,40,0,.35));";
+  emo.innerHTML = typeSVG(type.id);
+  emo.style.cssText = "position:fixed;left:" + cx + "px;top:" + cy + "px;width:38px;height:38px;filter:drop-shadow(0 3px 5px rgba(60,40,0,.35));";
   layer.appendChild(emo);
   emo.animate([
     { transform:"translate(-50%,-50%) scale(1)", opacity:1 },
@@ -2788,8 +2986,8 @@ function afterSlotChange(type){
       S.busy = false;
       renderAll();
       S.tiles.forEach(function(t){ if(t.locked && t.unlocked && t.el) t.el.classList.add("chainbreak"); });
-      if(unlockedNow){ Snd.prop(); toast("⛓️💥 断链！" + type.emo + type.name + "三消达成，" + unlockedNow + " 张锁链牌全部解开", 2600); }
-      else if(thawedNow){ Snd.prop(); toast("🧊 冰破了！冰冻牌全部解冻，现在可以点了", 2400); }
+      if(unlockedNow){ Snd.prop(); toast("断链！" + type.name + "三消达成，" + unlockedNow + " 张锁链牌全部解开", 2600); }
+      else if(thawedNow){ Snd.prop(); toast("冰破了！冰冻牌全部解冻，现在可以点了", 2400); }
       checkEnd();
     }, 230);
   } else {
@@ -3054,7 +3252,7 @@ document.getElementById("btn-gather").addEventListener("click", function(){
   S.slot.forEach(function(s2){ if(!pairId && counts[s2.id] === 2) pairId = s2.id; });
   if(!pairId){
     Snd.error();
-    toast("🧲 凑齐要用在「槽里恰好有 2 张同款」的时候——现在槽里还没有对子，这次不扣次数", 2400);
+    toast("凑齐要用在「槽里恰好有 2 张同款」的时候——现在槽里还没有对子，这次不扣次数", 2400);
     return;
   }
   var pairType = typeById(pairId);
@@ -3066,14 +3264,14 @@ document.getElementById("btn-gather").addEventListener("click", function(){
     Snd.error();
     var anyLeft = S.tiles.some(function(t){ return !t.gone && !t.inSlot && t.type.id === pairId; });
     toast(anyLeft
-      ? "🧲 " + pairType.name + "的第三张还拿不到（被压住、被冻住、被锁住，或还罩着玻璃没敲碎），先处理掉障碍——这次不扣次数"
-      : "🧲 牌面上已经没有" + pairType.name + "了，这次不扣次数", 2600);
+      ? pairType.name + "的第三张还拿不到（被压住、被冻住、被锁住，或还罩着玻璃没敲碎），先处理掉障碍——这次不扣次数"
+      : "牌面上已经没有" + pairType.name + "了，这次不扣次数", 2600);
     return;
   }
-  if(!target.el){ toast("🧲 第三张暂时吸不过来，再试一次"); return; }
+  if(!target.el){ toast("第三张暂时吸不过来，再试一次"); return; }
   S.gatherLeft--; S.propsUsed++; clearNewProp("gather");
   Snd.prop();
-  toast("🧲 凑齐：把第三张" + pairType.emo + pairType.name + "吸进槽里！");
+  toast("凑齐：把第三张" + pairType.name + "吸进槽里！");
   onTileClick(target, target.el);
 });
 document.getElementById("btn-expand").addEventListener("click", function(){
@@ -3083,7 +3281,7 @@ document.getElementById("btn-expand").addEventListener("click", function(){
   S.expandLeft--; S.propsUsed++; clearNewProp("expand");
   S.slotMax = SLOT_MAX + 1;
   Snd.prop();
-  toast("➕ 临时扩容：本关收纳槽变 8 格（槽满也按 8 格算），下一关恢复 7 格", 2600);
+  toast("临时扩容：本关收纳槽变 8 格（槽满也按 8 格算），下一关恢复 7 格", 2600);
   renderAll();
 });
 document.getElementById("btn-hint").addEventListener("click", function(){
@@ -3109,7 +3307,7 @@ document.getElementById("btn-hint").addEventListener("click", function(){
   if(pick && pick.el){
     pick.el.scrollIntoView({ block:"nearest", behavior:"smooth" });
     pick.el.classList.remove("hint"); void pick.el.offsetWidth; pick.el.classList.add("hint");
-    toast(inSlot[pick.type.id] ? "槽里已经有" + pick.type.name + "了，拿这张" + pick.type.emo : "试试这张 " + pick.type.emo + " " + pick.type.name);
+    toast(inSlot[pick.type.id] ? "槽里已经有" + pick.type.name + "了，就拿这张" + pick.type.name : "试试这张 " + pick.type.name);
   }
 });
 document.getElementById("btn-restart").addEventListener("click", function(){
@@ -3342,11 +3540,11 @@ function showSimAd(opts){
   adCard.innerHTML =
     '<button class="ad-x" id="ad-close" type="button" aria-label="关闭广告">✕</button>' +
     '<span class="ad-tag">模拟广告 · 测试占位 · 不联网</span>' +
-    '<div class="ad-creative"><span class="ad-emo">' + (opts.icon || "🍓") + '</span><b>鲜果市集大促（虚构演示）</b>' +
+    '<div class="ad-creative"><span class="ad-emo">' + (opts.icon || typeSVG("berry")) + '</span><b>鲜果市集大促（虚构演示）</b>' +
     "<p>清晨直采 · 满 3 件包邮 —— 这是一条假广告，只用来验证广告点位与奖励流程，不会跳转任何页面。</p></div>" +
     '<div class="ad-count" id="ad-count">广告剩余 ' + secs + ' 秒</div>' +
     '<div class="ad-prog"><i id="ad-prog-i"></i></div>' +
-    '<button class="big-btn ad-action" id="ad-action" type="button" disabled>' + (isInter ? "跳过广告" : "🎁 领取奖励") + "</button>" +
+    '<button class="big-btn ad-action" id="ad-action" type="button" disabled>' + (isInter ? "跳过广告" : "领取奖励") + "</button>" +
     '<p class="ad-note">' + (isInter ? "插屏广告（模拟）：无奖励，3 秒后可跳过；只在章节结算时限频出现，对局中永不弹。" : "激励广告（模拟）：" + (opts.title || "奖励") + " —— 看完 " + secs + " 秒才能领取，中途关闭不发放。") + "</p>";
   adOverlay.classList.add("show");
   var closeBtn = document.getElementById("ad-close");
@@ -3410,15 +3608,15 @@ function showSimAd(opts){
   }, 120);
 }
 function adGrantProp(kind){
-  if(!AD_REWARD){ toast("道具次数已用完，本关将就着打 💪", 1800); return; } /* 无任何广告通道时：耗尽仅提示 */
-  var names = { shuffle:"🔀 洗牌", remove:"📤 移出", undo:"↩️ 撤回", gather:"🧲 凑齐", expand:"➕ 扩容" };
-  showSimAd({ adKind:"props", title:"道具补给 · " + (names[kind] || "道具"), icon:"🧰", onReward:function(){
+  if(!AD_REWARD){ toast("道具次数已用完，本关将就着打", 1800); return; } /* 无任何广告通道时：耗尽仅提示 */
+  var names = { shuffle:"洗牌", remove:"移出", undo:"撤回", gather:"凑齐", expand:"扩容" };
+  showSimAd({ adKind:"props", title:"道具补给 · " + (names[kind] || "道具"), icon:GIFT_SVG, onReward:function(){
     if(kind === "shuffle") S.shuffleLeft++;
     else if(kind === "remove") S.removeLeft++;
     else if(kind === "undo") S.undoLeft++;
     else if(kind === "gather") S.gatherLeft++;
     else if(kind === "expand") S.expandLeft++;
-    toast("📺 广告奖励到账：" + (names[kind] || "道具") + " +1 次", 2400);
+    toast("广告奖励到账：" + (names[kind] || "道具") + " +1 次", 2400);
     renderAll();
   }});
 }
@@ -3445,29 +3643,29 @@ function reviveReturnTiles(){
   return n;
 }
 function askRevive(){
-  showSimAd({ adKind:"revive", title:"复活续关", icon:"🆘", onReward:function(){
+  showSimAd({ adKind:"revive", title:"复活续关", icon:typeSVG("berry"), onReward:function(){
     var st = adStatsGet();
     st.revives++; adStatsSave(); renderAdStats();
     var n = reviveReturnTiles();
     S.revived = true; S.over = false;
     overlay.classList.remove("show");
     Snd.prop();
-    toast("🆘 复活成功！移走了 " + n + " 张散牌回牌堆，槽腾出来了，继续加油", 2800);
+    toast("复活成功！移走了 " + n + " 张散牌回牌堆，槽腾出来了，继续加油", 2800);
     renderAll();
   }});
 }
 function askSupply(btn){
-  showSimAd({ adKind:"supply", title:"过关补给", icon:"🎁", onReward:function(){
+  showSimAd({ adKind:"supply", title:"过关补给", icon:GIFT_SVG, onReward:function(){
     S.supplyBonus = true;
-    if(btn){ btn.disabled = true; btn.textContent = "🎁 补给已领 · 下一关道具各 +1 ✓"; }
-    toast("🎁 补给备好了：进入下一关时，已解锁道具各 +1 次", 2600);
+    if(btn){ btn.disabled = true; btn.textContent = "补给已领 · 下一关道具各 +1 ✓"; }
+    toast("补给备好了：进入下一关时，已解锁道具各 +1 次", 2600);
   }});
 }
 function maybeInterstitial(next){
   if(S.mode === "chapter" && S.level >= 10){
     S.lateWins = (S.lateWins || 0) + 1;
     if(S.lateWins % 4 === 0){
-      showSimAd({ interstitial:true, title:"插屏广告", icon:"🖼️", onClose:function(){ next(); } });
+      showSimAd({ interstitial:true, title:"插屏广告", icon:typeSVG("melon"), onClose:function(){ next(); } });
       return;
     }
   }
@@ -3478,7 +3676,7 @@ function scrollToGame(){
     try{ window.scrollTo({ top:0, behavior:"smooth" }); }catch(e){ window.scrollTo(0, 0); }
     if(S.supplyToast){
       S.supplyToast = false;
-      toast("📺 补给已生效：本关已解锁道具各 +1 次", 2600);
+      toast("补给已生效：本关已解锁道具各 +1 次", 2600);
     }
   }, 60);
 }
@@ -3503,7 +3701,7 @@ if(_adClearBtn) _adClearBtn.addEventListener("click", function(){
 function startEndless(fromLevel){
   S.endlessScore = 0; S.endlessCleared = 0; S.endlessAttempts = 0;
   startEndlessLevel(fromLevel || 1, false);
-  toast("♾️ 无限挑战开始！一层一层往下闯，槽满本轮结束", 2600);
+  toast("无限挑战开始！一层一层往下闯，槽满本轮结束", 2600);
 }
 function startEndlessLevel(n, keepScore){
   S.mode = "endless";
@@ -3533,11 +3731,11 @@ function startEndlessLevel(n, keepScore){
   scrollToGame();
   mtgPreload("props"); /* 进关卡预加载道具位广告（非 TG/无 SDK 时静默跳过） */
   if(cfg.goal) toast("第 " + n + " 层是收集目标层：集齐目标就进下一层", 2600);
-  else if(cfg.blind) toast("无限第 " + n + " 层 · " + endlessDiffLabel(n) + " · 有 🎁 盲盒牌", 2200);
+  else if(cfg.blind) toast("无限第 " + n + " 层 · " + endlessDiffLabel(n) + " · 有盲盒牌", 2200);
 }
 function startDaily(){
   startDailyLevel();
-  toast("📅 每日一关 · " + (S.dailyDate || todayStr()) + " · " + S.dailyCfg.ruleName + "——全天同一关，明天换新关", 2600);
+  toast("每日一关 · " + (S.dailyDate || todayStr()) + " · " + S.dailyCfg.ruleName + "——全天同一关，明天换新关", 2600);
 }
 function startDailyLevel(){
   S.mode = "daily";
@@ -3594,10 +3792,10 @@ function startLevel(i, keepScore){
   scrollToGame();
   mtgPreload("props"); /* 进关卡预加载道具位广告（非 TG/无 SDK 时静默跳过） */
   if(cfg.goal) toast("Boss 关：集齐目标种类就过关，不用清完所有牌", 2600);
-  else if(cfg.locked) toast("这一关有 ⛓️ 锁链牌：看牌下徽章的钥匙图案，先凑齐一组钥匙三消断链", 2600);
-  else if(cfg.glass) toast("这一关有 🪟 玻璃罩牌：揭开后先点一次敲碎，再点一次拿牌", 2400);
-  else if(cfg.frozen) toast("这一关有 ❄️ 冰冻牌：先凑 " + (cfg.thawNeed || 2) + " 次三消解冻", 2400);
-  else if(cfg.blind) toast("这一关有 🎁 盲盒牌，揭开上层才翻面", 2400);
+  else if(cfg.locked) toast("这一关有锁链牌：看牌下徽章的钥匙图案，先凑齐一组钥匙三消断链", 2600);
+  else if(cfg.glass) toast("这一关有玻璃罩牌：揭开后先点一次敲碎，再点一次拿牌", 2400);
+  else if(cfg.frozen) toast("这一关有冰冻牌：先凑 " + (cfg.thawNeed || 2) + " 次三消解冻", 2400);
+  else if(cfg.blind) toast("这一关有盲盒牌，揭开上层才翻面", 2400);
 }
 function comboGain(n){ return 100 + (n - 1) * 20; }
 function starsFor(){
@@ -3634,11 +3832,11 @@ function onWin(){
     Snd.win(); confetti();
     var dcfg = S.dailyCfg;
     card.innerHTML =
-      "<h2>📅 每日一关完成！</h2>" +
+      "<h2>每日一关完成！</h2>" +
       '<div class="stars">' + starStr(starsFor()) + "</div>" +
       "<p>" + (S.dailyDate || todayStr()) + " · 规则「" + dcfg.ruleName + "」<br>" +
       "本关得分 <b>+" + dgain + "</b> · 消掉 <b>" + S.clearedCount + "</b> 张 · 槽位峰值 <b>" + S.peak + " / " + slotMax() + "</b> · 最高连锁 <b>×" + S.maxCombo + "</b><br>" +
-      "🏅 每日一关累计完成 <b>" + dailyDoneCount() + " 天</b>——明天再来，新的一关在等你。</p>" +
+      "每日一关累计完成 <b>" + dailyDoneCount() + " 天</b>——明天再来，新的一关在等你。</p>" +
       '<button class="big-btn" id="m-daily-again">再玩一次今日关</button>' +
       '<br><button class="ghost-btn" id="m-daily-exit">回章节地图</button>';
     overlay.classList.add("show");
@@ -3658,13 +3856,13 @@ function onWin(){
     var ecfg = S.endlessCfg;
     var nextCfg = genEndlessCfg(clearedDepth + 1);
     card.innerHTML =
-      "<h2>♾️ 第 " + clearedDepth + " 层过关！</h2>" +
+      "<h2>第 " + clearedDepth + " 层过关！</h2>" +
       '<div class="stars">' + starStr(starsFor()) + "</div>" +
       "<p>本层得分 <b>+" + egained + "</b> · 消掉 <b>" + S.clearedCount + "</b> 张 · 槽位峰值 <b>" + S.peak + " / 7</b> · 最高连锁 <b>×" + S.maxCombo + "</b><br>" +
       "本轮已闯 <b>" + clearedDepth + "</b> 层 · 累计消除 <b>" + S.endlessCleared + "</b> 张 · 本轮得分 <b>" + S.endlessScore + "</b></p>" +
       "<p>下一层：" + nextCfg.total + " 张 / " + nextCfg.layers + " 层 / " + nextCfg.kinds + " 种 · 难度「" + endlessDiffLabel(clearedDepth + 1) + "」" + (nextCfg.goal ? " · <b>收集目标层</b>" : "") + (nextCfg.blind ? " · 盲盒 " + nextCfg.blind + " 张" : "") + "。道具会重新补给。</p>" +
       '<button class="big-btn" id="m-next">继续第 ' + (clearedDepth + 1) + " 层 →</button>" +
-      (AD_REWARD ? '<br><button class="ghost-btn" id="m-ad-supply-e">📺 看广告领补给 · 下一层道具各 +1</button>' : '') +
+      (AD_REWARD ? '<br><button class="ghost-btn" id="m-ad-supply-e">看广告领补给 · 下一层道具各 +1</button>' : '') +
       '<br><button class="ghost-btn" id="m-exit-endless">结束本轮 · 回章节地图</button>';
     overlay.classList.add("show");
     renderStats(); renderLevels(); renderGoal(); renderFreeze(); renderLock(); renderGlass(); renderEndless(); renderDaily(); renderModeBar();
@@ -3686,7 +3884,7 @@ function onWin(){
   var unlockHtml = "";
   if(unlockKind && PROP_META[unlockKind]){
     var pm = PROP_META[unlockKind];
-    unlockHtml = '<div class="unlock-card">🎉 <b>新道具解锁：' + pm.ico + " " + pm.name + '</b><br>' + pm.tip + "。下一关它就在道具栏里，带 NEW 标记等你试。</div>";
+    unlockHtml = '<div class="unlock-card"><b>新道具解锁：<span class="unlock-ico">' + (PROP_SVG[unlockKind] || "") + "</span> " + pm.name + '</b><br>' + pm.tip + "。下一关它就在道具栏里，带 NEW 标记等你试。</div>";
   }
   Snd.win(); confetti();
   for(var _si = 0; _si < winStars; _si++) Snd.star(_si);
@@ -3697,7 +3895,7 @@ function onWin(){
     : "本关得分 <b>+" + gained + "</b> · 槽位峰值 <b>" + S.peak + " / 7</b> · 用了 <b>" + S.propsUsed + "</b> 次道具 · 最高连锁 <b>×" + S.maxCombo + "</b><br>总分 <b>" + S.totalScore + "</b>";
   if(cfg.goal) clearedLine += "<br>本关得分 <b>+" + gained + "</b> · 总分 <b>" + S.totalScore + "</b> · 最高连锁 <b>×" + S.maxCombo + "</b>";
   card.innerHTML =
-    "<h2>" + (cfg.goal ? "👑 Boss 过关！" : "🎉 过关！") + "</h2>" +
+    "<h2>" + (cfg.goal ? "Boss 过关！" : "过关！") + "</h2>" +
     '<div class="stars">' + starStr(starsFor()) + "</div>" +
     "<p>" + clearedLine + "</p>" +
     unlockHtml +
@@ -3705,7 +3903,7 @@ function onWin(){
     (last
       ? '<button class="big-btn" id="m-again">再玩一轮（第 1 关）</button>'
       : '<button class="big-btn" id="m-next">下一关 →</button>') +
-    (AD_REWARD ? '<br><button class="ghost-btn" id="m-ad-supply">📺 看广告领补给 · 下一关道具各 +1</button>' : '') +
+    (AD_REWARD ? '<br><button class="ghost-btn" id="m-ad-supply">看广告领补给 · 下一关道具各 +1</button>' : '') +
     '<br><button class="ghost-btn" id="m-replay">重玩本关</button>';
   overlay.classList.add("show");
   renderStats(); renderLevels(); renderGoal(); renderFreeze(); renderLock(); renderGlass(); renderDaily(); renderModeBar();
@@ -3720,10 +3918,10 @@ function onLose(){
   Snd.lose();
   if(S.mode === "daily"){
     card.innerHTML =
-      "<h2>📅 今日关 · 槽满了 😖</h2>" +
+      "<h2>今日关 · 槽满了</h2>" +
       "<p>今天是「" + S.dailyCfg.ruleName + "」，还剩 <b>" + remainingTiles() + "</b> 张牌没消完，本关已得 <b>" + S.score + "</b> 分 · 最高连锁 <b>×" + S.maxCombo + "</b>。</p>" +
       "<p>每日关全天都是同一关、同一个牌面种子——重开还是这一关，正好换个拿牌顺序再战。完成状态只在过关时记，失败不扣任何东西。</p>" +
-      (S.revived || !AD_REWARD ? "" : '<button class="big-btn" id="m-daily-revive">📺 看广告复活 · 移走 3 张散牌</button><br>') +
+      (S.revived || !AD_REWARD ? "" : '<button class="big-btn" id="m-daily-revive">看广告复活 · 移走 3 张散牌</button><br>') +
       '<button class="big-btn" id="m-daily-retry">重试今日关</button>' +
       '<br><button class="ghost-btn" id="m-daily-exit2">回章节地图</button>';
     overlay.classList.add("show");
@@ -3740,13 +3938,13 @@ function onLose(){
     var runScore = S.endlessScore + S.score;
     updateBest(reached, runScore); /* 闯到的层数与本轮总分一起写入持久最佳纪录 */
     card.innerHTML =
-      "<h2>♾️ 本轮结束 · 闯到第 " + reached + " 层</h2>" +
+      "<h2>本轮结束 · 闯到第 " + reached + " 层</h2>" +
       "<p>槽在第 <b>" + reached + "</b> 层（" + endlessDiffLabel(reached) + "）塞满了。<br>" +
       "本轮累计消除 <b>" + runCleared + "</b> 张 · 本轮得分 <b>" + runScore + "</b> · 本层最高连锁 <b>×" + S.maxCombo + "</b><br>" +
       "历史最佳纪录：<b>第 " + S.endlessBest + " 层</b> · 最高分 <b>" + S.endlessBestScore + "</b></p>" +
       "<p>无限挑战没有终点：牌面、层数和盲盒会一直往上加。再来一轮从第 1 层重新冲，或者单重试这一层练手。</p>" +
-      (S.revived || !AD_REWARD ? "" : '<button class="big-btn" id="m-revive-endless">📺 看广告复活 · 移走 3 张散牌</button><br>') +
-      '<button class="big-btn" id="m-again-endless">♾️ 再来一轮（从第 1 层）</button>' +
+      (S.revived || !AD_REWARD ? "" : '<button class="big-btn" id="m-revive-endless">看广告复活 · 移走 3 张散牌</button><br>') +
+      '<button class="big-btn" id="m-again-endless">再来一轮（从第 1 层）</button>' +
       '<br><button class="ghost-btn" id="m-retry-endless">重试第 ' + reached + ' 层（新牌面）</button> ' +
       '<button class="ghost-btn" id="m-exit-endless2">回章节地图</button>';
     overlay.classList.add("show");
@@ -3761,11 +3959,11 @@ function onLose(){
   var cfg = LEVELS[S.level];
   var undoTip = S.level >= UNLOCK.undo ? "；第 8 关起有撤回，拿错一步能反悔。" : "";
   card.innerHTML =
-    "<h2>槽满了 😖</h2>" +
+    "<h2>槽满了</h2>" +
     "<p>7 格被不同的牌塞满，没能凑出最后一组。<br>还剩 <b>" + remainingTiles() + "</b> 张牌没消完，本关已得 <b>" + S.score + "</b> 分 · 最高连锁 <b>×" + S.maxCombo + "</b>。</p>" +
     (cfg.goal ? "<p>BOSS 关只盯目标种类：草莓、奶酪、西瓜，其他牌能不碰就别碰，槽位留给目标。</p>" : "") +
     "<p>小提示：槽里有 4 张以上时，只拿「槽里已经有的种类」和「能立刻凑三的牌」，别再开新种类；实在危险就用移出" + undoTip + "</p>" +
-    (S.revived || !AD_REWARD ? "" : '<button class="big-btn" id="m-revive">📺 看广告复活 · 移走 3 张散牌</button><br>') +
+    (S.revived || !AD_REWARD ? "" : '<button class="big-btn" id="m-revive">看广告复活 · 移走 3 张散牌</button><br>') +
     '<button class="big-btn" id="m-retry">重开本关（' + cfg.name + '）</button>' +
     '<br><button class="ghost-btn" id="m-first">回选关地图</button>';
   overlay.classList.add("show");
@@ -3780,29 +3978,30 @@ function onLose(){
 function showStart(){
   card.innerHTML =
     '<button class="card-close" id="m-close" type="button" aria-label="关闭开始页">✕</button>' +
-    "<h2>🧺 市集叠叠消</h2>" +
+    "<h2><span class=\"brand-basket\" aria-hidden=\"true\">" + ICO_SVG.basket + "</span>市集叠叠消</h2>" +
     '<div class="hero-stage">' +
-    '<span class="hero-emo" style="left:16%;font-size:40px;animation-delay:.5s">🥕</span>' +
-    '<span class="hero-emo" style="left:33%;font-size:48px;animation-delay:.15s">🍇</span>' +
-    '<span class="hero-emo" style="left:50%;font-size:62px">🍓</span>' +
-    '<span class="hero-emo" style="left:67%;font-size:48px;animation-delay:.3s">🍉</span>' +
-    '<span class="hero-emo" style="left:84%;font-size:40px;animation-delay:.7s">🧀</span>' +
+    '<span class="hero-tile" data-hero="carrot" style="left:16%;width:56px;height:56px;animation-delay:.5s"></span>' +
+    '<span class="hero-tile" data-hero="grape" style="left:33%;width:68px;height:68px;animation-delay:.15s"></span>' +
+    '<span class="hero-tile" data-hero="berry" style="left:50%;width:88px;height:88px"></span>' +
+    '<span class="hero-tile" data-hero="melon" style="left:67%;width:68px;height:68px;animation-delay:.3s"></span>' +
+    '<span class="hero-tile" data-hero="cheese" style="left:84%;width:56px;height:56px;animation-delay:.7s"></span>' +
     "</div>" +
-    "<p>" + CN_NUM[CHAPTERS.length - 1] + "章 " + LEVELS.length + " 关的果蔬市集抓消：清晨菜市场 🥬 · 午后水果摊 🍉 · 夜市小吃摊 🏮 · 深夜烧烤摊 🌙</p>" +
+    "<p>" + CN_NUM[CHAPTERS.length - 1] + "章 " + LEVELS.length + " 关的果蔬市集抓消：清晨菜市场 · 午后水果摊 · 夜市小吃摊 · 深夜烧烤摊</p>" +
     '<div class="rule-grid">' +
-    '<div class="rule-item"><span class="ri-ico">👆</span><span>点<b>没被压住</b>的牌，飞进收纳槽；<b>3 个同款</b>自动消除</span></div>' +
-    '<div class="rule-item"><span class="ri-ico">🧺</span><span>槽共 <b>7 格</b>，塞满还没凑齐就输了</span></div>' +
-    '<div class="rule-item"><span class="ri-ico">🗺️</span><span><b>10 关一章</b>：教学 → 爽关 → 组合 → 奖励 → <b>HARD</b> → <b>👑 Boss</b></span></div>' +
-    '<div class="rule-item"><span class="ri-ico">🧰</span><span>道具<b>按关解锁</b>：洗牌 3 关 · 移出 5 关 · 撤回 8 关 · 凑齐 12 关 · 扩容 15 关</span></div>' +
-    '<div class="rule-item"><span class="ri-ico">🎁</span><span><b>盲盒</b>扣着放、<b>❄️ 冰冻</b> 2 次三消解冻、<b>⛓️ 锁链</b>钥匙三消断链、<b>🪟 玻璃</b>先敲碎再拿牌</span></div>' +
-    '<div class="rule-item"><span class="ri-ico">✅</span><span>每关按真实通关顺序逆向生成，<b>保证有解</b></span></div>' +
-    '<div class="rule-item"><span class="ri-ico">♾️</span><span><b>无限挑战</b>：没有终点，每 5 层一层收集目标关，槽满结算</span></div>' +
-    '<div class="rule-item"><span class="ri-ico">📅</span><span><b>每日一关</b>：全天同一关，规则按日轮换，完成计入累计天数</span></div>' +
+    '<div class="rule-item"><span class="ri-ico"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13.5" r="2.4"/><path d="M4.6 8.4A8.2 8.2 0 0 1 17.4 8.4"/><path d="M7.6 11A4.4 4.4 0 0 1 14.4 11"/></g></svg></span><span>点<b>没被压住</b>的牌，飞进收纳槽；<b>3 个同款</b>自动消除</span></div>' +
+    '<div class="rule-item"><span class="ri-ico">' + ICO_SVG.basket + '</span><span>槽共 <b>7 格</b>，塞满还没凑齐就输了</span></div>' +
+    '<div class="rule-item"><span class="ri-ico">' + ICO_SVG.map + '</span><span><b>10 关一章</b>：教学 → 爽关 → 组合 → 奖励 → <b>HARD</b> → <b>Boss</b></span></div>' +
+    '<div class="rule-item"><span class="ri-ico">' + ICO_SVG.toolbox + '</span><span>道具<b>按关解锁</b>：洗牌 3 关 · 移出 5 关 · 撤回 8 关 · 凑齐 12 关 · 扩容 15 关</span></div>' +
+    '<div class="rule-item"><span class="ri-ico"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="3.6"/><path d="M5.8 14.6V20a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1v-5.4"/><path d="M12 11v10"/><path d="M12 11a2.6 2.6 0 1 1 2.6-2.6C14.6 10 12 11 12 11z"/><path d="M12 11a2.6 2.6 0 1 0-2.6-2.6C9.4 10 12 11 12 11z"/></g></svg></span><span><b>盲盒</b>扣着放、<b>冰冻</b> 2 次三消解冻、<b>锁链</b>钥匙三消断链、<b>玻璃</b>先敲碎再拿牌</span></div>' +
+    '<div class="rule-item"><span class="ri-ico">' + ICO_SVG.check + '</span><span>每关按真实通关顺序逆向生成，<b>保证有解</b></span></div>' +
+    '<div class="rule-item"><span class="ri-ico">' + ICO_SVG.infinity + '</span><span><b>无限挑战</b>：没有终点，每 5 层一层收集目标关，槽满结算</span></div>' +
+    '<div class="rule-item"><span class="ri-ico"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/></g></svg></span><span><b>每日一关</b>：全天同一关，规则按日轮换，完成计入累计天数</span></div>' +
     "</div>" +
     '<button class="big-btn" id="m-start">开始第 1 关</button>' +
-    '<br><button class="ghost-btn" id="m-start-endless">♾️ 直接玩无限挑战</button> ' +
-    '<button class="ghost-btn" id="m-start-daily">📅 玩今日每日关</button>';
+    '<br><button class="ghost-btn" id="m-start-endless">直接玩无限挑战</button> ' +
+    '<button class="ghost-btn" id="m-start-daily">玩今日每日关</button>';
   overlay.classList.add("show");
+  fillHeroTiles(card);
   document.getElementById("m-close").addEventListener("click", function(){
     overlay.classList.remove("show");
     if(!S.started){ S.attempts = 0; startLevel(0); }
@@ -3852,6 +4051,9 @@ document.getElementById("bottom-nav").querySelectorAll("button").forEach(functio
 });
 /* 旧面板入口（已并入主页气泡卡，保留接线不报错） */
 var _be = document.getElementById("btn-endless"); if(_be) _be.addEventListener("click", function(){});
+/* fill static vector art: home hero tiles, prop icon seats */
+fillHeroTiles(document);
+document.querySelectorAll("[data-pico]").forEach(function(el){ el.innerHTML = PROP_SVG[el.getAttribute("data-pico")] || ""; });
 renderLevels();
 renderEndless();
 renderDaily();
